@@ -1,0 +1,131 @@
+import { reels, reelLength } from './model.js';
+
+const rate = 32000,
+  cache = new Map(),
+  buffers = new WeakMap();
+const modes = [
+  [
+    [1, 1, 0.22],
+    [2.99, 0.31, 0.12],
+    [6.14, 0.13, 0.07],
+    [9.4, 0.06, 0.04],
+  ],
+  [
+    [1, 0.76, 0.53],
+    [2.64, 0.28, 0.34],
+    [4.2, 0.19, 0.16],
+    [6.72, 0.09, 0.08],
+  ],
+  [
+    [1, 0.69, 0.6],
+    [2.42, 0.32, 0.38],
+    [3.8, 0.17, 0.23],
+    [5.73, 0.09, 0.14],
+  ],
+  [
+    [1, 0.72, 0.52],
+    [2.01, 0.24, 0.31],
+    [4.01, 0.2, 0.14],
+    [5.98, 0.07, 0.09],
+  ],
+];
+// Freeze a small original instrumental performance into one PCM reel. Every edit
+// reads this same source. Cutting into a transient really removes the attack.
+export function sourcePCM(reel) {
+  if (cache.has(reel)) return cache.get(reel);
+  const size = Math.round((reelLength * rate) / 1000),
+    dry = new Float32Array(size),
+    spec = reels[reel];
+  let seed = reel === 'glass' ? 1941 : 3011;
+  for (const [hit, ms] of spec.attacks.entries()) {
+    const start = Math.round((ms * rate) / 1000),
+      f = 440 * 2 ** ((spec.pitches[hit] - 69) / 12);
+    const voice = (reel === 'glass' ? [0, 1, 2, 3] : [2, 0, 1, 3])[hit];
+    let previous = 0;
+    for (let n = start; n < size; n++) {
+      const t = (n - start) / rate;
+      if (t > 1.5) break;
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const noise = seed / 2147483648 - 1;
+      let value =
+        (noise - previous) * 0.075 * Math.exp(-t / (reel === 'rain' && hit === 2 ? 0.075 : 0.011));
+      previous = noise;
+      for (const [multiple, amp, decay] of modes[voice]) {
+        const phase = 2 * Math.PI * f * multiple * t;
+        value += amp * Math.exp(-t / decay) * (Math.sin(phase) + 0.12 * Math.sin(phase * 1.0019));
+      }
+      dry[n] += 0.31 * value * Math.min(1, t / 0.0025);
+    }
+  }
+  const channels = [new Float32Array(size), new Float32Array(size)];
+  for (let i = 0; i < size; i++)
+    for (const [c, data] of channels.entries()) {
+      const s =
+        dry[i] +
+        0.14 * (dry[i - (c ? 1019 : 687)] || 0) +
+        0.073 * (dry[i - (c ? 1921 : 1549)] || 0);
+      data[i] = s * Math.min(1, (size - i) / 480);
+    }
+  cache.set(reel, channels);
+  return channels;
+}
+function source(ctx, reel, reverse) {
+  let entries = buffers.get(ctx);
+  if (!entries) {
+    entries = new Map();
+    buffers.set(ctx, entries);
+  }
+  const key = reel + reverse;
+  if (entries.has(key)) return entries.get(key);
+  const stereo = sourcePCM(reel),
+    buf = ctx.createBuffer(2, stereo[0].length, rate);
+  for (let c = 0; c < 2; c++)
+    buf.copyToChannel(reverse ? stereo[c].slice().reverse() : stereo[c], c);
+  entries.set(key, buf);
+  return buf;
+}
+export function playCut(ctx, bus, reel, cuts, slice, at, limit = 3, level = 0.84) {
+  if (!slice || !level) return;
+  const edges = [0, ...cuts, reelLength],
+    i = Math.abs(slice) - 1;
+  const from = edges[i] / 1000,
+    to = edges[i + 1] / 1000,
+    duration = Math.min(limit, to - from);
+  if (duration <= 0) return;
+  const node = ctx.createBufferSource(),
+    gain = ctx.createGain();
+  node.buffer = source(ctx, reel, slice < 0);
+  node.connect(gain).connect(bus);
+  const edge = Math.min(0.005, duration / 5);
+  gain.gain.setValueAtTime(0, at);
+  gain.gain.linearRampToValueAtTime(level, at + edge);
+  gain.gain.setValueAtTime(level, at + duration - edge);
+  gain.gain.linearRampToValueAtTime(0, at + duration);
+  node.onended = () => {
+    node.disconnect();
+    gain.disconnect();
+  };
+  node.start(at, slice < 0 ? reelLength / 1000 - to : from, duration);
+}
+export async function tapeClip(reel, edit, mode, tempo, which = 1) {
+  const halfBeat = 30 / tempo;
+  const bounds = [0, ...edit.cuts, reelLength];
+  const duration =
+    mode === 'source'
+      ? reelLength / 1000
+      : mode === 'slice'
+        ? (bounds[which] - bounds[which - 1]) / 1000
+        : edit.pattern.length * halfBeat;
+  const ctx = new OfflineAudioContext(2, Math.ceil(rate * duration), rate);
+  if (mode === 'source') {
+    const node = ctx.createBufferSource();
+    node.buffer = source(ctx, reel, false);
+    node.connect(ctx.destination);
+    node.start(0);
+  } else if (mode === 'slice') playCut(ctx, ctx.destination, reel, edit.cuts, which, 0);
+  else
+    edit.pattern.forEach((slice, step) =>
+      playCut(ctx, ctx.destination, reel, edit.cuts, slice, step * halfBeat, halfBeat),
+    );
+  return ctx.startRendering();
+}

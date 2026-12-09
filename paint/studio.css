@@ -1,0 +1,427 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #132b41;
+  background: #f6f9fb;
+}
+html[data-size='small'] {
+  font-size: 14px;
+}
+html[data-size='large'] {
+  font-size: 20px;
+}
+body,
+figure {
+  margin: 0;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid #dce5ec;
+}
+.bar,
+main {
+  max-width: 1390px;
+  margin: auto;
+  padding: 0 clamp(14px, 3.5vw, 56px);
+}
+.bar,
+.size,
+.headline,
+.sheet-title,
+.transport,
+.reference figcaption,
+.notebook,
+.file-actions,
+.demo-controls,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.bar {
+  justify-content: space-between;
+  min-height: 3.9rem;
+}
+.bar a {
+  color: #21557a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bar a:hover {
+  text-decoration: underline;
+}
+.bar label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.headline {
+  justify-content: space-between;
+  padding: 1.5rem 0 1.25rem;
+}
+.headline p {
+  margin: 0.25rem 0 0;
+  color: #405a6b;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(1.95rem, 3.9vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: 1.24rem;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button,
+select,
+.file {
+  border: 1px solid #a8bfce;
+  border-radius: 0.48rem;
+  background: white;
+  color: #193e58;
+  min-height: 2.65rem;
+  padding: 0.38rem 0.72rem;
+}
+button,
+.file {
+  font-weight: 660;
+  cursor: pointer;
+}
+button:hover,
+.file:hover {
+  background: #edf6fc;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.primary {
+  background: #175582;
+  color: #fff;
+  border-color: #175582;
+}
+button.primary:hover {
+  background: #0d4168;
+}
+button[aria-pressed='true'] {
+  background: #d8eafa;
+  border-color: #427b9e;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+canvas:focus-visible,
+summary:focus-visible,
+.file:focus-within {
+  outline: 3px solid #c17300;
+  outline-offset: 3px;
+}
+label,
+small {
+  display: block;
+}
+label {
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+label select,
+label input[type='range'] {
+  display: block;
+  max-width: 100%;
+}
+.bar label select {
+  display: inline-block;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(265px, 1fr);
+  gap: clamp(14px, 2vw, 30px);
+  align-items: start;
+}
+.bench,
+.lesson,
+.reference,
+.notebook {
+  background: #fff;
+  border: 1px solid #d2dfe7;
+  border-radius: 0.9rem;
+  min-width: 0;
+}
+.bench,
+.lesson,
+.notebook {
+  padding: clamp(12px, 1.5vw, 24px);
+}
+.sheet-title,
+.transport {
+  justify-content: space-between;
+}
+.sheet-title {
+  margin-bottom: 0.8rem;
+}
+.sheet-title span,
+small,
+#input-help,
+#tip-text,
+.notebook p {
+  color: #425c6c;
+}
+.sheet-title span,
+small {
+  font-size: 0.82rem;
+}
+.board {
+  position: relative;
+  border: 1px solid #b4b7ae;
+  border-radius: 0.36rem;
+  overflow: hidden;
+  background: #f4ecdb;
+}
+#paper,
+#overlay {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 3/2;
+}
+#paper {
+  touch-action: none;
+  cursor: crosshair;
+}
+#paper:focus-visible {
+  outline-offset: -4px;
+}
+#overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.transport {
+  margin: 0.75rem 0 1rem;
+}
+.tools {
+  padding: 0.65rem 0;
+  border-top: 1px solid #e0e8ed;
+  align-items: end;
+}
+.tools label {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.tools label select,
+.tools input[type='range'] {
+  width: 100%;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  min-height: 2.65rem;
+}
+.check input {
+  width: 1.06rem;
+  height: 1.06rem;
+  accent-color: #165886;
+}
+.placement {
+  align-items: center;
+}
+.placement .check {
+  flex: 0 1 auto;
+}
+#pressures {
+  display: flex;
+  gap: 0.3rem;
+}
+#input-help,
+#tip-text,
+details p {
+  font-size: 0.88rem;
+}
+details {
+  margin-top: 0.6rem;
+}
+summary {
+  cursor: pointer;
+  color: #21557a;
+  font-weight: 650;
+}
+details p {
+  margin: 0.4rem 0;
+}
+.lesson {
+  background: #f0f6fa;
+}
+.lesson h2 {
+  margin-bottom: 0.4rem;
+}
+.lesson p {
+  margin: 0.5rem 0;
+}
+#demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.65rem 0;
+  border-radius: 0.35rem;
+}
+.demo-controls label {
+  flex: 1 1 7rem;
+}
+.demo-controls input {
+  width: 100%;
+}
+.reference {
+  margin-top: 1rem;
+  overflow: hidden;
+}
+.reference img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+.reference figcaption {
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+}
+.reference strong {
+  display: block;
+}
+.notebook {
+  margin: 1rem 0;
+  justify-content: space-between;
+}
+.notebook p {
+  max-width: 60ch;
+  font-size: 0.92rem;
+}
+.file {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  font-size: 1rem;
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.file-actions {
+  align-items: center;
+}
+#notice {
+  min-height: 2.5rem;
+}
+#feedback:not(:empty),
+#notice:not(:empty) {
+  padding: 0.55rem 0.75rem;
+  background: #e6f1f7;
+  border-radius: 0.35rem;
+}
+dialog {
+  border: 1px solid #a8bfce;
+  border-radius: 0.75rem;
+  max-width: min(92vw, 30rem);
+  color: inherit;
+}
+dialog p {
+  margin: 0.6rem 0 1rem;
+}
+dialog::backdrop {
+  background: #0e243b66;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 820px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  .reference img {
+    max-height: 17rem;
+  }
+  .headline {
+    gap: 0.9rem;
+  }
+  .lesson {
+    margin-top: 0.1rem;
+  }
+}
+@media (max-width: 460px) {
+  .bar,
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .headline {
+    padding: 1rem 0;
+  }
+  .tools select {
+    padding-right: 0.3rem;
+  }
+  .tools label {
+    flex: 1 1 7rem;
+  }
+  .file-actions {
+    align-items: stretch;
+  }
+  .placement .check {
+    flex-basis: 100%;
+  }
+  .headline > label,
+  .headline select {
+    width: 100%;
+  }
+}
+
+#prompt {
+  margin: 0 0 0.75rem;
+  max-width: 72ch;
+  color: #344f60;
+}
+.mobile-link {
+  display: none;
+}
+#study-tools {
+  margin: 0.6rem 0;
+}
+@media (max-width: 820px) {
+  .mobile-link:not([hidden]) {
+    display: inline-block;
+    color: #175582;
+    font-weight: 650;
+    margin: 0.15rem 0 0.65rem;
+  }
+  .bar {
+    gap: 0.3rem;
+  }
+  .size select {
+    padding: 0.3rem;
+  }
+}

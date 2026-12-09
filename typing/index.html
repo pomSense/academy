@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-edition="public-practice" data-analytics="off" data-size="medium">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f9" />
+    <meta
+      name="description"
+      content="Practice typing with a hand guide, explore computer skills, and learn math at your own pace."
+    />
+    <title>Typing practice · Gold Academy</title>
+    <link rel="icon" href="./assets/mark.svg" />
+    <link
+      rel="preload"
+      href="./assets/dm-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./learn.css" />
+    <link rel="stylesheet" href="./workshops.css" />
+  <link rel="stylesheet" href="./guide.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to practice</a>
+    <header class="topbar">
+      <div class="nav-inner">
+        <a href="./" class="brand"
+          ><img
+            src="./assets/mark.svg"
+            alt=""
+            width="36"
+            height="36"
+          />Keybloom</a
+        >
+        <nav aria-label="Studio">
+          <button type="button" class="nav-item" id="nav-learn">Learn</button>
+          <button type="button" class="nav-item active" id="nav-practice">
+            <i data-icon="practice"></i>Practice</button
+          ><button type="button" class="nav-item" id="nav-progress">
+            <i data-icon="progress"></i>Progress
+          </button>
+        </nav>
+        <button class="account-btn" id="account">
+          <i data-icon="user"></i><span>This browser</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="studio">
+      <div class="studio-head">
+        <div class="heading-block">
+          <p class="lesson-label" id="lesson-label">Lesson 01 · Focus E</p>
+          <h1 id="headline">First letters</h1>
+        </div>
+        <div class="studio-controls">
+          <div class="display-control audience">
+            <span>Learner</span>
+            <div class="size-switch" role="group" aria-label="Learner mode">
+              <button data-mode="adult" aria-pressed="true">Adult</button
+              ><button data-mode="kids" aria-pressed="false">Kids</button>
+            </div>
+          </div>
+          <div class="display-control">
+            <span>Display size</span>
+            <div role="group" aria-label="Display size" class="size-switch">
+              <button data-scale="small" aria-pressed="false">Small</button
+              ><button data-scale="medium" aria-pressed="true">Medium</button
+              ><button data-scale="large" aria-pressed="false">Large</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="learn-view" hidden></section>
+      <div id="practice-view" class="columns">
+        <section class="desk" aria-label="Typing practice">
+          <div class="line-head">
+            <h2 id="line-title">Practice line</h2>
+            <button class="button map-link" id="kids-map" hidden>
+              Lesson map
+            </button>
+            <button
+              class="reset-btn"
+              id="restart"
+              aria-label="Restart line"
+              title="Restart line"
+            >
+              <i data-icon="reset"></i><span>Restart</span>
+            </button>
+          </div>
+          <div class="worksheet" id="worksheet">
+            <div id="prompt" aria-hidden="true"></div>
+            <label for="typing-input" class="sr"
+              >Type the highlighted character</label
+            ><input
+              id="typing-input"
+              type="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-describedby="accessible-target"
+              aria-label="Typing practice input"
+            /><span id="accessible-target" class="sr"></span>
+          </div>
+          <p id="kids-mission" class="mission-note" hidden></p>
+          <section
+            id="kids-question"
+            aria-label="Finger challenge"
+            class="challenge"
+            hidden
+          >
+            <h3 id="question-title"></h3>
+            <div id="finger-choices" class="choices"></div>
+          </section>
+          <section id="kids-result" class="challenge" hidden>
+            <h3 id="result-title"></h3>
+            <p id="result-detail"></p>
+            <button class="button primary" id="kids-next"></button>
+          </section>
+          <div class="work-feedback">
+            <i data-icon="practice" aria-hidden="true"></i
+            ><span role="status" id="feedback"
+              >Type the highlighted letter to begin.</span
+            ><button id="continue" class="button primary" hidden>
+              Next line
+            </button>
+          </div>
+          <div class="guide">
+            <div class="guide-head">
+              <h2>Hand guide</h2>
+              <div id="finger-label" role="status" aria-atomic="true">
+                <kbd id="target-key">N</kbd
+                ><span id="finger-name">Right index finger</span>
+              </div>
+            </div>
+            <div id="keyboard"></div>
+          </div>
+        </section>
+        <aside class="sidebar">
+          <section class="goal-panel">
+            <div class="goal-art" aria-hidden="true"></div>
+            <div class="aside-head">
+              <h2>Daily goal</h2>
+              <button
+                class="icon-btn"
+                id="goal-edit"
+                aria-label="Edit daily goal"
+                title="Edit daily goal"
+              >
+                <i data-icon="settings"></i>
+              </button>
+            </div>
+            <div class="goal-value">
+              <strong id="active-minutes">0</strong
+              ><span id="goal-total"> / 30 min</span>
+            </div>
+            <progress
+              id="goal-bar"
+              max="100"
+              value="0"
+              aria-label="Daily goal completion"
+            ></progress>
+            <p class="small-note" id="goal-note">Active practice today</p>
+          </section>
+          <section class="rail-section" id="kids-metrics" hidden>
+            <h2>Flight log</h2>
+            <dl class="session-metrics">
+              <div>
+                <dt>Points</dt>
+                <dd id="kids-points">0</dd>
+              </div>
+              <div>
+                <dt>Key accuracy</dt>
+                <dd id="kids-accuracy">—</dd>
+              </div>
+              <div>
+                <dt>Finger answers</dt>
+                <dd id="kids-fingers">—</dd>
+              </div>
+            </dl>
+          </section>
+          <section class="rail-section" id="adult-metrics">
+            <h2>Today’s session</h2>
+            <dl class="session-metrics">
+              <div>
+                <dt>Speed</dt>
+                <dd><strong id="speed">—</strong> <small>WPM</small></dd>
+              </div>
+              <div>
+                <dt>First-try accuracy</dt>
+                <dd><strong id="accuracy">—</strong></dd>
+              </div>
+            </dl>
+          </section>
+          <section class="public-practice-guide" id="public-hand-guide" aria-label="Aristotle’s typing guide">
+            <h2>Find your starting keys</h2>
+            <p data-caption></p>
+            <button type="button" class="button" aria-pressed="false">Hear Aristotle</button>
+            <p role="status"></p>
+            <a href="#learn/computers/file-desk">Find and save a file</a>
+          </section>
+          <section class="rail-section path-section" id="adult-path">
+            <h2>Learning path</h2>
+            <p class="path-hint">Select an enabled letter to pause it, or a paused letter to practice it again. Changing letters starts a fresh line.</p>
+            <div
+              class="letter-picker"
+              id="letter-tiles"
+              role="group" aria-label="Practice letters"
+            ></div>
+            <div class="next-key">
+              <span id="next-letter"></span>
+            </div>
+            <p class="path-hint" id="pace-progress"></p>
+            <button id="add-letter" class="button primary" hidden></button>
+            <label class="pace-label" for="pace-target">Practice pace</label>
+            <select id="pace-target">
+              <option value="0">Accuracy only</option>
+              <option value="10" selected>10 words per minute</option>
+              <option value="15">15 words per minute</option>
+              <option value="20">20 words per minute</option>
+              <option value="30">30 words per minute</option>
+            </select>
+            <details class="pace-help"><summary>How letters unlock</summary>
+              <p>Type two lines in a row with at least 95% of characters right on your first try. Meet your chosen pace on both lines. Each letter also needs at least eight tries and 90% accuracy over its last ten tries.</p>
+              <p>When you’re ready, you decide whether to add the next letter. You can practice with letters turned off for as long as you like.</p>
+            </details>
+          </section>
+        </aside>
+      </div>
+      <section id="progress-view" hidden></section>
+    </main>
+    <footer class="foot"><a href="../">Gold Academy</a><span id="sync-status" role="status"></span></footer>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="dialog-top">
+        <h2 id="modal-title"></h2>
+        <button class="icon-btn" id="close-modal" aria-label="Close">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  <script type="module" src="./guide.js"></script>
+  </body>
+</html>

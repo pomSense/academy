@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eff6fb"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self' blob:; worker-src 'self'; connect-src 'self'; form-action 'none'">
+<title>Pavilion Sessions · Academy</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./music/pavilion/studio.css">
+<script type="module" src="./music/pavilion/studio.js"></script>
+</head>
+<body>
+<nav class="rail" aria-label="Academy navigation"><a href="../"><span aria-hidden="true">←</span> Academy</a><div role="group" aria-label="Display size"><button data-size="small" aria-pressed="false">Small</button><button data-size="medium" aria-pressed="true">Medium</button><button data-size="large" aria-pressed="false">Large</button></div></nav>
+<main>
+<header class="title"><h1>Pavilion Sessions</h1><p>Write a call for drums and keys. Across the pavilion, Mara answers on upright bass.</p></header>
+<section aria-label="Play with Mara" id="stage"></section>
+<section class="sheet" aria-labelledby="melody-heading"><div><h2 id="melody-heading">Write a melody</h2><p>Play a key, then place its note between two drum strokes. The last two bars belong to Mara.</p></div>
+<div class="keys" id="keys" role="group" aria-label="Pavilion keyboard"></div>
+<div class="fields">
+<label>Lead instrument<select id="instrument"><option value="keys">Piano</option><option value="bell">Bell</option><option value="reed">Reed</option></select></label>
+<label>Melody bar<select id="bar"><option value="0">First bar</option><option value="1">Second bar</option></select></label>
+<label>Note on beat<select id="beat"></select></label>
+<label>Note to place<select id="pitch"></select></label>
+<label>Hold the note<select id="length"><option value="1">Quarter beat</option><option value="2" selected>Half a beat</option><option value="4">One beat</option></select></label>
+</div><div class="actions"><button id="place">Place note</button><button id="remove">Lift note</button></div>
+<p data-melody-line aria-live="polite"></p></section>
+<section class="sheet files" aria-labelledby="piece-heading"><div><h2 id="piece-heading">Your piece</h2><p>This browser keeps your draft. An editable copy lets you continue on another device.</p></div>
+<div class="fields"><label>Piece title<input id="title" maxlength="60" autocomplete="off"></label>
+<label>Tempo in beats per minute<input id="tempo" type="number" min="45" max="200" step="1"></label></div>
+<div class="actions"><button id="save">Save editable piece</button><button id="open">Open a piece</button><input id="file" aria-label="Open a piece" type="file" accept=".pavilion,application/json" hidden><button id="wave">Export WAV</button><button id="midi">Export MIDI</button><button id="blank">Start a blank piece</button></div>
+<p data-file-status role="status"></p><small id="offline"></small></section>
+</main></body></html>

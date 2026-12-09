@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Glass mosaic atelier · Gold Academy</title>
+    <link rel="stylesheet" href="../campus.css" />
+    <link rel="stylesheet" href="orders.css" />
+    <script type="module" src="room.js"></script>
+  </head>
+  <body>
+    <a tabindex="0" class="skip" href="#glass-studio">Skip to the glass</a>
+    <header class="mast">
+      <a tabindex="0" class="brand" href="../"
+        ><span class="brand-mark" aria-hidden="true">✳</span>Gold Academy</a
+      >
+      <nav aria-label="Academy"><a tabindex="0" href="../">All studios</a></nav>
+      <div aria-label="Display size" role="group" class="sizing">
+        <span>Text size</span><button tabindex="0">Small</button><button tabindex="0">Medium</button><button tabindex="0">Large</button>
+      </div>
+    </header>
+    <main id="glass-studio">
+      <nav class="room-nav" aria-label="Glass workshop">
+        <a tabindex="0" href="#mosaic">Design a mosaic</a><a tabindex="0" href="#orders">Compare two orders</a>
+      </nav>
+      <div id="orders" hidden></div>
+      <div id="mosaic"></div>
+      <div class="local-save">
+        <p id="storage" role="status">
+          Your work stays in this tab. On a shared computer, clear the tab when you finish.
+        </p>
+        <button id="clear">Clear this tab</button>
+      </div>
+      <dialog id="confirm" aria-labelledby="clear-title">
+        <h2 id="clear-title">Clear your glass work?</h2>
+        <p>This clears the designs and orders saved in this tab.</p>
+        <button id="keep">Keep my work</button> <button id="remove">Clear my glass work</button>
+      </dialog>
+    </main>
+  </body>
+</html>

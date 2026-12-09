@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <title>Painting atelier · Gold Academy</title>
+    <script defer src="atelier.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a href="../">← Gold Academy</a
+        ><label class="size"
+          >Display size
+          <select id="size">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <main>
+      <div class="headline">
+        <div>
+          <h1>Painting atelier</h1>
+          <p>Learn a stroke, then use it in a painting of your own.</p>
+        </div>
+        <label
+          >Choose your paper
+          <select id="sheets"></select
+        ></label>
+      </div>
+      <div class="desk">
+        <section class="bench" aria-labelledby="title">
+          <div class="sheet-title">
+            <h2 id="title"></h2>
+            <span id="mark-count"></span>
+          </div>
+          <p id="prompt"></p>
+          <a id="lesson-link" class="mobile-link" href="#lesson-title">See the stroke demonstration ↓</a>
+          <div class="board">
+            <canvas
+              id="paper"
+              role="application"
+              aria-label="Painting canvas"
+              aria-describedby="keyboard"
+              tabindex="0"
+              width="1440"
+              height="960"
+            ></canvas
+            ><canvas id="overlay" aria-hidden="true" width="1440" height="960"></canvas>
+          </div>
+          <div class="transport">
+            <div>
+              <button type="button" id="undo">Undo</button> <button type="button" id="redo">Redo</button>
+            </div>
+            <button type="button" class="primary" id="png">Export PNG</button>
+          </div>
+          <div class="tools">
+            <label
+              >Brush
+              <select id="brush"></select></label
+            ><label
+              >Pigment
+              <select id="pigment"></select></label
+            ><label>Brush size <input id="width" type="range" min="1" max="90" value="8" /></label>
+          </div>
+          <div class="tools layers">
+            <label
+              >Active layer
+              <select id="layers"></select></label
+            ><label class="check"><input id="visible" type="checkbox" checked />Show active layer</label
+            ><button id="add" type="button">Add layer</button>
+          </div>
+          <div class="tools placement">
+            <label class="check"><input id="points" type="checkbox" />Place points</label>
+            <div id="pressures" role="group" aria-label="Brush pressure">
+              <button type="button" id="tip" aria-pressed="true">Light tip</button
+              ><button type="button" id="full" aria-pressed="false">Full brush</button>
+            </div>
+            <button type="button" id="finish">Finish stroke</button>
+          </div>
+          <p id="input-help"></p>
+          <details>
+            <summary>Keyboard painting</summary>
+            <p id="keyboard">
+              Focus the canvas. Move with the arrow keys, or hold Shift for a larger step. Space starts
+              or finishes a stroke. Press 1 for a light tip or 3 for a full brush. Escape cancels an
+              unfinished stroke. In Place points, Enter adds a point.
+            </p>
+          </details>
+        </section>
+        <aside>
+          <section class="lesson" aria-labelledby="lesson-title">
+            <h2 id="lesson-title" tabindex="-1">At the drawing table</h2>
+            <p id="free-note" hidden>
+              Try painting one shape in two ways. Keep your first version on one layer and experiment
+              with the second. Hide a layer to compare.
+            </p>
+            <div id="still-life" hidden>
+              <label
+                >Still life study
+                <select id="study">
+                  <option value="">Observe freely</option>
+                </select></label
+              >
+              <div id="study-tools" hidden>
+                <label class="check"><input type="checkbox" id="trace" />Trace the reference edge</label
+                ><button type="button" id="read-stroke">Check my last mark</button>
+              </div>
+            </div>
+            <div id="demonstration">
+              <canvas
+                id="demo"
+                aria-label="An illustrated demonstration of the current stroke"
+                role="img"
+              ></canvas>
+              <div class="demo-controls">
+                <button id="animate" type="button">Watch the stroke</button
+                ><label
+                  >Demonstration position<input id="frame" type="range" min="0" max="100" value="72"
+                /></label>
+              </div>
+              <label class="check guide"><input type="checkbox" id="guide" />Show drawing guide</label>
+              <p id="tip-text"></p>
+              <button id="check" type="button" class="primary">Check my strokes</button>
+            </div>
+            <p id="feedback" role="status"></p>
+            <a class="mobile-link" href="#paper">Return to the paper ↑</a>
+          </section>
+          <figure class="reference">
+            <img
+              src="pear-reference.jpg"
+              alt="A golden pear on green linen, lit from the upper left."
+              width="720"
+              height="480"
+            />
+            <figcaption>
+              <div><small>Still life reference</small><strong>Pear in afternoon light</strong></div>
+              <button type="button" id="choose-pear">Paint this still life</button>
+            </figcaption>
+          </figure>
+        </aside>
+      </div>
+      <section class="notebook">
+        <div>
+          <h2>Your sketchbook</h2>
+          <p>
+            Finished strokes stay in this tab. Save an editable copy before closing it. Anyone using or
+            duplicating this tab can see the work.
+          </p>
+        </div>
+        <div class="file-actions">
+          <button type="button" id="save">Save editable sketchbook</button
+          ><label class="file"
+            >Open editable sketchbook<input
+              id="open"
+              type="file"
+              accept=".json,application/json" /></label
+          ><button id="clear" type="button">Clear this sketchbook</button>
+        </div>
+      </section>
+      <p id="notice" role="status"></p>
+      <noscript>Turn on JavaScript to use the drawing tools.</noscript>
+    </main>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="file-actions">
+        <button id="cancel" type="button">Cancel</button
+        ><button id="accept" type="button" class="primary"></button>
+      </div>
+    </dialog>
+  </body>
+</html>

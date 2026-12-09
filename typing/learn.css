@@ -1,0 +1,286 @@
+.studio-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 2rem);
+}
+.display-control.audience {
+  border-inline-end: 1px solid var(--line);
+  padding-inline-end: clamp(0.65rem, 2vw, 2rem);
+}
+html[data-mode='kids'] {
+  --blue: #6440a2;
+}
+html[data-mode='kids'] .goal-panel {
+  background: #fae8d5;
+  border-color: #e8d6c5;
+}
+html[data-mode='kids'] .goal-art {
+  background-image: url('./assets/kids-flight.jpg');
+  background-size: cover;
+}
+html[data-mode='kids'] .worksheet {
+  background: #faf6ff;
+  border-color: #d8c9e8;
+}
+html[data-mode='kids'] #prompt .current {
+  background: #603e91;
+  color: white;
+}
+html[data-mode='kids'] .lesson-label {
+  color: #6b4789;
+}
+.mission-note {
+  color: #5f526b;
+  font-size: 0.9rem;
+  margin: 0.8rem 1.5rem;
+}
+.challenge {
+  margin: 1rem 1.45rem;
+  padding: 1.2rem;
+  border-radius: 0.9rem;
+  background: #f5effa;
+}
+.challenge h3,
+.academy-card h2 {
+  margin: 0 0 0.8rem;
+}
+.choices,
+.level-options,
+.answer-options,
+.course-tools {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.map-link {
+  font-size: 0.82rem;
+  min-height: 32px;
+}
+.lesson-map {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+.lesson-map button {
+  width: 100%;
+  padding: 0.75rem;
+  text-align: left;
+  background: #f6f6fa;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 0.15rem;
+}
+.lesson-map small,
+.lesson-map span,
+.course-tools span {
+  font-size: 0.85rem;
+}
+.lesson-map button:disabled {
+  color: #67707e;
+}
+#kids-metrics dd {
+  font-weight: 700;
+}
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.subject-card,
+.academy-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.subject-card {
+  position: relative;
+}
+.subject-art {
+  height: clamp(106px, 15vw, 196px);
+  display: grid;
+  place-items: center;
+}
+.subject-art.typing {
+  background: #e2eafa url('./assets/keybloom-still-life.jpg') center 45% / cover;
+}
+.subject-art.computers {
+  background: #cfdfd3 url('./assets/course-computers.jpg') center / cover;
+}
+.subject-art.math {
+  background: #e9cdb9 url('./assets/course-math.jpg') center / cover;
+}
+.course-caption,
+.question-count {
+  font-size: 0.85rem;
+  font-weight: 580;
+  color: #5b6577;
+}
+.subject-content {
+  padding: 1.3rem;
+}
+.subject-title {
+  font: inherit;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  text-align: left;
+  padding: 0;
+}
+.subject-title:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+}
+.subject-card:focus-within {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.subject-content h2 {
+  font-size: 1.55rem;
+  margin: 0;
+}
+.subject-content p,
+.academy-card p {
+  line-height: 1.6;
+  color: #485267;
+}
+.academy-card {
+  max-width: 55rem;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  margin: 1rem 0;
+}
+.academy-card h2 {
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.academy-card p {
+  max-width: 60ch;
+}
+.level-options,
+.answer-options,
+.answer-form {
+  margin: 1rem 0;
+}
+.answer-options {
+  display: grid;
+  max-width: 38rem;
+}
+.answer-options button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.answer-form {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 20rem;
+}
+.answer-form input {
+  font: inherit;
+  border: 1px solid #8993a5;
+  border-radius: 0.4rem;
+  padding: 0.7rem;
+}
+.course-tools {
+  justify-content: flex-start;
+}
+.subject-progress {
+  margin-top: 1rem;
+}
+.subject-progress details {
+  border-top: 1px solid var(--line);
+  padding: 0.8rem 0;
+}
+.subject-progress summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.subject-progress summary small {
+  font-weight: 400;
+  margin-left: 0.7rem;
+}
+.subject-progress details > strong {
+  display: block;
+  margin-top: 1rem;
+}
+.social-sign-in {
+  display: grid;
+  gap: 0.4rem;
+}
+@media (max-width: 750px) {
+  .studio-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+  .studio-controls .display-control {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+  .subject-card {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+  }
+  .subject-art {
+    height: 100%;
+    min-height: 7rem;
+  }
+}
+@media (max-width: 560px) {
+  .studio-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .studio-controls {
+    justify-content: flex-start;
+    column-gap: 0.65rem;
+  }
+  .topbar .nav-inner:has(#nav-learn) {
+    grid-template-columns: 1fr auto;
+  }
+  .topbar .nav-inner:has(#nav-learn) nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-self: start;
+    margin: 0 0 0.4rem;
+  }
+  .topbar .nav-inner:has(#nav-learn) .account-btn {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .challenge,
+  .mission-note {
+    margin: 0.65rem;
+  }
+}
+#kids-metrics .session-metrics {
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+}
+#kids-metrics .session-metrics > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.32rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+#kids-metrics .session-metrics dd {
+  font-size: 1.12rem;
+}
+.install-help {
+  margin: 0.55rem 0;
+  font-size: 0.9rem;
+  color: #475368;
+}
+.install-help summary {
+  cursor: pointer;
+}

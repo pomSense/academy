@@ -1,0 +1,43 @@
+.public-practice-guide {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.public-practice-guide h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+.public-practice-guide p {
+  color: var(--sub);
+  margin: 0.5rem 0 0.8rem;
+  line-height: 1.45;
+}
+.public-practice-guide button {
+  min-height: 44px;
+}
+.public-practice-guide [role='status']:empty {
+  display: none;
+}
+.public-practice-guide a {
+  display: inline-block;
+  padding-block: 0.65rem;
+  color: var(--blue);
+}
+
+/* Keep the current target beside the hand guide on an adult's laptop.
+   The existing typing view follows the current word as this window scrolls. */
+@media (min-width: 750px) and (min-height: 651px) {
+  html[data-size='large'][data-mode='adult'] #prompt {
+    max-height: clamp(2.25em, calc(100svh - 790px), 3.9em);
+  }
+  html[data-size='large'] .studio {
+    padding-top: 1rem;
+  }
+  html[data-size='large'] .studio-head {
+    margin-bottom: 0.75rem;
+  }
+  html[data-size='large'] .line-head {
+    padding-top: 0.7rem;
+  }
+}
