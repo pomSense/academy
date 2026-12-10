@@ -11,6 +11,7 @@
     <title>Gold Academy · Open studios</title>
     <link rel="stylesheet" href="campus.css" />
     <script type="module" src="home.js"></script>
+    <script type="module" src="coast.js"></script>
   </head>
   <body>
     <a tabindex="0" class="skip" href="#main">Skip to lessons</a>
@@ -58,18 +59,34 @@
           <p id="speech-status" role="status"></p>
           <div id="suggestions" aria-live="polite"></div>
         </section>
-        <a
-          tabindex="0"
-          class="expedition"
-          href="https://pomsense.github.io/academy-listening-room/field-trip/"
-          ><img alt="A mountain lookout above the cloud line" src="media/cloudbreak.jpg" />
-          <div class="expedition-caption">
-            <span class="overline">Playable field trip</span>
-            <h2>Cloudbreak Pass</h2>
-            <p>Walk the ridge. Take two bearings. Find the missing balloon.</p>
-            <span class="scene-cta">Enter the pass <b aria-hidden="true">↗</b></span>
-          </div></a
-        >
+        <section id="coast" class="coast" aria-labelledby="coast-title">
+          <div class="coast-view">
+            <canvas id="coast-scene" aria-hidden="true"></canvas>
+            <div class="coast-title">
+              <p>Life science field trip</p>
+              <h2 id="coast-title">Lampwick Cove</h2>
+            </div>
+          </div>
+          <div class="coast-deck">
+            <p class="coast-question">As the tide slips away, which anemones stay open?</p>
+            <div id="coast-controls" hidden>
+              <div class="coast-sites" role="group" aria-label="Choose a lookout">
+                <button type="button" id="kelp-step" aria-describedby="coast-reading" aria-pressed="true">Kelp-step ledge</button>
+                <button type="button" id="sheltered-bowl" aria-describedby="coast-reading" aria-pressed="false">Sheltered bowl</button>
+              </div>
+              <div class="coast-time">
+                <button type="button" id="coast-play">Watch the ebb</button>
+                <label class="coast-slider">
+                  <span class="visually-hidden">Tide in the cove</span>
+                  <input type="range" id="coast-tide" min="0" max="100" value="0" />
+                  <span class="coast-ends" aria-hidden="true"><span>High tide</span><span>Low tide</span></span>
+                </label>
+              </div>
+              <p id="coast-reading"><span></span><span></span></p>
+            </div>
+            <a class="coast-enter" href="./library/#course/life-science/intertidal-surveys/anemone-watch">Start the shore survey <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
       </div>
       <section id="studios" aria-labelledby="studio-title">
         <div class="section-head">
@@ -124,6 +141,14 @@
               <p>Four trays, two queues. Choose what to bake before the regatta crowd arrives.</p>
             </div></a
           >
+          <a class="tile" href="https://pomsense.github.io/academy-listening-room/field-trip/">
+            <img src="media/cloudbreak.jpg" alt="" loading="lazy" />
+            <div>
+              <span class="overline">Mountain navigation</span>
+              <h3>Cloudbreak Pass</h3>
+              <p>Walk the ridge. Take two bearings. Find the missing balloon.</p>
+            </div>
+          </a>
           <a class="tile" href="./field-science/"
             ><img src="studios/strata/tidepool/ash-lagoon.webp" alt="" loading="lazy" />
             <div>

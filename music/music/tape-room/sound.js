@@ -1,3 +1,4 @@
+import { tempoClock } from '../tempo-map.js';
 import { reels, reelLength } from './model.js';
 
 const rate = 32000,
@@ -106,16 +107,18 @@ export function playCut(ctx, bus, reel, cuts, slice, at, limit = 3, level = 0.84
     gain.disconnect();
   };
   node.start(at, slice < 0 ? reelLength / 1000 - to : from, duration);
+  return node;
 }
-export async function tapeClip(reel, edit, mode, tempo, which = 1) {
-  const halfBeat = 30 / tempo;
+export async function tapeClip(reel, edit, mode, tempo, which = 1, fromBeat = 0) {
+  const clock = tempoClock(typeof tempo === 'number' ? {tempo} : tempo, fromBeat);
+  const loopEnd = clock.seconds(edit.pattern.length / 2);
   const bounds = [0, ...edit.cuts, reelLength];
   const duration =
     mode === 'source'
       ? reelLength / 1000
       : mode === 'slice'
         ? (bounds[which] - bounds[which - 1]) / 1000
-        : edit.pattern.length * halfBeat;
+        : loopEnd;
   const ctx = new OfflineAudioContext(2, Math.ceil(rate * duration), rate);
   if (mode === 'source') {
     const node = ctx.createBufferSource();
@@ -123,9 +126,15 @@ export async function tapeClip(reel, edit, mode, tempo, which = 1) {
     node.connect(ctx.destination);
     node.start(0);
   } else if (mode === 'slice') playCut(ctx, ctx.destination, reel, edit.cuts, which, 0);
-  else
-    edit.pattern.forEach((slice, step) =>
-      playCut(ctx, ctx.destination, reel, edit.cuts, slice, step * halfBeat, halfBeat),
-    );
+  else {
+    edit.pattern.forEach((slice, step) => {
+      const start = clock.seconds(step / 2);
+      playCut(ctx, ctx.destination, reel, edit.cuts, slice, start, clock.seconds((step+1)/2)-start);
+    });
+    for (const hit of edit.hits || []) {
+      const start = clock.atTick(hit.tick);
+      playCut(ctx, ctx.destination, reel, edit.cuts, hit.slice, start, loopEnd-start, .84*hit.velocity/100);
+    }
+  }
   return ctx.startRendering();
 }

@@ -1,0 +1,1 @@
+const e=/\b(?:sea anemones?|anemone watch|lampwick cove|intertidal survey|(?:tide[- ]?pool|intertidal) (?:animals?|organisms?|life))\b/i,t=/\b(?:harbou?r reflections?|smudg(?:e|ing) (?:the |my |wet |oil )*paint|pull(?:ing)? (?:a |the )?(?:painted light|wet pigment) (?:through|across) (?:the )?water)\b/i;export{e as anemoneGoal,t as reflectionGoal};

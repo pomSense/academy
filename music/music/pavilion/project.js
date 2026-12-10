@@ -1,3 +1,4 @@
+import { restoreTape, validPadHits, goodCuts, reels } from '../tape-room/model.js';
 import {validMark} from '../tempo-map.js';
 import {newScore} from '../score.js';
 import {PPQ,ticksIn} from '../meter.js';
@@ -35,10 +36,16 @@ function toHit([beat,drum,velocity]) {return {tick:beat*PPQ,drum,velocity};}
 
 // Only authored choices travel. Mara's two answers come from the same performance
 // model that generated them on stage, for both editable files and local drafts.
+function editableTape(tape){
+  const entries=Object.entries(tape.reels).map(([id,edit])=>[id,{
+    marker:edit.marker,cuts:edit.cuts,pattern:edit.pattern,hits:edit.hits||[],
+  }]);
+  return {reel:tape.reel,reels:Object.fromEntries(entries)};
+}
 export function encodePiece(score) {
   return JSON.stringify({
     format:'pavilion-sessions',version:1,title:score.title,tempo:score.tempo,instrument:score.voice,...(score.tempoPoints?.length && {tempoPoints:score.tempoPoints}),
-    bars:parts(score).slice(0,2).map(section=>({hits:section.drumTake.hits,melody:section.melody})),
+    bars:parts(score).slice(0,2).map(section=>({hits:section.drumTake.hits,melody:section.melody,...(section.tape && {tape:editableTape(section.tape)})})),
   });
 }
 
@@ -71,6 +78,15 @@ export function decodePiece(text) {
          !Number.isInteger(length)||length<1||length>4||step+length>16||times.has(step))
         throw Error('Invalid note.');
       times.add(step);
+    }
+    if(bar.tape!==undefined){
+      const t=bar.tape;
+      if(!t?.reels || !Object.hasOwn(reels,t.reel) || !Object.hasOwn(t.reels,t.reel) ||
+         Object.entries(t.reels).some(([key,e])=>!Object.hasOwn(reels,key) || !goodCuts(e?.cuts) ||
+           !Array.isArray(e.pattern) || e.pattern.length!==8 ||
+           !e.pattern.every(n=>Number.isInteger(n) && Math.abs(n)<=4) ||
+           (e.hits!==undefined && !validPadHits(e.hits,4))))throw Error('Invalid tape recording.');
+      sections[i].tape=restoreTape(t,4);
     }
     sections[i].drumTake=take;
     sections[i].melody=bar.melody.map(note=>[...note]).sort((a,b)=>a[0]-b[0]);

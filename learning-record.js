@@ -1,9 +1,10 @@
+import { courseCheckIn, latestCourseStage } from './curriculum/study-check.js';
 import { guestSnapshot } from './curriculum/guest.js';
 import { findLesson } from './curriculum/catalog.js';
 
 // A shared browser cannot establish who did the work. The record describes
 // saved attempts on this device and is opened only for an explicit recall request.
-export async function guestRecord() {
+export async function guestRecord(study) {
   const library = [{ title: 'Browse the course library', href: './library/' }];
   let snapshot;
   try {
@@ -12,6 +13,15 @@ export async function guestRecord() {
     return {
       reply: 'I couldn’t read this browser’s lesson history. You can still choose a lesson.',
       links: library,
+    };
+  }
+  if (study) {
+    const result = courseCheckIn(snapshot, study);
+    return {
+      reply: 'From the course attempts saved in this browser: ' + result.reply,
+      links: result.items.map(item => ({
+        title:item.title, href:'./library/#' + item.path, note:item.note,
+      })),
     };
   }
   const key = snapshot.last;
@@ -23,6 +33,18 @@ export async function guestRecord() {
         'This browser has no saved course attempts yet. Choose a lesson and try its first example.',
       links: library,
     };
+  const latest = latestCourseStage(entry);
+  if (latest?.phase.startsWith('recall-')) {
+    const visit = Number(latest.phase.slice(-1));
+    const stage = latest.stage;
+    const outcome = stage.correct
+      ? (stage.helped ? 'completed after opening the explanation.' : stage.tried.length > 1 ? 'completed after a retry.' : 'completed on the first try without a hint.')
+      : (stage.helped ? 'still open after a learner requested the explanation.' : 'still open after an attempt.');
+    return {
+      reply: 'The latest work saved in this browser was a delayed review of “' + found.lesson.title + '”. The review is ' + outcome,
+      links:[{title:'Reopen review ' + visit, href:'./library/#course/' + key + '/review/' + visit}],
+    };
+  }
   const stage =
     entry.transfer.correct || entry.transfer.tried.length || entry.transfer.helped
       ? 'transfer'

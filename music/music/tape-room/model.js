@@ -1,8 +1,10 @@
+import { PPQ } from '../meter.js';
 // Times are source milliseconds, independent of the composition's tempo.
 export const reelLength = 2400;
 export const reels = {
   glass: {
     title: 'Under glass',
+    padCall:3, padReply:1,
     attacks: [50, 645, 1240, 1860],
     pitches: [60, 64, 72, 67],
     colors: ['walnut bar', 'copper bowl', 'glass bell', 'low chime'],
@@ -19,6 +21,7 @@ export const reels = {
   },
   rain: {
     title: 'After the shower',
+    padCall:2, padReply:4,
     attacks: [70, 528, 1125, 1760],
     pitches: [62, 55, 69, 74],
     colors: ['water bell', 'low wood', 'reed rattle', 'bright chime'],
@@ -34,9 +37,18 @@ export const reels = {
     ],
   },
 };
+export const maxPadStrikes = 48;
+export function validPadHits(hits, beats) {
+  return Array.isArray(hits) && hits.length <= maxPadStrikes &&
+    hits.every((h, index) => Number.isInteger(h?.tick) && h.tick >= 0 && h.tick < beats * PPQ &&
+      Number.isInteger(h.slice) && h.slice >= 1 && h.slice <= 4 && Number.isInteger(h.velocity) &&
+      h.velocity >= 1 && h.velocity <= 127 && (index === 0 || h.tick >= hits[index - 1].tick));
+}
+
 export function blankEdit(reel, beats) {
   return {
     marker: reels[reel].marker,
+    hits: [],
     cuts: [...reels[reel].defaultCuts],
     pattern: Array(beats * 2).fill(0),
     hint: false,
@@ -83,6 +95,7 @@ export function restoreTape(raw, beats) {
     }
     editions[key] = {
       ...content,
+      hits: validPadHits(sheet.hits, beats) ? sheet.hits.map(({tick, slice, velocity}) => ({tick, slice, velocity})) : [],
       marker: [1, 2, 3].includes(sheet.marker) ? sheet.marker : reels[key].marker,
       hint: sheet.hint === true,
       checks,
@@ -92,8 +105,8 @@ export function restoreTape(raw, beats) {
 }
 export function soundEdit(tape) {
   const edit = tape?.reels?.[tape.reel];
-  return edit?.pattern.some(Boolean)
-    ? { reel: tape.reel, cuts: [...edit.cuts], pattern: [...edit.pattern] }
+  return edit && (edit.pattern.some(Boolean) || edit.hits?.length)
+    ? { reel: tape.reel, cuts: [...edit.cuts], pattern: [...edit.pattern], ...(edit.hits?.length && {hits: edit.hits.map(h => ({...h}))}) }
     : null;
 }
 export function evaluateTake(reel, edit) {

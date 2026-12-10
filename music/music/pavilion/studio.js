@@ -1,3 +1,5 @@
+import { tapeDesk } from '../tape-room/desk.js';
+import { soundEdit } from '../tape-room/model.js';
 import {mountTempoDesk} from '../tempo-desk.js';
 import {createPlayer,renderSong,wav} from '../audio.js';
 import {midi} from '../midi.js';
@@ -13,7 +15,7 @@ const $=id=>document.getElementById(id);
 const shelf='academy.pavilion.v1';
 const status=document.querySelector('[data-file-status]');
 const player=createPlayer(()=>{},()=>{});
-let score,desk,conductor,lastStored=null,editNumber=0,busy=false;
+let score,desk,conductor,tape,lastStored=null,editNumber=0,busy=false;
 function preference(key,fallback){
   try{return localStorage.getItem(shelf+'.'+key)??fallback;}catch{return fallback;}
 }
@@ -50,27 +52,35 @@ function edit(fn){fn();saveDraft();refresh();}
 function assignedBar(){return parts(score)[Number($('bar').value)];}
 function step(){return Number($('beat').value);}
 function refresh(){
-  conductor?.refresh();
+  conductor?.refresh();tape?.refresh();
   $('title').value=score.title;$('tempo').value=score.tempo;$('instrument').value=score.voice;
   const rows=parts(score),melody=assignedBar().melody;
   const audible=rows.some(bar=>bar.drumTake.hits.length||bar.melody.length);
-  $('wave').disabled=busy||!audible;$('midi').disabled=!audible;
+  $('wave').disabled=busy||!(audible||rows.some(bar=>soundEdit(bar.tape)));$('midi').disabled=!audible;
   $('remove').disabled=!melody.some(note=>note[0]===step());
   const instrument=$('instrument').selectedOptions[0].textContent;
   const label=$('bar').selectedOptions[0].textContent;
   document.querySelector('[data-melody-line]').textContent=label+' · '+instrument+' · '+(melody.length?
     melody.map(([pos,pitch])=>noteName(pitch)+' on '+onBeat(pos*PPQ/4)).join(' · '):'Rest');
 }
-function stop(){conductor?.stop();keyboard.stop();desk?.stop();player.stop();}
+function stop(){tape?.stop();conductor?.stop();keyboard.stop();desk?.stop();player.stop();}
 function open(scoreToOpen){
-  conductor?.stop();keyboard.stop();desk?.dispose();player.stop();score=scoreToOpen;
+  tape?.close();tape=null;conductor?.stop();keyboard.stop();desk?.dispose();player.stop();score=scoreToOpen;
+  const previous=$('tape-room'), room=document.createElement('details'), summary=document.createElement('summary');
+  room.id=previous.id;room.className=previous.className;summary.textContent='Glasshouse Tape Room';room.append(summary);previous.replaceWith(room);
   const seat=$('stage');seat.replaceChildren();
-  desk=mountDuet(seat,{score,player,commit:edit,stopOther(){conductor?.stop();}});
-  conductor=mountTempoDesk($('tempo-lane'),{getScore:()=>score,edit,player,stopOther(){keyboard.stop();desk.stop();}});
+  desk=mountDuet(seat,{score,player,commit:edit,stopOther(){tape?.stop();conductor?.stop();}});
+  conductor=mountTempoDesk($('tempo-lane'),{getScore:()=>score,edit,player,stopOther(){tape?.stop();keyboard.stop();desk.stop();}});
   const quiet=seat.querySelector('[data-duet-quiet]'), tempoQuiet=$('tempo-lane').querySelector('[data-tempo-quiet]');
+  const partLabel=document.createElement('label'),part=document.createElement('select');
+  partLabel.append('Tape bar ',part);part.add(new Option('First bar','0'));part.add(new Option('Second bar','1'));
+  room.append(partLabel);
+  tape=tapeDesk(room,{score,current:()=>parts(score)[Number(part.value)],save:saveDraft,mutate:edit,download:downloadFile,
+    quiet:()=>quiet.checked,stopOther(){conductor?.stop();keyboard.stop();desk.stop();player.stop();}});
+  part.onchange=()=>{tape.stop();tape.refresh();};
   quiet.checked=tempoQuiet.checked=preference('quiet','false')==='true';
   for(const item of [quiet,tempoQuiet])item.addEventListener('change',()=>{
-    keyboard.stop();conductor.stop();desk.stop();
+    tape?.stop();keyboard.stop();conductor.stop();desk.stop();
     quiet.checked=tempoQuiet.checked=item.checked;
     remember('quiet',String(item.checked));
   });
@@ -82,7 +92,7 @@ function open(scoreToOpen){
 const keyboard=mountKeyboard($('keys'),{
   choose(pitch){$('pitch').value=String(pitch);},
   sound(pitch){
-    conductor?.stop();desk.stop();
+    tape?.stop();conductor?.stop();desk.stop();
     if(!$('stage').querySelector('[data-duet-quiet]').checked)
       return player.hold(pitch,score.voice,.15,()=>{status.textContent='Sound is unavailable. The keyboard still shows each note.';});
   },
@@ -143,6 +153,14 @@ try{
   open(openingPiece());
   status.textContent='The local draft could not be opened. You can still open an editable file.';
 }
+function openLinkedRoom(){
+  if(location.hash !== '#tape-room')return;
+  const room=$('tape-room');
+  room.open=true;
+  requestAnimationFrame(()=>room.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange',openLinkedRoom);
+openLinkedRoom();
 window.addEventListener('pagehide',stop);
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./offline.js').then(()=>navigator.serviceWorker.ready)

@@ -993,3 +993,73 @@
 .pa-sign-intro { display:flex; align-items:center; gap:1em; justify-content:space-between; }
 .pa-sign-intro canvas { width:clamp(90px,22%,155px); height:auto; border-radius:4px; }
 @media(max-width:580px){.pa-sign-intro{align-items:flex-start;flex-direction:column;gap:.25em}.pa-sign-intro canvas{width:145px}}
+
+.pa-reflection {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(11rem, 1fr);
+  align-items: center;
+  gap: 0.55rem 1.2rem;
+  padding: 1.15rem 1.35rem;
+  margin: 0.65rem 0 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.pa-reflection h2,
+.pa-reflection p {
+  margin: 0 0 0.55rem;
+}
+.pa-reflection p {
+  max-width: 78ch;
+}
+.pa-reflection-options {
+  grid-column: 1;
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pa-reflection-options label {
+  display: grid;
+  gap: 0.2rem;
+}
+.pa-reflection [aria-live]:not(:empty) {
+  margin: 0.65rem 0 0;
+}
+
+.pa-reflection[hidden] {
+  display: none;
+}
+.pa-reflection-pair {
+  grid-column: 2;
+  grid-row: 1/3;
+  display: flex;
+  gap: 0.45rem;
+}
+.pa-reflection-pair figure {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.pa-reflection-pair canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 0.35rem;
+}
+.pa-reflection-pair figcaption {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+.pa-reflection [aria-live] {
+  grid-column: 1/-1;
+}
+@media (max-width: 700px) {
+  .pa-reflection {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pa-reflection-pair {
+    max-width: 22rem;
+  }
+}

@@ -227,10 +227,15 @@ function schedule(ctx, bus, p, s, step, start, lanes, buses, clock, bar) {
         'pad',
         null,
       );
-  if(step%2===0 && level('drums')>0){
+  if(level('drums')>0){
     const reel = s.tape?.reel ?? s.tapeAudio?.reel;
     const edit = s.tape ? s.tape.reels[reel] : s.tapeAudio;
-    if (edit) playCut(ctx, buses.drums.input, reel, edit.cuts, edit.pattern[step / 2], start, span(left,PPQ/2), level('drums') * .84);
+    if (edit && step % 2 === 0) playCut(ctx, buses.drums.input, reel, edit.cuts, edit.pattern[step / 2], start, span(left,PPQ/2), level('drums') * .84);
+    for (const hit of edit?.hits || []) {
+      if (hit.tick >= left && hit.tick < right)
+        playCut(ctx, buses.drums.input, reel, edit.cuts, hit.slice, noteStart(hit.tick),
+          span(hit.tick, beatsIn(p) * PPQ - hit.tick), level('drums') * .84 * hit.velocity / 100);
+    }
   }
   for (const {tick,drum:part,velocity} of lanes.drums) {
     if (tick >= left && tick < right) {
@@ -269,7 +274,8 @@ export function songWindow(p, seconds) {
       lanes[track]=audible(track) ? lanes[track].filter(note=>note.tick<cutoff) : [];
     const tape=audible('drums') ? soundEdit(section.tape) : null;
     if(tape)tape.pattern=tape.pattern.map((value,i)=>i*PPQ/2<cutoff?value:0);
-    return {lanes,...(tape?.pattern.some(Boolean) && {tape}),chords:audible('chords') ? section.chords.filter((_,i)=>i*PPQ<cutoff) : [],
+    if (tape?.hits) tape.hits=tape.hits.filter(hit=>hit.tick<cutoff);
+    return {lanes,...((tape?.pattern.some(Boolean) || tape?.hits?.length) && {tape}),chords:audible('chords') ? section.chords.filter((_,i)=>i*PPQ<cutoff) : [],
       plucked:lanes.bass.length>0 && Boolean(section.bassPerformance?.length)};
   });
   const frames=Math.ceil(32000*Math.min(seconds,clock.seconds(p.song.length*beatsIn(p))+songTail(p,.4)));
@@ -358,7 +364,7 @@ export function wav(buffer) {
 }
 export function createPlayer(onStep, onEnd) {
   let ctx, monitor, liveTracks, mono = false, solo = null,
-    bus,
+    bus,releaseGain,renderedSource,
     timer,
     animation,
     revision = 0;
@@ -372,13 +378,37 @@ export function createPlayer(onStep, onEnd) {
     if (ctx.state !== 'running') await ctx.resume();
     return ctx;
   }
+  function playbackBus(context, destination, compressed = true) {
+    releaseGain=context.createGain();
+    releaseGain.connect(destination);
+    return compressed ? output(context,releaseGain) : releaseGain;
+  }
   function stop() {
     revision++;
     clearInterval(timer);
     cancelAnimationFrame(animation);
     if (bus) {
-      bus.disconnect();
-      bus = null;
+      // Disconnection midway through a sample makes a hard edge at the speakers.
+      // Every play owns its release so a fast replay cannot cancel the next take.
+      const channel=bus, fader=releaseGain, source=renderedSource, context=ctx;
+      bus=releaseGain=renderedSource=null;
+      const t=ctx.currentTime, end=t+.014;
+      fader.gain.setValueAtTime(1,t);
+      fader.gain.linearRampToValueAtTime(.015,t+.008);
+      fader.gain.linearRampToValueAtTime(0,end);
+      if(source)source.stop(end);
+      const finish=()=>{
+        // A modal can suspend WebKit before the scheduled release completes.
+        // Its audio clock has stopped, so remove this retired source before resume.
+        if(context.state==='running' && context.currentTime<end){
+          setTimeout(finish,16);return;
+        }
+        if(source && context.state!=='running')source.stop();
+        source?.disconnect();
+        channel.disconnect();
+        if(channel!==fader)fader.disconnect();
+      };
+      setTimeout(finish,35);
     }
     liveTracks = null;
     onEnd();
@@ -388,7 +418,7 @@ export function createPlayer(onStep, onEnd) {
     const ticket = revision;
     const c = await connect();
     if (ticket !== revision) return;
-    bus = output(c, monitor);
+    bus = playbackBus(c, monitor);
     const buses = liveTracks = trackBuses(c,bus,p,auditionTrack || solo);
     let st = from,
       bar = 0,
@@ -451,7 +481,7 @@ export function createPlayer(onStep, onEnd) {
     const ticket = revision,
       c = await connect();
     if (ticket !== revision) return;
-    bus = output(c, monitor);
+    bus = playbackBus(c, monitor);
     const start = c.currentTime + 0.04;
     pitches.forEach((pitch, i) =>
       voice(c, bus, pitch, start + i * 0.28, 0.2, 0.24, 'keys', 0),
@@ -536,12 +566,17 @@ export function createPlayer(onStep, onEnd) {
       const ticket = revision, c = await connect();
       if (ticket !== revision) return false;
       // A directional reference must reach stereo speakers even during mono audition.
-      bus = c.createGain();
-      bus.connect(c.destination);
-      const source = c.createBufferSource();
+      bus = playbackBus(c, c.destination, false);
+      const source = renderedSource = c.createBufferSource();
       source.buffer = buffer;
       source.connect(bus);
-      source.onended = () => { if (ticket === revision) stop(); };
+      source.onended = () => {
+        if (ticket === revision) {
+          renderedSource=null;
+          source.disconnect();
+          stop();
+        }
+      };
       const start = c.currentTime;
       source.start(start);
       if (onPosition) {
@@ -617,7 +652,9 @@ export function createPlayer(onStep, onEnd) {
     },
     dispose() {
       stop();
-      if (ctx && ctx.state !== 'closed') void ctx.close().catch(() => {});
+      const retiring=ctx;
+      ctx=null;
+      if(retiring && retiring.state!=='closed')setTimeout(()=>void retiring.close().catch(()=>{}),50);
     },
   };
 }

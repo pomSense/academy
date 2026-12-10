@@ -32,3 +32,5 @@ input[type=text],input:not([type]),input[type=number],select{background:#fff;col
 .keys .sharp{min-width:0;justify-self:center;width:64%;height:64%;z-index:1;background:linear-gradient(95deg,#0a1a29,#2d4659);color:#fff;border-color:#0e2333;font-size:.82em}
 .keys kbd{font:inherit;font-size:.61em;opacity:.75}.keys [data-sounding=true].natural{background:#d1e5ff;box-shadow:inset 0 -.12em 0 #83a5ca}.keys [data-sounding=true].sharp{background:#1a56b6}
 @media(max-width:540px){.keys{grid-template-rows:5.5rem}.keys .sharp{font-size:.67em}.keys .natural{font-size:.85em}}
+#tape-room{display:block}#tape-room>summary{font-size:1.26em;font-weight:700;color:#183452;cursor:pointer}
+#tape-room>label{display:block;margin:1rem 0}#tape-room .tape-controls{padding:0}
