@@ -186,7 +186,7 @@
   touch-action: none;
   cursor: crosshair;
 }
-.pa-sheet canvas:last-child {
+.pa-sheet canvas[data-ui="overlay"] {
   pointer-events: none;
 }
 .pa-canvasfoot {
@@ -976,3 +976,20 @@
 
 .pa-framing-board [data-active-view] { display:inline-block; font:600 .68em/1.35 system-ui,sans-serif; color:#185686; border-bottom:2px solid #83b5d5; vertical-align:middle; margin-left:.25rem }
 .pa-framing-board [data-active-view][hidden] { display:none }
+
+.pa-sign-desk { background:#f4f8fb; color:#18394e; border-block:1px solid #bcced9; padding:1em; }
+.pa-sign-desk h2 { font:650 1.25em/1.25 system-ui,sans-serif; margin:0; }
+.pa-sign-desk p { margin:.5em 0; max-width:64ch; }
+.pa-sign-desk button,.pa-sign-desk select { min-height:44px; margin:.15em .24em .15em 0; border:1px solid #a4bbc8; background:#fff; }
+.pa-sign-desk :is([data-sign="fit"], [data-sign="keep"]) { background:#17547f; color:#fff; }
+.pa-sign-desk :is([data-sign="fit"], [data-sign="keep"]):hover:not(:disabled) { background:#0d3a5d; }
+.pa-sign-desk [data-sign=error]:empty { display:none; }
+.pa-sign-handles { position:absolute; inset:0; pointer-events:none; }
+.pa-sign-handles button { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; border:0; padding:0; pointer-events:auto; touch-action:none; background:transparent; color:#fff; font:700 1rem/1 system-ui,sans-serif; isolation:isolate; }
+.pa-sign-handles button::before { content:""; position:absolute; inset:7px; z-index:-1; border-radius:50%; background:#17445e; border:2px solid #fff; box-shadow:0 0 0 1px #123950; }
+.pa-sign-handles button[aria-pressed=true]::before { background:#a64816; }
+.pa-sign-handles button:focus-visible { outline:3px solid #1261ba; outline-offset:1px; border-radius:100%; }
+
+.pa-sign-intro { display:flex; align-items:center; gap:1em; justify-content:space-between; }
+.pa-sign-intro canvas { width:clamp(90px,22%,155px); height:auto; border-radius:4px; }
+@media(max-width:580px){.pa-sign-intro{align-items:flex-start;flex-direction:column;gap:.25em}.pa-sign-intro canvas{width:145px}}

@@ -1,3 +1,4 @@
+import { tempoClock } from './tempo-map.js';
 import {soundEdit} from './tape-room/model.js';
 import {playCut} from './tape-room/sound.js';
 import { soundingNotes } from './pedal.js';
@@ -6,7 +7,6 @@ import { beatsIn, stepsIn } from './meter.js';
 import { levelAt } from './automation.js';
 import { CHORDS, PPQ, TRACKS, trackPan, gridTick, pitchedEvents, drumEvents } from './score.js';
 const noiseBuffers = new WeakMap();
-const stepLength = (p) => 15 / p.tempo;
 function offset(p, step) {
   return (gridTick(p, step) * 60) / (p.tempo * PPQ);
 }
@@ -176,7 +176,7 @@ function monitorBus(ctx, mono) {
 }
 // Scheduling each segment on a shared track gain also changes notes that are
 // already ringing. Note velocity and articulation stay inside this gain stage.
-function scheduleGains(buses,p,bar,step,start) {
+function scheduleGains(buses,p,bar,step,start,clock) {
   const tick = gridTick(p,step)/PPQ, next=gridTick(p,step+1)/PPQ;
   const at = bar * beatsIn(p) + tick, end = bar * beatsIn(p) + next;
   for (const track of TRACKS) {
@@ -184,32 +184,34 @@ function scheduleGains(buses,p,bar,step,start) {
     if(!buses[track])continue;
     const gain=buses[track].input.gain;
     gain.setValueAtTime(levelAt(points,at)/100,start);
-    gain.linearRampToValueAtTime(levelAt(points,end)/100,start+(next-tick)*60/p.tempo);
+    gain.linearRampToValueAtTime(levelAt(points,end)/100,start+clock.seconds(end)-clock.seconds(at));
   }
 }
-function schedule(ctx, bus, p, s, step, start, lanes, buses) {
+function schedule(ctx, bus, p, s, step, start, lanes, buses, clock, bar) {
+  const left = gridTick(p,step), right = gridTick(p,step+1);
+  const origin = Math.max(0,bar) * beatsIn(p) * PPQ;
+  const timeAt = tick => clock.atTick(origin+tick);
+  const noteStart = tick => start + timeAt(tick) - timeAt(left);
+  const span = (tick,length) => timeAt(tick+length)-timeAt(tick);
   const level = (t) => (p.mix[t].mute ? 0 : p.mix[t].level / 100);
   for (const t of ['melody', 'bass']) {
-    const left = gridTick(p, step),
-      right = gridTick(p, step + 1),
-      secondsPerTick = 60 / (p.tempo * PPQ);
     for (const { tick, pitch, length, fingerLength = length, velocity } of lanes[t])
       if (tick >= left && tick < right) {
         if(t==='bass' && s.bassPerformance?.length) {
-          pizzicato(ctx,buses.bass.input,pitch,start+(tick-left)*secondsPerTick,length*secondsPerTick,level(t)*.37*velocity/96);
+          pizzicato(ctx,buses.bass.input,pitch,noteStart(tick),span(tick,length),level(t)*.37*velocity/96);
           continue;
         }
         voice(
           ctx,
           buses[t].input,
           pitch,
-          start + (tick - left) * secondsPerTick,
-          length * secondsPerTick,
+          noteStart(tick),
+          span(tick,length),
           (level(t) * (t === 'bass' ? 0.34 : 0.28) * velocity) / 96,
           t === 'bass' ? 'bass' : p.voice,
           null,
           t === 'melody' ? p.leadEnvelope : null,
-          fingerLength * secondsPerTick,
+          span(tick,fingerLength),
         );
       }
   }
@@ -220,7 +222,7 @@ function schedule(ctx, bus, p, s, step, start, lanes, buses) {
         buses.chords.input,
         pitch,
         start,
-        stepLength(p) * 3.65,
+        span(left,PPQ*3.65/4),
         level('chords') * 0.107,
         'pad',
         null,
@@ -228,12 +230,11 @@ function schedule(ctx, bus, p, s, step, start, lanes, buses) {
   if(step%2===0 && level('drums')>0){
     const reel = s.tape?.reel ?? s.tapeAudio?.reel;
     const edit = s.tape ? s.tape.reels[reel] : s.tapeAudio;
-    if (edit) playCut(ctx, buses.drums.input, reel, edit.cuts, edit.pattern[step / 2], start, 30 / p.tempo, level('drums') * .84);
+    if (edit) playCut(ctx, buses.drums.input, reel, edit.cuts, edit.pattern[step / 2], start, span(left,PPQ/2), level('drums') * .84);
   }
-  const left = gridTick(p,step), right = gridTick(p,step+1);
   for (const {tick,drum:part,velocity} of lanes.drums) {
     if (tick >= left && tick < right) {
-      const at = start + (tick-left)*60/(p.tempo*PPQ);
+      const at = noteStart(tick);
       drum(ctx,buses.drums.input,part,at,level('drums')*velocity/(part===2 ? 72 : 100));
     }
   }
@@ -247,8 +248,8 @@ function songTail(p, minimum) {
 // Project only the scheduled notes and mix needed for the picture. Section names,
 // projects, muted parts and notes after the last frame stay in the music studio.
 export function songWindow(p, seconds) {
-  const barSeconds=beatsIn(p)*60/p.tempo;
-  const untilBeat=seconds*p.tempo/60;
+  const clock=tempoClock(p);
+  const untilBeat=clock.beatAt(seconds);
   const audible=track=>!p.mix[track].mute && p.mix[track].level>0;
   const automation={};
   for (const track of TRACKS) {
@@ -260,7 +261,7 @@ export function songWindow(p, seconds) {
     }
   }
   const mix=Object.fromEntries(TRACKS.map(track=>[track, audible(track) ? p.mix[track] : {mute:true,level:0,pan:0}]));
-  const bars=p.song.slice(0,Math.ceil(seconds/barSeconds)).map((id,bar)=>{
+  const bars=p.song.slice(0,Math.ceil(untilBeat/beatsIn(p))).map((id,bar)=>{
     const section=p.sections.find(s=>s.id===id);
     const cutoff=(untilBeat-bar*beatsIn(p))*PPQ;
     const lanes=lanesFor(p,section);
@@ -271,28 +272,29 @@ export function songWindow(p, seconds) {
     return {lanes,...(tape?.pattern.some(Boolean) && {tape}),chords:audible('chords') ? section.chords.filter((_,i)=>i*PPQ<cutoff) : [],
       plucked:lanes.bass.length>0 && Boolean(section.bassPerformance?.length)};
   });
-  const frames=Math.ceil(32000*Math.min(seconds,p.song.length*barSeconds+songTail(p,.4)));
-  return {kind:'song',frames,tempo:p.tempo,beatsPerBar:beatsIn(p),swing:p.swing,voice:p.voice,
+  const frames=Math.ceil(32000*Math.min(seconds,clock.seconds(p.song.length*beatsIn(p))+songTail(p,.4)));
+  return {kind:'song',frames,tempo:p.tempo,...(p.tempoPoints?.length && {tempoPoints:p.tempoPoints.filter((_,i,points)=>i===0 || points[i-1].beat<untilBeat)}),beatsPerBar:beatsIn(p),swing:p.swing,voice:p.voice,
     leadEnvelope:p.leadEnvelope,mix,automation,bars};
 }
 export async function renderSongWindow(p) {
   const rate=32000,ctx=new OfflineAudioContext(2,p.frames,rate),
     bus=output(ctx,monitorBus(ctx,false)),buses=trackBuses(ctx,bus,p);
+  const clock=tempoClock(p);
   p.bars.forEach(({lanes,chords,plucked,tape},bar)=>{
     const section={chords,tapeAudio:tape,bassPerformance:plucked ? [true] : []};
     for(let step=0;step<stepsIn(p);step++) {
-      const at=bar*beatsIn(p)*60/p.tempo+offset(p,step);
+      const at=clock.seconds(bar*beatsIn(p)+gridTick(p,step)/PPQ);
       if(at>=p.frames/rate) break;
-      scheduleGains(buses,p,bar,step,at);
-      schedule(ctx,bus,p,section,step,at,lanes,buses);
+      scheduleGains(buses,p,bar,step,at,clock);
+      schedule(ctx,bus,p,section,step,at,lanes,buses,clock,bar);
     }
   });
   return ctx.startRendering();
 }
-export async function renderSong(p, {mono = false, solo = null} = {}) {
+export async function renderSong(p, {mono = false, solo = null, tempoStartBeat = 0} = {}) {
   const rate = 32000,
-    barTime = stepsIn(p) * stepLength(p),
-    frames = Math.ceil(rate * (barTime * p.song.length + songTail(p, 0.4)));
+    clock = tempoClock(p,tempoStartBeat),
+    frames = Math.ceil(rate * (clock.seconds(beatsIn(p) * p.song.length) + songTail(p, 0.4)));
   const ctx = new OfflineAudioContext(2, frames, rate),
     bus = output(ctx, monitorBus(ctx, mono)),
     buses = trackBuses(ctx, bus, p, solo);
@@ -300,9 +302,9 @@ export async function renderSong(p, {mono = false, solo = null} = {}) {
     const s = p.sections.find((s) => s.id === id);
     const lanes = lanesFor(p, s);
     for (let st = 0; st < stepsIn(p); st++) {
-      const when=bar*barTime + offset(p,st);
-      if (buses) scheduleGains(buses,p,bar,st,when);
-      schedule(ctx,bus,p,s,st,when,lanes,buses);
+      const when=clock.seconds(bar*beatsIn(p)+gridTick(p,st)/PPQ);
+      if (buses) scheduleGains(buses,p,bar,st,when,clock);
+      schedule(ctx,bus,p,s,st,when,lanes,buses,clock,bar);
     }
   });
   return ctx.startRendering();
@@ -395,6 +397,7 @@ export function createPlayer(onStep, onEnd) {
       lanes,
       laneSection,
       laneSwing;
+    const clock = tempoClock(p);
     const queue = [];
     function pump() {
       while (!ending && when < c.currentTime + 0.12) {
@@ -413,11 +416,12 @@ export function createPlayer(onStep, onEnd) {
         const position = mode() === 'section' ? (sectionBar?.() ?? p.song.indexOf(id)) : bar % p.song.length;
         if (countOnly) countBeat(c, bus, st, when);
         else {
-          scheduleGains(buses,p,position,st,when);
-          schedule(c,bus,p,s,st,when,lanes,buses);
+          scheduleGains(buses,p,position,st,when,clock);
+          schedule(c,bus,p,s,st,when,lanes,buses,clock,position);
         }
         queue.push({ time: when, step: st, songBar: mode() === 'song' ? position : null, id });
-        when += offset(p, st + 1) - offset(p, st);
+        const beat=Math.max(0,position)*beatsIn(p);
+        when += clock.seconds(beat+gridTick(p,st+1)/PPQ) - clock.seconds(beat+gridTick(p,st)/PPQ);
         st++;
         if (st === through) {
           st = from;
@@ -561,7 +565,7 @@ export function createPlayer(onStep, onEnd) {
         leadEnvelope: score.leadEnvelope,
       };
       const s = structuredClone(section),
-        lanes = lanesFor(p, s);
+        lanes = lanesFor(p, s), clock=tempoClock(p);
       let monitoring = true,
         channel;
       void connect()
@@ -575,7 +579,7 @@ export function createPlayer(onStep, onEnd) {
             const target = start + offset(p, step);
             if (target < c.currentTime - 0.09) continue;
             const at = Math.max(c.currentTime + 0.003, target);
-            if (backing) schedule(c, channel, p, s, step, at, lanes, backingTracks);
+            if (backing) schedule(c, channel, p, s, step, at, lanes, backingTracks,clock,0);
             if (click) countBeat(c, channel, step, at);
           }
         })

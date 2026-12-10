@@ -1,3 +1,4 @@
+import { tempoClock } from './tempo-map.js';
 import {kit} from './drum-room/take.js';
 import { beatsIn, stepsIn, ticksIn } from './meter.js';
 import { levelAt } from './automation.js';
@@ -47,17 +48,16 @@ function track(events, end) {
 }
 export function midi(p) {
   const end = ticksIn(p) * p.song.length;
-  const us = Math.round(60000000 / p.tempo);
+  const clock = tempoClock(p);
   const data = [
     chunk('MThd', [0, 1, 0, 5, ppq >> 8, ppq & 255]),
     track(
       [
         { time: 0, order: 0, data: textEvent(p.title) },
-        {
-          time: 0,
-          order: 1,
+        ...clock.events.map(({beat,us}) => ({
+          time: Math.round(beat * ppq), order: 1,
           data: [255, 81, 3, us >> 16, (us >> 8) & 255, us & 255],
-        },
+        })),
         { time: 0, order: 2, data: [255, 88, 4, beatsIn(p), 2, 24, 8] },
       ],
       end,

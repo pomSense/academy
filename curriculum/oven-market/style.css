@@ -1,0 +1,183 @@
+.oven-room {
+  --oven-ink: #193a50;
+  --oven-blue: #236289;
+  display: grid;
+  gap: 1rem;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--oven-ink);
+}
+.oven-room header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.oven-room header p,
+.oven-room h3,
+.oven-room figure,
+.oven-room .oven-state {
+  margin: 0;
+}
+.oven-room h3 {
+  font-size: 1.28em;
+}
+.oven-room header p {
+  max-width: 54ch;
+  line-height: 1.45;
+}
+.oven-room figure {
+  overflow: hidden;
+  background: #20323b;
+  color: #fff;
+  border-radius: 0.85rem;
+}
+.oven-room canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: center/cover url('./river-bakery.jpg');
+  aspect-ratio: 16/9;
+}
+.oven-room figcaption {
+  padding: 0.52rem 0.85rem;
+  line-height: 1.45;
+  font-size: 0.94em;
+  color: #fff;
+  background: #1b384d;
+}
+.oven-room .oven-motion {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  cursor: pointer;
+}
+.oven-motion input {
+  order: -1;
+  min-height: 1.35rem;
+  width: 1.35rem;
+}
+.oven-controls,
+.oven-report,
+.oven-explain {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.oven-controls p,
+.oven-report p {
+  margin: 0;
+}
+.oven-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.oven-room button,
+.oven-room select,
+.oven-room input[type='number'] {
+  font: inherit;
+  min-height: 44px;
+  border: 1px solid #738c9a;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #163748;
+  padding: 0.5rem 0.7rem;
+}
+.oven-room button {
+  cursor: pointer;
+}
+.oven-room button:hover:enabled {
+  background: #edf6fb;
+}
+.oven-room button[data-open],
+.oven-room button[type='submit'] {
+  background: #185777;
+  color: #fff;
+}
+.oven-room button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.oven-room :focus-visible {
+  outline: 3px solid #167bab;
+  outline-offset: 2px;
+}
+.oven-slots {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  gap: 0.4rem;
+}
+.oven-slots li {
+  display: grid;
+  padding: 0.5rem;
+  background: #edf3f7;
+  border-bottom: 3px solid #9bb5c2;
+  border-radius: 0.35rem;
+}
+.oven-room table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+  text-align: left;
+}
+.oven-room caption {
+  text-align: left;
+  font-weight: 650;
+  padding: 0.3rem 0;
+}
+.oven-room th,
+.oven-room td {
+  padding: 0.3rem 0.45rem;
+  border-bottom: 1px solid #ccd8dd;
+}
+.oven-explain label {
+  display: grid;
+  grid-template-columns: minmax(10ch, 1fr) minmax(5em, 10em);
+  align-items: center;
+  gap: 0.5rem;
+}
+.oven-explain select,
+.oven-explain input {
+  min-width: 0;
+}
+.oven-controls > button {
+  justify-self: start;
+}
+@media (max-width: 560px) {
+  .oven-room th,
+  .oven-room td {
+    padding: 0.3rem 0.14rem;
+    overflow-wrap: anywhere;
+  }
+  .oven-explain label {
+    grid-template-columns: 1fr;
+  }
+  .oven-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .oven-room .oven-buttons > * {
+    flex: 1 1 7em;
+  }
+}
+.oven-room details[open] > label,
+.oven-room details[open] > div {
+  display: block;
+  margin-top: 0.8em;
+}
+.oven-room details[open] > label {
+  display: grid;
+  max-width: 18em;
+  gap: 0.3em;
+}
+.oven-room details[open] > .oven-buttons {
+  display: flex;
+}
+.oven-room button[aria-pressed='true'] {
+  color: #fff;
+  background: #185777;
+}

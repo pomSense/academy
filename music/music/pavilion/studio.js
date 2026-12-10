@@ -1,3 +1,4 @@
+import {mountTempoDesk} from '../tempo-desk.js';
 import {createPlayer,renderSong,wav} from '../audio.js';
 import {midi} from '../midi.js';
 import {mountKeyboard} from './keyboard.js';
@@ -12,7 +13,7 @@ const $=id=>document.getElementById(id);
 const shelf='academy.pavilion.v1';
 const status=document.querySelector('[data-file-status]');
 const player=createPlayer(()=>{},()=>{});
-let score,desk,lastStored=null,editNumber=0,busy=false;
+let score,desk,conductor,lastStored=null,editNumber=0,busy=false;
 function preference(key,fallback){
   try{return localStorage.getItem(shelf+'.'+key)??fallback;}catch{return fallback;}
 }
@@ -49,6 +50,7 @@ function edit(fn){fn();saveDraft();refresh();}
 function assignedBar(){return parts(score)[Number($('bar').value)];}
 function step(){return Number($('beat').value);}
 function refresh(){
+  conductor?.refresh();
   $('title').value=score.title;$('tempo').value=score.tempo;$('instrument').value=score.voice;
   const rows=parts(score),melody=assignedBar().melody;
   const audible=rows.some(bar=>bar.drumTake.hits.length||bar.melody.length);
@@ -59,14 +61,19 @@ function refresh(){
   document.querySelector('[data-melody-line]').textContent=label+' · '+instrument+' · '+(melody.length?
     melody.map(([pos,pitch])=>noteName(pitch)+' on '+onBeat(pos*PPQ/4)).join(' · '):'Rest');
 }
-function stop(){keyboard.stop();desk?.stop();player.stop();}
+function stop(){conductor?.stop();keyboard.stop();desk?.stop();player.stop();}
 function open(scoreToOpen){
-  keyboard.stop();desk?.dispose();player.stop();score=scoreToOpen;
+  conductor?.stop();keyboard.stop();desk?.dispose();player.stop();score=scoreToOpen;
   const seat=$('stage');seat.replaceChildren();
-  desk=mountDuet(seat,{score,player,commit:edit,stopOther(){}});
-  const quiet=seat.querySelector('[data-duet-quiet]');
-  quiet.checked=preference('quiet','false')==='true';
-  quiet.addEventListener('change',()=>{keyboard.stop();remember('quiet',String(quiet.checked));});
+  desk=mountDuet(seat,{score,player,commit:edit,stopOther(){conductor?.stop();}});
+  conductor=mountTempoDesk($('tempo-lane'),{getScore:()=>score,edit,player,stopOther(){keyboard.stop();desk.stop();}});
+  const quiet=seat.querySelector('[data-duet-quiet]'), tempoQuiet=$('tempo-lane').querySelector('[data-tempo-quiet]');
+  quiet.checked=tempoQuiet.checked=preference('quiet','false')==='true';
+  for(const item of [quiet,tempoQuiet])item.addEventListener('change',()=>{
+    keyboard.stop();conductor.stop();desk.stop();
+    quiet.checked=tempoQuiet.checked=item.checked;
+    remember('quiet',String(item.checked));
+  });
   seat.querySelector('[data-duet-status]').textContent=parts(score).slice(0,2).every(s=>s.drumTake.hits.length)?
     'Listen once. Move the first bar’s accent half a beat later, then listen for the bass note that follows it.':
     'Start on your first strike, or place a rhythm one beat at a time below.';
@@ -75,7 +82,7 @@ function open(scoreToOpen){
 const keyboard=mountKeyboard($('keys'),{
   choose(pitch){$('pitch').value=String(pitch);},
   sound(pitch){
-    desk.stop();
+    conductor?.stop();desk.stop();
     if(!$('stage').querySelector('[data-duet-quiet]').checked)
       return player.hold(pitch,score.voice,.15,()=>{status.textContent='Sound is unavailable. The keyboard still shows each note.';});
   },

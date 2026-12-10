@@ -256,6 +256,14 @@ footer {
 #suggestions p {
   margin: 0 0 0.35rem;
 }
+#suggestions .step-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-block: 0.6rem;
+}
+#suggestions .mic { margin: 0; }
 #suggestions a {
   display: inline-block;
   margin-right: 1rem;

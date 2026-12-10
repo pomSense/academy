@@ -5,7 +5,7 @@ const workspaceSubjects = [...studioSubjects,
   'computer-first-steps','history-source-lab','civics-workshop','clear-writing','spanish-everyday',
   'everyday-computing','history-speed-and-judgment','debate-workshop','artist-eye',
   'math-foundations','math-ratios','math-algebra','math-geometry','math-statistics','math-calculus','math-everyday',
-  'life-science','earth-history','field-surveying','organ-acoustics','earth-and-sky','matter-investigations','motion-and-energy','household-physics',
+  'market-economics','life-science','earth-history','field-surveying','organ-acoustics','earth-and-sky','matter-investigations','motion-and-energy','household-physics',
 ];
 export const productEventLabels = Object.freeze({
   studio_opened: 'Studio opens', progress_opened: 'Progress views',

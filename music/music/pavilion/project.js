@@ -1,3 +1,4 @@
+import {validMark} from '../tempo-map.js';
 import {newScore} from '../score.js';
 import {PPQ,ticksIn} from '../meter.js';
 import {restoreTake,maxStrikes} from '../drum-room/take.js';
@@ -36,7 +37,7 @@ function toHit([beat,drum,velocity]) {return {tick:beat*PPQ,drum,velocity};}
 // model that generated them on stage, for both editable files and local drafts.
 export function encodePiece(score) {
   return JSON.stringify({
-    format:'pavilion-sessions',version:1,title:score.title,tempo:score.tempo,instrument:score.voice,
+    format:'pavilion-sessions',version:1,title:score.title,tempo:score.tempo,instrument:score.voice,...(score.tempoPoints?.length && {tempoPoints:score.tempoPoints}),
     bars:parts(score).slice(0,2).map(section=>({hits:section.drumTake.hits,melody:section.melody})),
   });
 }
@@ -49,6 +50,12 @@ export function decodePiece(text) {
     throw Error('Unrecognized composition.');
   const score=emptyPiece();
   score.title=data.title;score.tempo=data.tempo;score.voice=data.instrument;
+  if (data.tempoPoints !== undefined) {
+    const marks=data.tempoPoints;
+    if(!Array.isArray(marks) || marks.length>16 || marks.some((p,i)=>!validMark(p,16) || (i && p.beat<=marks[i-1].beat)))
+      throw Error('Invalid tempo map.');
+    score.tempoPoints=marks.map(({beat,bpm})=>({beat,bpm}));
+  }
   const sections=parts(score);
   data.bars.forEach((bar,i)=>{
     if(!Array.isArray(bar?.hits)||bar.hits.length>maxStrikes||!Array.isArray(bar.melody)||bar.melody.length>8)

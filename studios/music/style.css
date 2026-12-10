@@ -1,3 +1,4 @@
+@import url("./tempo-lane.css");
 @import url("./drum-room/room.css");
 .music-room {
   --ms-melody: #344fc4;

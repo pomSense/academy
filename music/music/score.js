@@ -1,3 +1,4 @@
+import {restoreTempos} from './tempo-map.js';
 import {restoreTape,soundEdit} from './tape-room/model.js';
 import {restoreOrgan} from './wind-organ/model.js';
 import {restoreCue} from './picture-cue/model.js';
@@ -72,6 +73,7 @@ export function newScore(beats = 4) {
     beatsPerBar: beats,
     title: beats === 3 ? 'Lantern waltz' : 'Window light',
     tempo: 100,
+    tempoPoints: [],
     swing: 0,
     voice: 'keys',
     leadEnvelope: null,
@@ -235,6 +237,7 @@ export function restoreScore(raw) {
     .filter((id) => ids.has(id))
     .slice(0, 32);
   if (!p.song.length) p.song = [sections[0].id];
+  p.tempoPoints = restoreTempos(raw.tempoPoints, p.song.length * beatsIn(p));
   p.automation = restoreAutomation(raw.automation, p.song.length, TRACKS, p.beatsPerBar);
   p.automationStudy = restoreMixStudy(raw.automationStudy);
   p.stereoStudy = restoreStereoStudy(raw.stereoStudy);

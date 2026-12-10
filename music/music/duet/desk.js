@@ -1,3 +1,4 @@
+import {tempoClock} from '../tempo-map.js';
 import {beatsIn,ticksIn,PPQ} from '../meter.js';
 import {kit,maxStrikes} from '../drum-room/take.js';
 import {createInputClock} from '../input-clock.js';
@@ -141,7 +142,9 @@ export function mountDuet(host,{score,commit,player,stopOther}) {
   async function listen(onlyBass,earlier=false) {
     const s=earlier?previous:parts(score);if(!s||!s[2].bassPerformance.length||!s[3].bassPerformance.length)return;
     abandon(false);stopOther();playing=true;const id=audition;
-    const active=onlyBass?[2,3]:[0,1,2,3],tempo=score.tempo;
+    const active=onlyBass?[2,3]:[0,1,2,3];
+    const startBeat=Math.max(0,score.song.indexOf(s[active[0]].id))*beatCount;
+    const clock=tempoClock(score,startBeat);
     const marks=active.flatMap((i,n)=>(i<2?s[i].drumTake.hits:s[i].bassPerformance).map(h=>({
       tick:n*barTicks+h.tick,n:i<2?h.drum:h.pitch,velocity:h.velocity,role:i<2?'drums':'bass'}))).sort((a,b)=>a.tick-b.tick);
     const sub={...score,sections:s,song:active.map(i=>s[i].id),automation:{}};
@@ -150,7 +153,7 @@ export function mountDuet(host,{score,commit,player,stopOther}) {
     status.textContent=(quiet.checked?'Quiet rehearsal. ':'')+(earlier?'Playing the earlier duet, before you moved the accent.':onlyBass?'Follow Mara’s two-bar reply.':'Your drums lead for two bars. Mara answers for two.');
     function follow(seconds){
       if(disposed||id!==audition)return;
-      const tick=seconds*tempo*PPQ/60;
+      const tick=clock.beatAt(seconds)*PPQ;
       while(cursor<marks.length && marks[cursor].tick<=tick){const m=marks[cursor++];shine(m.role,m.n,m.velocity);}
       showPlayback(active,tick);
       if(earlier && !label.textContent.startsWith('Earlier · '))label.textContent='Earlier · '+label.textContent;
@@ -162,14 +165,14 @@ export function mountDuet(host,{score,commit,player,stopOther}) {
     if(!quiet.checked) {
       try{
         await player.warmup();
-        const buffer=await renderSong(sub);
+        const buffer=await renderSong(sub,{tempoStartBeat:startBeat});
         if(disposed||id!==audition)return;
         await player.reference(buffer,fraction=>follow(fraction*buffer.duration));
         if(id===audition)timer=setTimeout(finished,buffer.duration*1000+80);
         return;
       }catch{if(disposed||id!==audition)return;status.textContent='Audio is unavailable. The score will show both parts.';}
     }
-    const start=performance.now(),length=active.length*beatCount*60/tempo;
+    const start=performance.now(),length=clock.seconds(active.length*beatCount);
     function draw(){if(disposed||id!==audition)return;const sec=(performance.now()-start)/1000;follow(sec);if(sec<length)frame=requestAnimationFrame(draw);else finished();}
     draw();
   }

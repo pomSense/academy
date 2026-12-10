@@ -7,6 +7,7 @@
 <title>Pavilion Sessions · Academy</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="./music/pavilion/studio.css">
 <script type="module" src="./music/pavilion/studio.js"></script>
+<link rel="stylesheet" href="music/tempo-lane.css"/>
 </head>
 <body>
 <nav class="rail" aria-label="Academy navigation"><a href="../"><span aria-hidden="true">←</span> Academy</a><div role="group" aria-label="Display size"><button data-size="small" aria-pressed="false">Small</button><button data-size="medium" aria-pressed="true">Medium</button><button data-size="large" aria-pressed="false">Large</button></div></nav>
@@ -23,6 +24,7 @@
 <label>Hold the note<select id="length"><option value="1">Quarter beat</option><option value="2" selected>Half a beat</option><option value="4">One beat</option></select></label>
 </div><div class="actions"><button id="place">Place note</button><button id="remove">Lift note</button></div>
 <p data-melody-line aria-live="polite"></p></section>
+<section id="tempo-lane" class="sheet"></section>
 <section class="sheet files" aria-labelledby="piece-heading"><div><h2 id="piece-heading">Your piece</h2><p>This browser keeps your draft. An editable copy lets you continue on another device.</p></div>
 <div class="fields"><label>Piece title<input id="title" maxlength="60" autocomplete="off"></label>
 <label>Tempo in beats per minute<input id="tempo" type="number" min="45" max="200" step="1"></label></div>
