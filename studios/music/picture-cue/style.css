@@ -1,0 +1,28 @@
+.music-room .pc-room{overflow:hidden;scroll-margin-block-start:.6rem;padding:0;min-width:0}
+.pc-room>summary{padding:1rem 1.15rem;list-style:revert;cursor:pointer}
+.pc-room>summary h2{display:inline;margin:0;font-size:1.3em}
+.pc-room .pc-body{display:grid;gap:.9rem;padding:0 1.15rem 1.1rem;min-width:0}
+.pc-room figure{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#0a1728;color:white}
+.pc-room canvas{width:100%;height:auto;display:block}
+.pc-room figcaption{align-items:center;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35em;padding:.65em .85em;color:#f0f5fb;background:#132539}
+.pc-room p,.pc-room h3,.pc-room ol{margin:0}
+.pc-tools,.pc-controls,.pc-room .pc-transport{display:flex;align-items:end;flex-wrap:wrap;gap:.55em}
+.pc-room :is(button,select){min-height:44px;max-width:100%}
+.pc-room button[aria-pressed=true],.pc-room button.pc-primary{background:#154b91;color:white;border-color:#154b91}
+.pc-room button:focus-visible,.pc-room input:focus-visible,.pc-room select:focus-visible{outline:3px solid #1673cf;outline-offset:2px}
+.pc-room label{display:grid;gap:.25em}
+.pc-room .pc-quiet{display:flex;align-items:center;align-self:center}
+.pc-room .pc-quiet input{width:1.15em;height:1.15em}
+.pc-timeline{display:grid;gap:.25em}
+.pc-ruler{height:1.15em;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#71839a calc(20% - 1px) 20%),#e7eff9;position:relative;border-radius:.2em}
+.pc-ruler i{position:absolute;top:0;bottom:0;width:3px;background:#293c60}
+.pc-ruler b{position:absolute;top:.27em;height:.66em;background:#1262aa;min-width:3px;border-radius:3px}
+.pc-room input[type=range]{display:block;width:100%;margin:0;min-height:1.8em;accent-color:#15589e}
+.pc-room .pc-caption{font-variant-numeric:tabular-nums}
+.pc-room .pc-history{padding-left:1.4em}
+.pc-room .pc-body>details{border-top:1px solid #cedae8;padding-top:.7em}
+.pc-room details>summary{cursor:pointer}
+.pc-room .pc-body>details[open]>:not(summary){margin-top:.6em}
+@media(max-width:600px){.pc-room .pc-body{padding:0 .65rem .8rem}.pc-room>summary{padding:.7rem}.pc-room .pc-controls label{min-width:0}}
+
+.pc-ruler::after{content:'';position:absolute;left:clamp(0px,var(--frame,0%),calc(100% - 2px));top:-2px;bottom:-2px;width:2px;box-shadow:0 0 0 1px white;background:#0b233b}

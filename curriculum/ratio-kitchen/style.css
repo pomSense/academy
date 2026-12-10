@@ -1,0 +1,151 @@
+.ratio-workshop {
+  --ink: #293b32;
+  --paper: #fff4df;
+  --one: #d59a43;
+  --two: #d0e4df;
+  min-width: 0;
+  border: 1px solid #bdb39a;
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  margin: 1rem 0;
+}
+.ratio-workshop h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1.65em;
+  margin: 0;
+  padding: 0.65em 0.8em 0.45em;
+  color: #34483d;
+}
+.ratio-workshop canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ded0b9;
+}
+.ratio-comparisons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-bottom: 1px solid #bdb39a;
+}
+.ratio-comparisons figure {
+  min-width: 0;
+  margin: 0;
+  padding: 0.65em 0.9em;
+}
+.ratio-comparisons figure + figure {
+  border-left: 1px solid #bdb39a;
+}
+.ratio-comparisons figcaption,
+.ratio-comparisons small {
+  display: block;
+  font-size: 0.9em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.ratio-share {
+  height: 0.65em;
+  border-radius: 0.15em;
+  background: repeating-linear-gradient(
+    125deg,
+    var(--two),
+    var(--two) 5px,
+    #fcfbef 5px,
+    #fcfbef 7px
+  );
+  border: 1px solid #766f5a;
+  overflow: hidden;
+  margin: 0.35em 0;
+}
+.ratio-share span {
+  height: 100%;
+  display: block;
+  background: var(--one);
+}
+.ratio-workshop[data-scene='beads'] {
+  --one: #c88236;
+  --two: #408c80;
+}
+.ratio-workshop[data-scene='flags'] {
+  --one: #ba594c;
+  --two: #729bb3;
+}
+.ratio-workshop[data-scene='tiles'] {
+  --one: #32728c;
+  --two: #ead9a9;
+}
+.ratio-workshop form {
+  padding: 0.8em;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));
+  gap: 0.65em;
+  align-items: end;
+}
+.ratio-workshop fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.ratio-workshop legend {
+  font-weight: 650;
+  margin: 0 0 0.35em;
+  color: var(--ink);
+  font-size: 1em;
+}
+.ratio-counter {
+  display: grid;
+  grid-template-columns: 2.4em minmax(3em, 1fr) 2.4em;
+  gap: 0.15em;
+}
+.ratio-counter input,
+.ratio-counter button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  color: var(--ink);
+  background: #fffdf4;
+  border: 1px solid #777967;
+  border-radius: 0.35em;
+  font: inherit;
+  text-align: center;
+}
+.ratio-counter button {
+  font-weight: 700;
+  font-size: 1.1em;
+  cursor: pointer;
+}
+.ratio-counter button:disabled {
+  color: #7b7967;
+  background: #f1ead5;
+  cursor: default;
+}
+.ratio-workshop button:focus-visible,
+.ratio-workshop input:focus-visible {
+  outline: 3px solid #195c87;
+  outline-offset: 2px;
+}
+.ratio-workshop .ratio-total {
+  margin: 0;
+  align-self: center;
+}
+.ratio-workshop form > button {
+  min-height: 46px;
+}
+
+.ratio-share[data-empty='true'] {
+  background: #f8f2e5;
+}
+
+.ratio-gallery summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 1.5;
+  padding: 0.45em 0;
+}
+.ratio-gallery figcaption {
+  padding: 0.6em 1em;
+}

@@ -1,0 +1,353 @@
+.strata {
+  --st-ink: #163c50;
+  --st-blue: #154c73;
+  --st-rim: #b6cad4;
+  max-width: 78rem;
+  margin: auto;
+  color: var(--st-ink);
+  padding: 0 clamp(0.45rem, 2vw, 1.6rem) 2rem;
+  font-family: inherit;
+}
+.strata * {
+  box-sizing: border-box;
+}
+.strata [hidden] {
+  display: none !important;
+}
+.strata h2,
+.strata h3,
+.strata p,
+.strata figure {
+  margin: 0;
+}
+.strata p {
+  line-height: 1.45;
+  max-width: 66ch;
+}
+.strata h2 {
+  font-size: clamp(1.65rem, 3vw, 2.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.strata h3 {
+  font-size: 1.24rem;
+  letter-spacing: -0.015em;
+}
+.st-header,
+.strata footer,
+.strata figcaption,
+.st-screening {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.st-header {
+  padding: 0.5rem 0 1rem;
+}
+.st-header p {
+  margin-top: 0.27rem;
+}
+.strata nav,
+.st-places,
+.st-marks,
+.st-actions,
+.st-palette,
+.st-screening > div,
+.st-print {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+.strata button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.6rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--st-rim);
+  background: #fff;
+  color: var(--st-ink);
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  line-height: 1.22;
+}
+.strata button:hover:enabled {
+  background: #edf5fc;
+}
+.strata button:focus-visible,
+.strata canvas:focus-visible,
+.strata a:focus-visible {
+  outline: 3px solid #146aab;
+  outline-offset: 3px;
+}
+.strata button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.strata button[aria-pressed='true'],
+.strata .st-primary {
+  color: white;
+  background: var(--st-blue);
+  border-color: var(--st-blue);
+}
+.strata button[aria-pressed='true']:hover,
+.strata .st-primary:hover:enabled {
+  background: #0c395b;
+}
+.st-work {
+  display: grid;
+  grid-template-columns: minmax(0, 2.9fr) minmax(15.5rem, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+.st-plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: #648389;
+  isolation: isolate;
+  box-shadow: 0 1px 2px #1a3e4726;
+}
+.st-plate canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2/1;
+  touch-action: none;
+  cursor: crosshair;
+}
+.st-face {
+  position: absolute;
+  pointer-events: none;
+  top: 0.7rem;
+  left: 0.7rem;
+  border-radius: 2rem;
+  padding: 0.28rem 0.68rem;
+  background: #153e48eb;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 650;
+  box-shadow: 0 1px 5px #152f3633;
+}
+.strata figcaption {
+  padding: 0.5rem 0.05rem;
+}
+.st-paging,
+.st-pin-status,
+.st-print-status,
+.strata footer {
+  font-size: 0.86rem;
+}
+.st-lens {
+  display: grid;
+  gap: 0.55rem;
+}
+.st-lens #strata-keys {
+  font-size: 0.88rem;
+  color: #465e69;
+}
+.st-observed {
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-left: 3px solid #b47e43;
+  background: #f6f4eb;
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+.st-observed p {
+  font-size: 0.94rem;
+  margin-top: 0.15rem;
+}
+.st-lens [data-pin] {
+  justify-self: start;
+}
+.st-journal {
+  margin-top: 1rem;
+  border-top: 1px solid var(--st-rim);
+  padding-top: 1.1rem;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2rem;
+}
+.st-journal section > * + * {
+  margin-top: 0.55rem;
+}
+.st-journal section > p {
+  font-size: 0.94rem;
+}
+.st-journal .st-question {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.strata ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.strata [data-strata-pins] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13.5rem, 100%), 1fr));
+  gap: 0.45rem;
+}
+.strata [data-strata-pins] button {
+  width: 100%;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.28rem;
+  line-height: 1.14;
+}
+.strata [data-strata-pins] canvas {
+  width: 3.6rem;
+  height: 2.7rem;
+  border-radius: 0.3rem;
+}
+.strata [data-strata-pins] small {
+  display: block;
+  font-weight: 450;
+  color: #425864;
+  margin-top: 0.15rem;
+}
+.st-sequence {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.st-sequence button {
+  background: #e8f3f8;
+}
+.st-result:not(:empty) {
+  border-inline-start: 3px solid #4a8491;
+  border-radius: 0.25rem;
+  background: #edf6f6;
+  padding: 0.6rem 0.8rem;
+}
+.st-history summary {
+  cursor: pointer;
+}
+.st-history li + li {
+  margin-top: 0.55rem;
+}
+.st-history li {
+  font-size: 0.9rem;
+}
+.strata footer {
+  margin-top: 1.1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--st-rim);
+}
+.strata footer a {
+  color: var(--st-blue);
+  text-underline-offset: 0.2em;
+}
+.st-screening {
+  background: #eaf4f9;
+  border-radius: 0.6rem;
+  padding: 0.65rem;
+  margin-top: 0.3rem;
+}
+.st-work:has(.st-lens[hidden]) {
+  grid-template-columns: 1fr;
+}
+.st-work:has(.st-lens[hidden]) figure {
+  width: min(100%, 58rem);
+}
+@media (max-width: 830px) {
+  .st-work,
+  .st-journal {
+    grid-template-columns: 1fr;
+  }
+  .st-lens {
+    grid-template-columns: 1fr;
+  }
+  .st-journal {
+    gap: 1.4rem;
+  }
+  .st-header {
+    align-items: flex-start;
+  }
+  .st-face {
+    top: 0.35rem;
+    left: 0.35rem;
+  }
+  .strata figcaption {
+    align-items: flex-start;
+  }
+  .st-paging {
+    align-self: center;
+  }
+  .st-marks button {
+    min-height: 2.55rem;
+  }
+  .st-plate canvas {
+    min-height: 0;
+  }
+  .st-actions > * {
+    flex: 1 1 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strata * {
+    scroll-behavior: auto;
+  }
+}
+
+.st-header h2,
+.st-work {
+  scroll-margin-top: 0.5rem;
+}
+.st-reading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+}
+.st-reading .st-pin-status {
+  grid-column: 1/-1;
+}
+.st-reading .st-observed {
+  min-width: 0;
+}
+.st-transect summary {
+  cursor: pointer;
+  color: var(--st-blue);
+  font-weight: 620;
+}
+.st-transect[open] > * + * {
+  margin-top: 0.4rem;
+}
+.st-replay .st-reading,
+.st-replay figcaption {
+  display: none;
+}
+.strata.st-replay .st-work figure {
+  width: min(100%, 58rem, calc((100svh - 10rem) * 2));
+  margin: 0 auto;
+}
+.st-screening {
+  display: grid;
+  gap: 0.4rem;
+}
+.st-screening > div {
+  gap: 0.3rem;
+}
+@media (max-width: 600px) {
+  .st-reading {
+    grid-template-columns: 1fr;
+  }
+  .st-reading [data-pin] {
+    justify-self: start;
+  }
+  .st-work {
+    gap: 0.4rem;
+  }
+  .strata nav button,
+  .strata .st-places button {
+    padding: 0.35rem 0.55rem;
+  }
+}
+
+.st-guide { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; padding:.75rem 1rem; border-left:3px solid #6695af; background:#f3f7fa; color:#20364a; border-radius:.3rem }
+.st-guide p { flex:1 1 24rem; margin:0; line-height:1.45 }
+.st-guide [role=status]:empty { display:none }

@@ -1,0 +1,343 @@
+.ww .wm {
+  grid-column: 1/-1;
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  gap: 1rem;
+  color: #173449;
+}
+.wm [hidden] {
+  display: none !important;
+}
+.ww .wm h2,
+.ww .wm h3,
+.ww .wm p,
+.ww .wm figure {
+  margin: 0;
+}
+.ww .wm h2 {
+  font: 700 clamp(1.6em, 4vw, 2.65em) / 1.08 var(--sans);
+  letter-spacing: -0.04em;
+  color: #173449;
+}
+.wm-heading {
+  display: grid;
+  gap: 0.5em;
+}
+.wm .wm-question {
+  max-width: 66ch;
+  color: #39586a;
+  font-size: 1.04em;
+}
+.wm .wm-picture {
+  position: relative;
+  overflow: hidden;
+  background: #143947 url('./washhouse.jpg') center 53% / cover;
+  border-radius: 1rem 1rem 0.25rem 0.25rem;
+  isolation: isolate;
+  aspect-ratio: 2.16;
+}
+.wm[data-layout='orchard-jugs'] .wm-picture {
+  background-image: url('./orchard.jpg');
+}
+.wm-picture canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.wm-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: -0.65rem;
+}
+.wm-labels span {
+  display: grid;
+  border-inline-start: 0.28rem solid #367a96;
+  padding-inline-start: 0.55em;
+  color: #18384f;
+}
+.wm-labels span:last-child {
+  border-color: #9a6323;
+}
+.wm-labels small {
+  font-size: 0.95em;
+  color: #39586a;
+}
+.wm-graduation {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  font: 650 0.9rem/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: #133447;
+  background: #fffffff2;
+  border-radius: 0.2em;
+  padding: 0.08em 0.2em;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.wm-graduation[data-side='amber'] {
+  transform: translate(-100%, -50%);
+}
+.ww .wm-clock {
+  position: absolute;
+  bottom: 0.55em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #123344ec;
+  border: 1px solid #ffffff78;
+  border-radius: 2em;
+  padding: 0.2em 0.75em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: white;
+  font-size: 0.78em;
+}
+.wm-bench-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: -1rem;
+  border-radius: 0 0 0.9rem 0.9rem;
+  border: 1px solid #c9dae4;
+  background: #edf6f8;
+}
+.wm-chamber {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.65em 0.4em;
+}
+.wm-chamber:first-child {
+  border-right: 1px solid #c9dae4;
+}
+.wm-volume {
+  font: 700 1.3em/1.3 var(--sans);
+  color: #134a64;
+  font-variant-numeric: tabular-nums;
+}
+.wm-controls,
+.wm-results {
+  border-top: 1px solid #cbd9e0;
+  padding-top: 0.9em;
+  display: grid;
+  gap: 0.8em;
+  min-width: 0;
+}
+.ww .wm h3 {
+  font: 700 1.2em/1.2 var(--sans);
+  color: #18384f;
+}
+.wm-settings,
+.wm-locks,
+.wm-review,
+.wm-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55em 1em;
+}
+.wm-settings label,
+.wm-claim {
+  display: grid;
+  gap: 0.28em;
+  font-weight: 650;
+}
+.wm-locks label {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.6em;
+}
+.ww .wm select {
+  background: #fff;
+  border: 1px solid #839cad;
+  color: #173449;
+  border-radius: 0.45em;
+  padding: 0.35em 0.6em;
+  font: inherit;
+  min-height: 2.55em;
+  max-width: 100%;
+}
+.wm-claim {
+  max-width: 32em;
+}
+.ww .wm button {
+  min-height: 44px;
+  font: inherit;
+  white-space: normal;
+}
+.wm .wm-feedback,
+.wm .wm-log-empty {
+  color: #38586b;
+}
+.wm .wm-verdict {
+  color: #194f5e;
+  font-weight: 600;
+}
+.wm .wm-verdict:empty {
+  display: none;
+}
+.wm-table-wrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.wm-log {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.wm-log caption {
+  text-align: left;
+  color: #456071;
+  padding-bottom: 0.3em;
+}
+.wm-log th,
+.wm-log td {
+  border-bottom: 1px solid #d8e5ec;
+  padding: 0.4em 0.5em;
+  white-space: nowrap;
+}
+.wm-log thead {
+  background: #eaf1f6;
+}
+.wm [data-next] {
+  justify-self: start;
+}
+.wm :is(button, select, input):focus-visible,
+.wm h2:focus-visible {
+  outline: 3px solid #2b53bd;
+  outline-offset: 2px;
+}
+@media (max-width: 580px) {
+  .wm-chamber {
+    flex-direction: column;
+    gap: 0.15em;
+  }
+  .wm .wm-picture {
+    aspect-ratio: 1.47;
+  }
+  .ww .wm-clock {
+    bottom: 0.3em;
+  }
+  .wm-settings label {
+    flex: 1 1 7em;
+  }
+  .wm-log {
+    font-size: 0.88em;
+  }
+}
+.wm-glass {
+  pointer-events: none;
+  position: absolute;
+  top: 13%;
+  right: 1.2%;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: #fff;
+  font-size: 0.74em;
+}
+.wm-glass i {
+  position: relative;
+  width: 12px;
+  height: clamp(32px, 6vw, 62px);
+  border: 2px solid #eac99b;
+  border-radius: 7px;
+  background: #153446d9;
+  overflow: hidden;
+}
+.wm-glass i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#84f6ed, #419cc6);
+  transform: scaleY(var(--level));
+  transform-origin: bottom;
+}
+.wm-glass span {
+  border-radius: 5px;
+  background: #153446ed;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+@media (max-width: 580px) {
+  .wm-glass {
+    top: 26%;
+    right: 1%;
+    font-size: 0.64em;
+  }
+}
+.ww .wm {
+  padding: clamp(0.7rem, 2.4vw, 1.55rem);
+}
+.wm-heading h2 {
+  scroll-margin-top: 1rem;
+}
+.wm,
+.wm-controls,
+.wm-results,
+.wm-claim {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wm-claim,
+.wm-claim select,
+.wm-verdict,
+.wm-feedback {
+  min-width: 0;
+  max-width: 100%;
+}
+.wm-verdict,
+.wm-feedback {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 580px) {
+  .wm-log,
+  .wm-log tbody,
+  .wm-log caption {
+    display: block;
+  }
+  .wm-log thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .wm-log tbody {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .wm-log tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid #cbd9e0;
+    border-radius: 0.7rem;
+    padding: 0.5em 0.6em;
+    gap: 0.25em 0.5em;
+  }
+  .wm-log td {
+    display: grid;
+    gap: 0.08em;
+    align-content: start;
+    padding: 0.15em 0;
+    border: 0;
+    font-weight: 600;
+    white-space: normal;
+  }
+  .wm-log td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.82em;
+    color: #486274;
+    font-weight: 500;
+  }
+  .wm-log td:last-child {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+}

@@ -1,0 +1,313 @@
+.tideclock {
+  color: #18324d;
+  max-width: 83rem;
+  margin: auto;
+  line-height: 1.5;
+  --line: #cad8e4;
+  --wash: #f0f6fb;
+  --blue: #17477a;
+}
+.tideclock * {
+  box-sizing: border-box;
+}
+.tideclock header,
+.tideclock footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+.tideclock header {
+  margin: 0 0 1.1em;
+}
+.tideclock h2 {
+  margin: 0;
+  line-height: 1.15;
+  scroll-margin-top: 1rem;
+}
+.tideclock h3 {
+  margin: 0 0 0.28em;
+  font-size: 1.3em;
+}
+.tideclock p {
+  margin: 0.3em 0 0.75em;
+}
+.tideclock header p {
+  max-width: 56ch;
+}
+.tideclock nav,
+.tc-scales,
+.tc-stations,
+.tc-actions,
+.tc-replay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.tideclock button {
+  appearance: none;
+  background: #fff;
+  color: #173d65;
+  border: 1px solid #afc2d4;
+  border-radius: 0.5em;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.52em 0.78em;
+  min-height: 2.5em;
+  cursor: pointer;
+}
+.tideclock button:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+.tideclock button[aria-pressed='true'],
+.tideclock .tc-primary {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.tideclock :focus-visible {
+  outline: 3px solid #2772bb;
+  outline-offset: 2px;
+}
+.tideclock button:focus-visible {
+  background: #12365c;
+  color: white;
+}
+.tc-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 1em;
+  background: white;
+  overflow: hidden;
+}
+.tc-field-pane {
+  margin: 0;
+  align-self: start;
+}
+.tc-field-pane figcaption {
+  display: flex;
+  gap: 0.55em;
+  flex-wrap: wrap;
+  margin: 0.6em 0.85em 0.35em;
+  align-items: baseline;
+}
+.tc-field-pane figcaption strong {
+  font-size: 1.08em;
+}
+.tc-field-pane figcaption span {
+  font-size: 0.9em;
+  color: #395268;
+}
+.tc-coast {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1000/510;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.tc-replay {
+  padding: 0.25em 0.85em 0.85em;
+}
+.tc-replay button,
+.tc-stations button,
+.tc-scales button {
+  font-size: 0.88em;
+}
+.tc-tray {
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  padding: 1em 1.2em;
+}
+.tc-tray > p {
+  font-size: 0.93em;
+}
+.tc-specimen {
+  display: flex;
+  gap: 0.7em;
+  align-items: start;
+  margin: 0.8em 0;
+}
+.tc-specimen canvas {
+  width: clamp(3rem, 23%, 6rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 0.65em;
+}
+.tc-specimen strong {
+  font-size: 1.04em;
+}
+.tc-specimen p {
+  font-size: 0.93em;
+  line-height: 1.4;
+  margin: 0.3em 0;
+}
+.tc-feedback {
+  min-height: 0.5em;
+  color: #244968;
+}
+.tc-desk,
+.tc-notebook {
+  border: 1px solid var(--line);
+  border-radius: 1em;
+  margin-top: 1em;
+  padding: 1em 1.3em;
+  background: #fff;
+}
+.tc-clock {
+  margin: 0.7em 0 0.9em;
+}
+.tc-clock canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  border-radius: 0.5em 0.5em 0 0;
+}
+.tc-slider {
+  width: 91%;
+  margin: 0.4em 4.5% 0.6em;
+  accent-color: var(--blue);
+  height: 1.6em;
+}
+.tc-clock figcaption {
+  color: #405a70;
+  font-size: 0.9em;
+}
+.tc-edges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65em;
+}
+.tc-edges > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  border: 1px solid var(--line);
+  border-radius: 0.55em;
+  padding: 0.65em;
+}
+.tc-edges label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  font-size: 0.93em;
+}
+.tc-edges input {
+  width: 5.5em;
+  font: inherit;
+  padding: 0.35em 0.5em;
+  background: white;
+  color: #153754;
+  border: 1px solid #8299ae;
+  border-radius: 0.3em;
+}
+.tc-edges button {
+  font-size: 0.87em;
+}
+.tc-values {
+  font-weight: 700;
+}
+.tc-result:not(:empty) {
+  border-left: 0.28em solid #367296;
+  background: var(--wash);
+  padding: 0.8em;
+  margin-top: 0.8em;
+}
+.tc-notebook ol {
+  padding-left: 1.4em;
+}
+.tc-notebook li {
+  margin-bottom: 0.6em;
+}
+.tc-notebook li p {
+  margin: 0.2em 0;
+}
+.tc-notebook summary {
+  cursor: pointer;
+  margin: 0.5em 0;
+}
+.tideclock footer {
+  margin: 1em 0 2em;
+}
+.tideclock footer a {
+  color: #164d83;
+}
+@media (max-width: 800px) {
+  .tc-field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tc-tray {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .tc-edges {
+    grid-template-columns: 1fr;
+  }
+  .tc-desk,
+  .tc-notebook,
+  .tc-tray {
+    padding: 0.85em;
+  }
+  .tc-replay {
+    padding: 0.3em 0.65em 0.6em;
+  }
+  .tideclock h2 {
+    scroll-margin-top: 0.5rem;
+  }
+}
+@media (max-width: 500px) {
+  .tc-clock canvas {
+    height: 5.5em;
+  }
+  .tc-specimen canvas {
+    width: 3.5em;
+  }
+  .tideclock header {
+    gap: 0.25em;
+  }
+  .tideclock header > div p {
+    margin-bottom: 0.3em;
+  }
+  .tideclock nav button {
+    font-size: 0.9em;
+  }
+  .tc-field-pane figcaption {
+    margin: 0.3em 0.65em;
+  }
+  .tc-stations,
+  .tc-replay {
+    gap: 0.22em;
+  }
+  .tc-replay button {
+    padding: 0.36em 0.5em;
+  }
+  .tc-specimen {
+    margin: 0.45em 0;
+  }
+  .tc-feedback:empty {
+    display: none;
+  }
+}
+
+.tc-guide {
+  margin: 0.65em 0;
+  padding: 0.7em 1em;
+  border-left: 3px solid #6084a5;
+  background: #f3f7fc;
+  border-radius: 0.3em;
+  color: #203e5c;
+}
+.tc-guide p {
+  margin: 0 0 0.4em;
+}
+.tc-guide button {
+  margin-right: 0.4em;
+  font-size: 0.88em;
+}

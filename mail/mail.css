@@ -1,0 +1,279 @@
+:root {
+  font: 100%/1.5 var(--sans, system-ui, sans-serif);
+  color: var(--ink);
+  background: #f5f7fb;
+}
+:root[data-size='small'] {
+  font-size: 90%;
+}
+:root[data-size='large'] {
+  font-size: 125%;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+input,
+textarea {
+  touch-action: manipulation;
+}
+button {
+  padding: 0.4rem 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+  border: 1px solid #a7b2c8;
+  border-radius: 0.45rem;
+  background: white;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #375bc1;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem max(5vw, 1rem);
+  border-bottom: 1px solid #dce3ef;
+  background: #fff;
+}
+.mast a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+.sizing {
+  display: flex;
+  gap: 0.2rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.sizing span {
+  margin-right: 0.4rem;
+}
+.sizing button {
+  border-color: transparent;
+  background: transparent;
+}
+.sizing [aria-pressed='true'] {
+  border-color: #b1c1ec;
+  background: #e8edff;
+  box-shadow: inset 0 -2px var(--blue);
+}
+main {
+  width: min(74rem, 91%);
+  margin: clamp(1.25rem, 4vh, 3rem) auto 2rem;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2.45rem, 5.5vw, 4.4rem);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  margin-bottom: 1.2rem;
+}
+h2 {
+  font-size: 1.42rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+h3 {
+  font-size: 1rem;
+  margin-top: 0.7rem;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.76fr) minmax(0, 1.65fr);
+  gap: clamp(0.8rem, 2vw, 1.8rem);
+  align-items: start;
+}
+.request,
+.letter {
+  border: 1px solid #d8e0eb;
+  border-radius: 0.85rem;
+  background: white;
+  overflow: hidden;
+}
+.note,
+.letter {
+  padding: clamp(1rem, 2vw, 1.7rem);
+}
+.photo-strip {
+  height: clamp(7rem, 17vh, 13rem);
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.note p,
+.letter p {
+  margin-top: 0.55rem;
+}
+.signature,
+footer,
+#sound {
+  color: var(--sub);
+  font-size: 0.9rem;
+}
+.signature {
+  margin-bottom: 1rem;
+}
+#sound:empty,
+#feedback:empty {
+  display: none;
+}
+.letter label {
+  display: block;
+  font-weight: 660;
+  margin: 0.65rem 0 0.2rem;
+}
+.letter input,
+.letter textarea {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #9aa8bf;
+  border-radius: 0.4rem;
+  background: white;
+  resize: vertical;
+}
+.letter textarea {
+  line-height: 1.4;
+  display: block;
+}
+#contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+#contacts button {
+  font-size: 0.88rem;
+}
+.attachment {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  margin: 0.35rem 0 0.6rem;
+}
+.attachment img {
+  width: 5rem;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 0.38rem;
+}
+.attachment small {
+  display: block;
+  color: var(--sub);
+}
+.attachment strong {
+  overflow-wrap: anywhere;
+}
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #dce3ef;
+}
+.primary,
+.ml-primary {
+  color: white;
+  background: #284aae;
+  border-color: #284aae;
+}
+.letter dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 0.95rem;
+  margin: 1.1rem 0;
+  overflow-wrap: anywhere;
+}
+.letter dt {
+  font-weight: 650;
+}
+.letter dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+#feedback {
+  padding: 0.7rem 0.9rem;
+  background: #fff1dd;
+  border-left: 4px solid #866129;
+}
+footer {
+  margin: 1.2rem 0;
+}
+footer span {
+  display: block;
+}
+.garden-finder :is(button, input) {
+  min-height: 44px;
+}
+.garden-finder input {
+  max-width: 100%;
+}
+.garden-finder button[aria-pressed='true'] {
+  outline: 2px solid #405fb1;
+  outline-offset: -2px;
+}
+.garden-finder [data-read] span {
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .request {
+    display: grid;
+    grid-template-columns: minmax(4rem, 22%) 1fr;
+  }
+  .photo-strip {
+    height: 100%;
+  }
+  .mast {
+    flex-wrap: wrap;
+  }
+  .note {
+    padding: 1rem;
+  }
+  .signature {
+    margin-bottom: 0.4rem;
+  }
+  main {
+    width: 94%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

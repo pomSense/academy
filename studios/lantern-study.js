@@ -1,0 +1,1 @@
+const e={guided:"guided-show",changed:"changed-cue",story:"ferry-story"};function t(r){return r==="lanterns-stage-guided"?{...e,sheet:e.guided}:r==="lanterns-cue-first"||r==="lanterns-cue-supported"?{...e,sheet:e.changed}:r==="lanterns-story-first"||r==="lanterns-story-supported"?{...e,sheet:e.story}:null}export{e as lanternPages,t as lanternStudyForSkill};

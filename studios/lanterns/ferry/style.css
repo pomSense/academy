@@ -1,0 +1,383 @@
+.lt-theatre.lt-story-active {
+  display: block;
+  max-width: 78rem;
+}
+.ff-room {
+  --wood: #382637;
+  --water: #2f6668;
+  --paper: #fff5df;
+  color: #302833;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(17rem, 0.85fr);
+  gap: 1rem 1.2rem;
+}
+.ff-title {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0 0.9rem;
+  border-bottom: 1px solid #b79b75;
+}
+.ff-title > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.ff-room small,
+.ff-director small {
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #70553d;
+}
+.ff-room h1,
+.ff-room h2 {
+  font-family: var(--sans);
+}
+.ff-room h1 {
+  font-size: clamp(2.6rem, 5.6vw, 5rem);
+}
+.ff-room h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.4rem);
+  margin: 0.3rem 0 0.6rem;
+}
+.ff-stage-column,
+.ff-director {
+  min-width: 0;
+}
+.ff-stage {
+  isolation: isolate;
+  aspect-ratio: 16/10;
+  position: relative;
+  overflow: hidden;
+  border: 0.4rem solid #4a3430;
+  border-top-color: #8f6c43;
+  border-bottom-color: #8b6234;
+  border-radius: 48% 48% 1.1rem 1.1rem / 4% 4% 1.1rem 1.1rem;
+  background: #263455;
+  box-shadow: 0 0.15rem 1rem #52332133;
+}
+.ff-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 1.5rem 0.2rem #241b2840;
+  z-index: 8;
+  pointer-events: none;
+}
+.ff-land {
+  position: absolute;
+  inset: 0;
+  background: url('./harbour.webp') center / cover;
+  filter: brightness(0.83);
+  transition: filter 1s ease;
+}
+.ff-stage[data-route='sea'] .ff-land {
+  filter: brightness(0.68) saturate(0.83);
+}
+.ff-stars {
+  position: absolute;
+  left: 58%;
+  top: 19%;
+  color: #ffe1a3;
+  font-size: 1.25rem;
+  opacity: 0.5;
+}
+.ff-stage[data-phase='landed'] .ff-stars {
+  opacity: 1;
+  text-shadow: 0 0 12px gold;
+}
+.ff-room button[data-ferry-prop] {
+  --x: 29%;
+  --y: 70%;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  transition:
+    left 1.15s cubic-bezier(0.36, 0.02, 0.32, 1),
+    top 1.1s ease,
+    filter 0.5s ease;
+  min-height: 44px;
+  min-width: 44px;
+  width: 27%;
+  height: auto;
+  aspect-ratio: 1.45;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0.5rem;
+  touch-action: none;
+}
+.ff-room button[data-ferry-prop] img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+}
+.ff-room button[data-ferry-prop='boat'] {
+  z-index: 4;
+  filter: brightness(0.82);
+}
+.ff-room button[data-ferry-prop='moon'] {
+  z-index: 2;
+  width: 12%;
+  aspect-ratio: 0.85;
+  filter: brightness(0.74);
+}
+.ff-stage:is([data-lamps='both'], [data-lamps='boat']) [data-ferry-prop='boat'] {
+  filter: brightness(1.18) drop-shadow(0 0 0.4rem #f9c569);
+}
+.ff-stage:is([data-lamps='both'], [data-lamps='moon']) [data-ferry-prop='moon'] {
+  filter: brightness(1.24) drop-shadow(0 0 0.5rem #fbe0a3);
+}
+.ff-water {
+  position: absolute;
+  pointer-events: none;
+  inset-inline: -8%;
+  background: url('./waves.webp') repeat-x center bottom / auto 100%;
+  height: 11%;
+  animation: ff-wave 8s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+.ff-water-far {
+  z-index: 3;
+  bottom: 20%;
+  opacity: 0.5;
+  filter: saturate(0.72) brightness(0.86);
+}
+.ff-water-near {
+  z-index: 5;
+  height: 17%;
+  bottom: -3%;
+  animation-duration: 6s;
+}
+.ff-stage[data-waves='high'] .ff-water {
+  height: 17%;
+  animation-duration: 3s;
+}
+.ff-stage[data-waves='high'] .ff-water-near {
+  height: 24%;
+  bottom: -2%;
+  animation-duration: 3.7s;
+}
+@keyframes ff-wave {
+  0% {
+    transform: translate(-2%, 2%);
+  }
+  100% {
+    transform: translate(3%, -9%);
+  }
+}
+.ff-room .ff-dock,
+.ff-room .ff-surf-toggle {
+  position: absolute;
+  z-index: 6;
+  min-height: 44px;
+  font-weight: 650;
+  color: #fff8dc;
+  background: #293736df;
+  border: 1px solid #d4bd87;
+  box-shadow: 0 2px 4px #14202e66;
+}
+.ff-cove {
+  top: 47%;
+  left: 4%;
+}
+.ff-sea {
+  top: 51%;
+  right: 3%;
+}
+.ff-surf-toggle {
+  bottom: 1.8%;
+  right: 2.2%;
+  font-size: 0.8rem !important;
+}
+.ff-curtain {
+  z-index: 7;
+  position: absolute;
+  inset-block: 0;
+  width: 51%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #512538,
+    #733247 8%,
+    #854352 14%,
+    #5a2438 23%,
+    #321c2d 31%
+  );
+  box-shadow:
+    inset 0 -6px #bc995a,
+    inset 0 -11px #553138;
+  transition: transform 850ms cubic-bezier(0.29, 0.1, 0.22, 1);
+}
+.ff-left {
+  left: 0;
+  border-right: 2px solid #c0a67a;
+}
+.ff-right {
+  right: 0;
+  border-left: 2px solid #a88a5b;
+}
+.ff-stage[data-curtain='open'] .ff-left {
+  transform: translateX(-99%);
+}
+.ff-stage[data-curtain='open'] .ff-right {
+  transform: translateX(99%);
+}
+.ff-room .ff-curtain-pull {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 9;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  background: #3c2531;
+  color: #fff1d5;
+  border: 1px solid #daba74;
+  box-shadow: 0 0 0 4px #382130b0;
+  font-size: 1.08rem;
+}
+.ff-room [hidden] {
+  display: none !important;
+}
+.ff-scene-state {
+  font-size: 0.9rem;
+  padding: 0.45rem 0.7rem;
+  background: #2e3542;
+  color: #fff5db;
+  border-radius: 0 0 0.4rem 0.4rem;
+}
+.ff-caption,
+.ff-director,
+.ff-lines {
+  background: var(--paper);
+  border: 1px solid #d5bf95;
+  border-radius: 0.55rem;
+  padding: clamp(0.8rem, 2vw, 1.3rem);
+}
+.ff-caption {
+  margin-top: 0.7rem;
+  border-left: 4px solid #967341;
+}
+.ff-caption strong {
+  font-family: var(--sans);
+  font-size: 1.38rem;
+}
+.ff-caption p {
+  font-size: 1.17rem;
+  line-height: 1.45;
+  margin: 0.25rem 0 0.65rem;
+}
+.ff-audio-tools,
+.ff-choices {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.55rem 0;
+}
+.ff-room [data-ferry-audio] {
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: #4d5652;
+  font-weight: 500;
+}
+.ff-director {
+  align-self: start;
+}
+.ff-director p {
+  line-height: 1.5;
+  margin: 0.55rem 0;
+}
+.ff-director fieldset {
+  border: 0;
+  padding: 0.5rem 0;
+}
+.ff-director legend {
+  font-weight: 700;
+}
+.ff-choices button {
+  text-align: left;
+}
+.ff-director button.ff-primary {
+  background: #523043;
+  color: white;
+  font-weight: 700;
+}
+.ff-director button[aria-pressed='true'] {
+  box-shadow: inset 4px 0 #5b384d;
+}
+.ff-brief,
+.ff-feedback:not(:empty) {
+  padding: 0.65rem 0.8rem;
+  background: #efe3c5;
+  border-radius: 0.4rem;
+}
+.ff-explore {
+  margin: 0.7rem 0;
+  border-top: 1px solid #c9b899;
+}
+.ff-lines {
+  margin-top: 0.5rem;
+  padding-block: 0;
+}
+.ff-lines article {
+  padding: 0.6rem 0;
+  border-top: 1px solid #cebfa7;
+}
+.ff-lines article p {
+  padding-bottom: 0.3rem;
+}
+.ff-stage[data-still='true'] * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-stage * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 800px) {
+  .ff-room {
+    display: flex;
+    flex-direction: column;
+  }
+  .ff-title {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .ff-stage {
+    aspect-ratio: 4/3;
+  }
+  .ff-director,
+  .ff-stage-column {
+    width: 100%;
+  }
+  .ff-room button,
+  .ff-room legend {
+    overflow-wrap: anywhere;
+  }
+  .ff-room .ff-surf-toggle {
+    font-size: 0.72rem !important;
+  }
+  .ff-room h1 {
+    font-size: clamp(2.3rem, 10vw, 3.5rem);
+  }
+}
+
+.ff-wiring canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #f7f0dc;
+}
+.ff-wiring p {
+  font-size: 0.9rem;
+}

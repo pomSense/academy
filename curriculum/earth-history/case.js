@@ -1,0 +1,1 @@
+function u(e,r,o,t,n,c,i,p,s){return{outcrop:{place:e,records:r,evidence:[o],recheck:t,clue:n},question:c,options:i,answer:p,why:s}}const x=(e,r,o)=>({label:e,material:r,observation:o}),a=(e,r)=>[["earth-history",e,r]];export{a as earlier,u as field,x as row};

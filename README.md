@@ -1,7 +1,9 @@
-# Gold Academy open studios
+# Gold Academy
 
-[Open Gold Academy](https://pomsense.github.io/academy/) to type with a hand guide, use File Desk, study brushstrokes, make a bass duet with Mara, design stained glass, or [play Rhythm Rover](https://pomsense.github.io/academy/rover/). Aristotle greets you in George’s recorded ElevenLabs voice. Choose a studio directly or describe what you want to learn.
+[Open Gold Academy](https://pomsense.github.io/academy/) or [browse the course library](https://pomsense.github.io/academy/library/). There are 24 courses, 154 lessons, 19 project studios and sections from 11 OpenStax textbooks. Guest work is saved in this browser. A person using the same browser profile can reopen it.
 
-Public lessons open without signing in. You can export a painting or a composition. People using the same browser can see guest drafts saved there. Private household profiles and learning journals are available in the [family Academy](https://paramvir.dev/academy/#family).
+In [Galileo’s notebook](https://pomsense.github.io/academy/library/#course/history-source-lab/build-a-claim/galileos-notebook), choose **Read aloud**, then **9 January** to hear the museum curator respond to changing evidence. The Academy uses 209 distinct reviewed ElevenLabs recordings. Spoken instructions include written captions, and the lesson continues if audio is unavailable.
 
-This repository distributes the guest browser edition. The browser edition was built from source revision fc85fe454eb3d3c7c24e4e5d9adae39ca6f36ac1.
+[Send a practice family photo](https://pomsense.github.io/academy/mail/), [explore Fossil Shore](https://pomsense.github.io/academy/field-science/), or [program Rhythm Rover](https://pomsense.github.io/academy/rover/). Private household profiles and journals are hosted separately at the [family Academy](https://paramvir.dev/academy/#family).
+
+This repository distributes the guest browser edition built from personal source at `5bb23aee3f5a748f6ddcd5ffa60bdb343acd8302`. Textbooks retain their authors, source and license in the reader.

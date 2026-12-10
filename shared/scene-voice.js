@@ -1,0 +1,1 @@
+import{sceneLines as t}from"./scene-script.js";import{recordedVoice as s}from"./recorded-voice.js";function i({onStatus:r=()=>{}}={}){const e=s(r);let c=!1;return{play(o){!c&&Object.hasOwn(t,o)&&e.play(t[o].text,o)},stop:e.stop,close(){c=!0,e.stop()}}}export{i as createSceneVoice,t as sceneLines};

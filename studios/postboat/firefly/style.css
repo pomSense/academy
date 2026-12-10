@@ -1,0 +1,220 @@
+.postboat[data-voyage='firefly'] .pb-page {
+  grid-column: 1 / -1;
+  justify-items: stretch;
+  padding: 0;
+}
+.postboat[data-voyage='firefly'] .pb-map,
+.postboat[data-voyage='firefly'] .pb-voice,
+.postboat[data-voyage='firefly'] .pb-caption {
+  display: none;
+}
+.ff-desk {
+  background: #fff8e8;
+  color: #263b39;
+  text-align: center;
+  padding-bottom: 1rem;
+  overflow: hidden;
+}
+.ff-head {
+  padding: 0.65rem 1rem 0.8rem;
+}
+.ff-head span {
+  color: #655134;
+  font-size: 0.95em;
+}
+.ff-head h2 {
+  font-size: clamp(1.65rem, 4vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.ff-scene {
+  position: relative;
+  aspect-ratio: 2/1;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  background: #182d47;
+}
+.ff-scene > img:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ff-light {
+  position: absolute;
+  left: 19%;
+  top: 41%;
+  width: 3%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffed65;
+  box-shadow: 0 0 1.1rem 0.6rem #f9ad2b99;
+  opacity: 0.65;
+  animation: ff-glimmer 3.2s ease-in-out infinite alternate;
+}
+@keyframes ff-glimmer {
+  to {
+    opacity: 0.15;
+    transform: scale(0.65);
+  }
+}
+.ff-delivery {
+  position: absolute;
+  width: 13%;
+  max-height: 30%;
+  object-fit: contain;
+  right: 12%;
+  top: 44%;
+  filter: drop-shadow(0 0.15rem 0.12rem #291b18aa);
+  animation: ff-sail 1.4s cubic-bezier(0.3, 0.08, 0.4, 1) both;
+}
+@keyframes ff-sail {
+  0% {
+    transform: translate(-360%, 70%) rotate(-12deg) scale(0.72);
+  }
+  55% {
+    transform: translate(-140%, 30%) rotate(5deg);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+.ff-controls,
+.ff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.7rem 0.5rem;
+}
+.postboat .ff-hear,
+.postboat .ff-next {
+  background: #22524c;
+  color: #fff8da;
+  border-color: #22524c;
+  font-weight: 700;
+}
+.postboat .ff-hear:hover:enabled,
+.postboat .ff-next:hover:enabled {
+  background: #193f39;
+}
+.ff-hear::before {
+  content: '▶';
+  margin-right: 0.4em;
+}
+.postboat .ff-next-sun {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.25rem 0.95rem 0.25rem 0.25rem;
+}
+.ff-sun-picture {
+  position: relative;
+  width: 5rem;
+  height: 3.5rem;
+  flex: none;
+  overflow: hidden;
+  border-radius: 0.4rem;
+}
+.ff-sun-picture img {
+  /* Center the painted sun from the next scene inside this tappable window. */
+  position: absolute;
+  width: 360%;
+  max-width: none;
+  height: auto;
+  top: -12%;
+  left: -75%;
+}
+.ff-guide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.5rem auto 0.8rem;
+  max-width: 48ch;
+  padding: 0 0.5rem;
+  line-height: 1.35;
+}
+.ff-shadow {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(0);
+  opacity: 0.85;
+}
+.ff-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.2rem, 1vw, 0.9rem);
+  max-width: 36rem;
+  margin: 0 auto 0.8rem;
+  padding: 0 0.55rem;
+}
+.ff-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 0.15rem;
+}
+.postboat .ff-stamp {
+  width: 100%;
+  min-height: 56px;
+  aspect-ratio: 1.15;
+  background: #f4e4ba;
+  border: 2px solid #b99a61;
+  box-shadow: inset 0 0 0 0.24rem #fff2d3;
+  border-radius: 0.8rem;
+  padding: 0.25rem;
+  display: grid;
+  place-items: center;
+}
+.ff-stamp img {
+  width: 84%;
+  height: 100%;
+  max-height: 8rem;
+  object-fit: contain;
+}
+.postboat .ff-stamp:disabled {
+  opacity: 0.74;
+}
+.ff-card.ff-chosen .ff-stamp {
+  border-color: #28675b;
+  box-shadow: inset 0 0 0 0.24rem #a9d7b0;
+}
+.postboat .ff-name {
+  font-size: 0.9em;
+  border: 0;
+  background: transparent;
+  padding: 0.15rem 0.35rem;
+}
+.ff-feedback {
+  margin: 0.5rem auto 0 !important;
+  padding: 0 0.6rem;
+  font-weight: 600;
+}
+@media (min-width: 64rem) {
+  .ff-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    padding: 0 1rem;
+  }
+  .ff-scene {
+    position: sticky;
+    top: 0.75rem;
+    border-radius: 0.65rem;
+  }
+  .ff-controls {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-delivery,
+  .ff-light {
+    animation: none;
+  }
+}

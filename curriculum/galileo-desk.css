@@ -1,0 +1,321 @@
+.gn-desk {
+  color: #253243;
+  background: #f7f3e9;
+  border: 1px solid #bdbaa9;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  min-width: 0;
+}
+.gn-setting {
+  background: #302a29;
+  height: clamp(9rem, 22vw, 16rem);
+  position: relative;
+  isolation: isolate;
+}
+.gn-setting img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  display: block;
+}
+.gn-setting::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(13, 20, 30, 0.83), transparent 72%);
+  pointer-events: none;
+}
+.gn-plaque {
+  position: absolute;
+  bottom: 1rem;
+  left: clamp(0.9rem, 3vw, 2rem);
+  z-index: 1;
+  color: #fff5d9;
+}
+.gn-plaque span {
+  font-size: 0.84em;
+  letter-spacing: 0.04em;
+}
+.gn-plaque h3 {
+  margin: 0.12em 0 0;
+  font: 500 clamp(1.5rem, 3.3vw, 2.7rem)/1.12 var(--sans);
+  color: white;
+}
+.gn-body {
+  padding: clamp(0.65rem, 2vw, 1.6rem);
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.gn-brief,
+.gn-body h4,
+.gn-counts p {
+  margin: 0;
+}
+.gn-nights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+}
+.gn-desk button {
+  height: auto;
+  white-space: normal;
+  min-height: 44px;
+  line-height: 1.25;
+}
+.gn-nights button {
+  border: 1px solid #998d74;
+  border-radius: 0.45em;
+  background: #fffaf0;
+  color: #26323e;
+  padding: 0.45em 0.72em;
+}
+.gn-nights button[aria-pressed='true'] {
+  background: #263b50;
+  color: white;
+  border-color: #263b50;
+  box-shadow: inset 0 -0.18rem #dfb86b;
+}
+.gn-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(10em, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+.gn-plate {
+  background: #142237;
+  color: #f7e7bd;
+  padding: 0.65em 0.85em;
+  border-radius: 0.55rem;
+  box-shadow: inset 0 0 0 1px #34465a;
+  min-width: 0;
+}
+.gn-date {
+  text-align: center;
+  margin: 0;
+  font: 500 1.04em/1.3 var(--sans);
+  color: #fff6d9;
+}
+.gn-field,
+.gn-mini {
+  position: relative;
+  height: 5rem;
+  background: radial-gradient(ellipse at center, #283c58 0, #142237 74%);
+  overflow: hidden;
+}
+.gn-field {
+  animation: gn-ink 0.35s ease-out;
+}
+@keyframes gn-ink {
+  from {
+    opacity: 0.38;
+    transform: translateY(0.15rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gn-field {
+    animation: none;
+  }
+}
+.gn-light,
+.gn-jupiter {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: #fff4d2;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 5px #f4d583;
+}
+.gn-jupiter {
+  width: 19px;
+  height: 19px;
+  box-shadow: 0 0 12px #e8cf92;
+}
+.gn-compass {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.2;
+  font-size: 0.82em;
+  color: #e1d7bf;
+}
+.gn-annotations {
+  display: grid;
+  gap: 0.65em;
+  justify-items: start;
+}
+.gn-annotations small,
+.gn-counts {
+  color: #435262;
+}
+.gn-counts summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.gn-pins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.gn-card {
+  display: grid;
+  grid-template-rows: 2.55rem auto;
+  margin: 0;
+  background: #fffaf0;
+  border: 1px solid #b8ae96;
+  border-radius: 0.35rem;
+  overflow: hidden;
+}
+.gn-mini,
+.gn-empty {
+  height: 2.55rem;
+}
+.gn-mini .gn-jupiter {
+  width: 11px;
+  height: 11px;
+}
+.gn-mini .gn-light {
+  width: 5px;
+  height: 5px;
+}
+.gn-card figcaption,
+.gn-empty {
+  text-align: center;
+  padding: 0.24rem;
+  font-size: 0.85em;
+}
+.gn-empty {
+  align-content: center;
+  color: #655d50;
+  background: repeating-linear-gradient(-40deg, #f5efe0, #f5efe0 4px, #f8f3e8 4px, #f8f3e8 9px);
+}
+.gn-clouds {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 18% 40%, #97a3ad, transparent 48%),
+    radial-gradient(ellipse at 70% 65%, #798493, transparent 55%), #384b63;
+}
+.gn-weather {
+  font-size: 0.82em;
+  background: #293949;
+  color: white;
+  padding: 0.15em 0.5em;
+  border-radius: 0.25em;
+}
+.gn-choices {
+  display: grid;
+  gap: 0.8rem;
+}
+.gn-choices fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3em;
+}
+.gn-choices legend {
+  padding: 0 0 0.35em;
+  font-weight: 700;
+}
+.gn-choices label {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  border: 1px solid #c5bdab;
+  border-radius: 0.38em;
+  padding: 0.35em 0.6em;
+  min-height: 44px;
+  line-height: 1.32;
+  cursor: pointer;
+  background: #fffdf8;
+}
+.gn-choices label:has(:checked) {
+  border-color: #576d64;
+  background: #edf1df;
+}
+.gn-choices input {
+  width: 1em;
+  height: 1em;
+  min-width: 1em;
+  margin: 0;
+  accent-color: #344f4c;
+}
+.gn-desk .gn-pin {
+  padding: 0.4em 0.9em;
+  border: 1px solid #53685e;
+  background: #edf1e7;
+  border-radius: 0.4rem;
+  color: #25433a;
+  font-weight: 650;
+}
+.gn-exhibit {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  color: #293443;
+  background: #f7f3e9;
+}
+.gn-exhibit h3 {
+  margin: 0 0 0.8em;
+}
+.gn-exhibit p {
+  margin: 0.4em 0 1.2em;
+}
+.gn-setting img {
+  transition: filter 0.32s ease;
+}
+.gn-setting.gn-overcast img {
+  filter: brightness(0.73) saturate(0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gn-setting img {
+    transition: none;
+  }
+}
+.gn-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.gn-body > .cw-action {
+  justify-self: start;
+}
+@media (max-width: 720px) {
+  .gn-reading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gn-curator {
+  padding: .8rem clamp(.7rem, 2vw, 1.6rem);
+  background: #eeeadc;
+  color: #293646;
+  border-bottom: 1px solid #c5bead;
+}
+.gn-curator h4, .gn-curator blockquote {margin:0}
+.gn-curator h4 {font-size:.9em}
+.gn-curator blockquote {padding:.24em 0 .65em;line-height:1.4}
+.gn-listen {display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.gn-listen button {
+  border:1px solid #52665e;
+  border-radius:.4em;
+  color:#264239;
+  background:#faf9ef;
+  padding:.35em .68em;
+  line-height:1.2;
+  min-height:44px;
+}
+.gn-listen button[aria-pressed=true] {background:#30483f;color:white}
+.gn-listen small {color:#445348}

@@ -1,0 +1,464 @@
+.postboat[data-voyage='narrows'] .pb-page {
+  grid-column: 1/-1;
+  justify-items: stretch;
+  padding: 0;
+  min-width: 0;
+}
+.postboat[data-voyage='narrows'] :is(.pb-map, .pb-voice, .pb-caption) {
+  display: none;
+}
+.nr-voyage {
+  color: var(--ink);
+  background: var(--surface);
+  width: 100%;
+  text-align: left;
+}
+.nr-voyage [hidden] {
+  display: none !important;
+}
+.nr-head {
+  padding: 0.85rem clamp(1rem, 4vw, 2rem) 1rem;
+}
+.nr-head .nr-chapter {
+  font-size: 0.84em;
+  font-weight: 600;
+  color: var(--muted);
+}
+.postboat[data-voyage='narrows'] .nr-head h2 {
+  margin: 0.13rem 0 0;
+  font-size: clamp(1.65rem, 4vw, 2.65rem);
+  letter-spacing: -0.042em;
+  line-height: 1.05;
+}
+.nr-scene {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  background: #236c80;
+  container-type: inline-size;
+}
+.nr-landscape,
+.nr-bridge,
+.nr-atmosphere,
+.nr-water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.nr-landscape,
+.nr-bridge {
+  object-fit: fill;
+}
+.nr-bridge {
+  z-index: 3;
+  clip-path: polygon(
+    23.5% 37%,
+    24% 30%,
+    25% 26%,
+    28% 23%,
+    33% 21%,
+    37% 21%,
+    41% 23%,
+    46% 26%,
+    53% 32%,
+    62% 39%,
+    60% 41%,
+    49% 37%,
+    44.5% 38.5%,
+    43% 32%,
+    41.5% 29%,
+    39% 27%,
+    35% 26.5%,
+    32% 28%,
+    29.5% 31%,
+    27% 36%,
+    26.5% 38%
+  );
+}
+
+.nr-atmosphere {
+  z-index: 3;
+  background: linear-gradient(0deg, rgba(9, 38, 58, 0.24), transparent 33%);
+  transition: background-color 700ms;
+  mix-blend-mode: multiply;
+}
+[data-tide='2'] .nr-atmosphere {
+  background-color: #b5c6e3;
+}
+.nr-water {
+  z-index: 1;
+}
+.nr-vessel {
+  position: absolute;
+  z-index: 2;
+  left: 11%;
+  top: 76%;
+  width: 12%;
+  min-width: 34px;
+  transform: translate(-50%, -76%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 2px #203a4070);
+}
+.nr-hull {
+  width: 100%;
+  display: block;
+  position: relative;
+  transform-origin: 50% 75%;
+  animation: nr-rock 4.3s ease-in-out infinite alternate;
+}
+.nr-wake {
+  position: absolute;
+  width: 110%;
+  height: 18%;
+  bottom: 12%;
+  left: -50%;
+  transform: rotate(4deg);
+  background: radial-gradient(ellipse at 75% 50%, #fbfff3aa, transparent 63%);
+  opacity: 0;
+}
+[data-sailing='true'] .nr-wake {
+  opacity: 1;
+  animation: nr-wake 0.7s ease-in-out infinite alternate;
+}
+.nr-lantern {
+  display: none;
+}
+[data-cargo='lantern'] .nr-lantern {
+  position: absolute;
+  display: block;
+  width: 9%;
+  aspect-ratio: 1;
+  left: 48%;
+  top: 2%;
+  background: #ffed95;
+  box-shadow:
+    0 0 4px 2px #d69319,
+    0 0 18px 8px #ffe187b0;
+  border-radius: 100%;
+}
+.nr-skytag {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 3;
+  padding: 0.3em 0.64em;
+  background: #122d3de8;
+  color: #fff;
+  border: 1px solid #ffffff59;
+  border-radius: 1.2em;
+  font-size: 0.85em;
+  font-weight: 650;
+}
+.nr-scene button.nr-buoy {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  gap: 3px;
+  transform: translate(-50%, -58%);
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  color: white;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  box-shadow: none;
+  font-size: clamp(0.63rem, 2.2cqw, 0.86rem);
+  line-height: 1.1;
+}
+.nr-scene button.nr-buoy span {
+  background: #15343ded;
+  padding: 0.25em 0.45em;
+  border: 1px solid #ffffff7a;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.nr-scene button.nr-buoy i {
+  display: block;
+  width: 12px;
+  height: 20px;
+  clip-path: polygon(
+    43% 0,
+    59% 0,
+    68% 45%,
+    87% 65%,
+    98% 83%,
+    75% 98%,
+    21% 98%,
+    3% 82%,
+    18% 66%,
+    35% 45%
+  );
+  background: linear-gradient(#f6b876 0 25%, #ba4735 26% 55%, #ffe9b9 56% 70%, #c65232 71%);
+}
+.nr-scene button.nr-buoy[aria-pressed='true'] span {
+  background: white;
+  color: #173d56;
+  border-color: #344c99;
+}
+[data-arrival='arch'] .nr-buoy-arch span,
+[data-arrival='shoal'] .nr-buoy-reed span {
+  transform: translateX(calc(50% - 6px));
+}
+.nr-buoy-arch {
+  left: 26.5%;
+  top: 43%;
+}
+.nr-buoy-reed {
+  left: 59%;
+  top: 72%;
+}
+.nr-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(0.85rem, 3.4vw, 1.8rem);
+  gap: 0.65rem;
+}
+.nr-brief {
+  font-size: 1.06em;
+  font-weight: 620;
+  line-height: 1.42;
+}
+.nr-equipment {
+  color: var(--muted);
+  font-size: 0.94em;
+  line-height: 1.4;
+}
+.nr-gauges {
+  display: flex;
+  gap: 1.25em;
+  flex-wrap: wrap;
+  background: var(--accent-soft);
+  padding: 0.72em 0.9em;
+  border-radius: 0.65em;
+}
+.nr-gauge {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 0.65em;
+}
+.nr-gauge span {
+  font-size: 0.81em;
+}
+.nr-gauge strong {
+  font-size: 0.9em;
+}
+.nr-ticks {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 3px;
+  margin-top: 0.28rem;
+}
+.nr-ticks i {
+  background: #b8c3d6;
+  width: 18px;
+  height: 5px;
+  border-radius: 3px;
+}
+.nr-ticks .nr-filled {
+  background: #304fbb;
+}
+.nr-group {
+  display: flex;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.nr-group legend {
+  margin: 0 0 0.32rem;
+  padding: 0;
+  font-weight: 650;
+  font-size: 0.94em;
+}
+.nr-actions,
+.nr-lab-tools {
+  display: flex;
+  gap: 0.44rem;
+  flex-wrap: wrap;
+}
+.nr-lab-tools {
+  gap: 0.8rem;
+}
+.nr-chart .nr-report {
+  min-height: 1.4em;
+  color: var(--ink);
+  line-height: 1.5;
+  scroll-margin: 0.75rem;
+  font-size: 0.94em;
+}
+.nr-report:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@keyframes nr-rock {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(1.5px) rotate(1.2deg);
+  }
+}
+@keyframes nr-wake {
+  to {
+    transform: scaleX(1.16) rotate(1deg);
+    opacity: 0.6;
+  }
+}
+@media (max-width: 32rem) {
+  .nr-skytag {
+    top: 0.35rem;
+    left: 0.35rem;
+  }
+  .nr-head {
+    padding-block: 0.65rem;
+  }
+  .nr-chart {
+    gap: 0.7rem;
+  }
+  .nr-gauges {
+    gap: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nr-voyage * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.postboat[data-voyage='narrows'] {
+  max-width: 75rem;
+}
+.postboat[data-voyage='narrows'] > h1 {
+  font-size: clamp(1.2rem, 2.1vw, 1.7rem);
+  padding: 0.85rem 1.3rem 0.25rem;
+}
+.nr-voyage {
+  position: relative;
+}
+.nr-head {
+  position: absolute;
+  z-index: 5;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, #132c3d 0%, #122c3cf5 82%, #122c3ce8 100%);
+  border-radius: 0 0 2rem 0;
+  padding: 0.75rem 3.6rem 0.8rem 1.1rem;
+  color: white;
+}
+.postboat[data-voyage='narrows'] .nr-head h2 {
+  color: white;
+  text-shadow: 0 1px 3px #193340;
+  letter-spacing: -0.045em;
+}
+.nr-head .nr-chapter {
+  color: #e5edf0;
+}
+.nr-skytag {
+  left: auto;
+  right: 0.7rem;
+}
+.nr-cutaway {
+  margin: 0;
+  background: #f4f7f9;
+}
+.nr-cutaway figcaption {
+  font-size: 0.86em;
+  line-height: 1.35;
+  font-weight: 600;
+  padding: 0.55em 0.9em;
+  color: var(--ink);
+}
+.nr-cutaway canvas {
+  display: block;
+  width: 100%;
+  height: clamp(5rem, 9vw, 8rem);
+}
+@media (min-width: 62rem) {
+  .nr-voyage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 33%);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .nr-scene {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .nr-chart {
+    grid-column: 2;
+    grid-row: 1/3;
+    border-left: 1px solid var(--edge);
+    align-self: stretch;
+    align-content: start;
+    padding: 1rem;
+    gap: 0.8rem;
+  }
+  .nr-cutaway {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .nr-scene button.nr-buoy {
+    font-size: 0.87rem;
+  }
+}
+@media (max-width: 61.99rem) {
+  .nr-voyage {
+    display: flex;
+    flex-direction: column;
+  }
+  .nr-head {
+    order: 0;
+  }
+  .nr-scene {
+    order: 1;
+  }
+  .nr-cutaway {
+    order: 2;
+  }
+  .nr-chart {
+    order: 3;
+  }
+}
+@media (max-width: 32rem) {
+  .nr-head {
+    padding: 0.36rem 1.5rem 0.5rem 0.65rem;
+  }
+  .postboat[data-voyage='narrows'] .nr-head h2 {
+    font-size: 1.3rem;
+  }
+  .nr-head .nr-chapter {
+    font-size: 0.69em;
+  }
+  .nr-skytag {
+    right: 0.35rem;
+  }
+}
+
+.nr-radio {
+  border-top: 1px solid var(--edge);
+  padding-top: 0.65rem;
+  display: flex;
+  gap: 0.48em;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.nr-radio .nr-radio-line {
+  font-size: 0.87em;
+  line-height: 1.4;
+}
+
+.postboat[data-voyage='narrows'] :is(.nr-head h2, .nr-buoy):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #253d91;
+}

@@ -1,0 +1,112 @@
+.comet-camera {
+  color: #132b35;
+  background: #f7f4e9;
+  border: 1px solid #bdbfaf;
+  border-radius: 14px;
+  padding: clamp(0.6rem, 2vw, 1.3rem);
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.comet-camera p {
+  color: #243f43;
+  margin: 0;
+}
+.cm-sky {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #11203b url('./observatory.jpg') center bottom / cover;
+}
+.cm-sky canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: linear-gradient(180deg, #06112733, #06112738 80%, transparent);
+}
+.cm-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.comet-camera label {
+  display: grid;
+  gap: 0.2rem;
+  font: inherit;
+}
+.cm-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.comet-camera button,
+.comet-camera select,
+.comet-camera input {
+  min-height: 44px;
+  font: inherit;
+}
+.comet-camera button,
+.comet-camera select {
+  border: 1px solid #4b6a68;
+  border-radius: 7px;
+  padding: 0.4rem 0.7rem;
+  background: #fbfbf4;
+  color: #1b3b3b;
+}
+.comet-camera button[aria-pressed='true'],
+.comet-camera .cm-controls > button {
+  color: #fff;
+  background: #185653;
+}
+.comet-camera :focus-visible {
+  outline: 3px solid #9b5115;
+  outline-offset: 3px;
+}
+.cm-plates {
+  container-type: inline-size;
+  min-width: 0;
+}
+.cm-plates table {
+  width: 100%;
+  text-align: start;
+  border-collapse: collapse;
+  font: inherit;
+}
+.cm-plates th,
+.cm-plates td {
+  text-align: start;
+  padding: 0.35rem;
+  border-bottom: 1px solid #b7c3b9;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 35rem) {
+  .cm-plates table, .cm-plates tbody, .cm-plates tr {
+    display: block;
+  }
+  .cm-plates thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .cm-plates tbody tr + tr {
+    margin-top: 1rem;
+  }
+  .cm-plates td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5em;
+    white-space: nowrap;
+  }
+  .cm-plates td:first-child {
+    font-weight: 700;
+    background: #e3ebe3;
+  }
+  .cm-plates td + td::before {
+    content: attr(data-column) / '';
+    white-space: normal;
+  }
+}

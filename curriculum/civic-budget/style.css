@@ -1,0 +1,149 @@
+.pb-meeting,
+.pb-records {
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  padding: clamp(0.65rem, 2.5vw, 1.35rem);
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  text-align: left;
+}
+.pb-meeting :is(h3, p, figure),
+.pb-records :is(h3, h4, figure) {
+  margin: 0;
+}
+.pb-meeting :is(button, select) {
+  font: inherit;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+.pb-meeting section {
+  display: grid;
+  gap: 0.55rem;
+}
+.pb-voices,
+.pb-projects {
+  display: flex;
+  gap: 0.45em;
+  flex-wrap: wrap;
+}
+.pb-voices button {
+  padding: 0.4em 0.65em;
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: 0.5rem;
+  color: var(--ink);
+}
+.pb-voices button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+}
+.pb-testimony {
+  border-inline-start: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 0.6em 0.75em;
+}
+.pb-meeting label:has(select) {
+  display: grid;
+  gap: 0.18rem;
+  font-weight: 700;
+}
+.pb-meeting select {
+  width: 100%;
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  border-radius: 0.4rem;
+  padding: 0.35em;
+  color: var(--ink);
+}
+.pb-balance {
+  font-weight: 750;
+  color: white;
+  background: var(--accent-strong);
+  border-radius: 0.5rem;
+  padding: 0.65em 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+.pb-balance[data-over='true'] {
+  background: #903d34;
+}
+.pb-plan {
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.pb-plan canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+  border-radius: 0.45rem;
+  box-sizing: border-box;
+}
+.pb-plan figcaption {
+  font-size: 0.94em;
+}
+.pb-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.pb-projects legend {
+  font-size: 1.05em;
+  font-weight: 700;
+  padding: 0 0 0.4em;
+}
+.pb-projects label {
+  color: var(--ink);
+  padding: 0.58em;
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: 0.5em;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2em 0.45em;
+  align-content: start;
+  align-items: center;
+  cursor: pointer;
+}
+.pb-projects label[data-funded='true'] {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  padding: calc(0.58em - 1px);
+}
+.pb-projects label small,
+.pb-projects label span {
+  grid-column: 2;
+}
+.pb-projects label input {
+  width: 1.05em;
+  height: 1.05em;
+  accent-color: var(--accent);
+}
+.pb-projects label span {
+  font-weight: 650;
+  color: var(--accent);
+}
+.pb-meeting :focus-visible,
+.pb-records:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.pb-note:empty {
+  display: none;
+}
+.pb-impact:not(:empty) {
+  padding: 0.45em 0.65em;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.pb-impact:empty {
+  display: none;
+}

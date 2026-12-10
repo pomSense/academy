@@ -549,3 +549,11 @@ dialog::backdrop {
     padding: 1rem;
   }
 }
+
+.field-lessons {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin-bottom: 2rem;
+}
+.section-head {
+  flex-wrap: wrap;
+}

@@ -1,0 +1,225 @@
+.tape-controls {
+  --tape-ink: #1d384b;
+  --tape-rim: #c3d9df;
+  color: var(--tape-ink);
+  padding: 0 1rem 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+.tape-controls p,
+.tape-controls figure,
+.tape-controls h3 {
+  margin: 0;
+}
+.tape-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: #16313a;
+  isolation: isolate;
+}
+.tape-scene img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.tape-scene figcaption {
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.8rem 0.9rem 0.7rem;
+  background: linear-gradient(transparent, #09232ee8);
+  color: white;
+}
+.tape-scene figcaption strong,
+.tape-scene figcaption span {
+  display: block;
+}
+.tape-scene figcaption strong {
+  font-size: 1.4em;
+}
+.tape-scene figcaption span {
+  font-size: 0.83em;
+}
+.tape-controls button,
+.tape-controls select,
+.tape-controls input {
+  font: inherit;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #8da9b0;
+  border-radius: 0.42rem;
+  background: white;
+  color: var(--tape-ink);
+  padding: 0.35rem 0.55rem;
+}
+.tape-controls :focus-visible {
+  outline: 0.2rem solid #156892;
+  outline-offset: 2px;
+}
+.tape-tools,
+.tape-trims,
+.tape-pads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.45rem;
+}
+.tape-controls label {
+  display: grid;
+  gap: 0.2rem;
+}
+.tape-trims label {
+  font-size: 0.9em;
+  flex: 1 1 9rem;
+}
+.tape-trims input[type='range'] {
+  flex: 1.5 1 9rem;
+  min-width: 4rem;
+  padding: 0.15rem;
+  accent-color: #185d78;
+}
+.tape-wave {
+  position: relative;
+  background: #112a35;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.tape-wave canvas {
+  display: block;
+  width: 100%;
+  height: 105px;
+}
+.tape-wave i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-left: 2px solid white;
+}
+.tape-pads button {
+  flex: 1 1 6rem;
+  font-weight: 600;
+  border-bottom: 4px solid #419987;
+}
+.tape-pads button:nth-child(2) {
+  border-bottom-color: #568bb9;
+}
+.tape-pads button:nth-child(3) {
+  border-bottom-color: #d49c41;
+}
+.tape-pads button:nth-child(4) {
+  border-bottom-color: #bd88ac;
+}
+.tape-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.tape-steps label {
+  background: #eef5f7;
+  padding: 0.35rem;
+  text-align: center;
+  border: 1px solid var(--tape-rim);
+  border-radius: 0.45rem;
+}
+.tape-steps label[data-sounding] {
+  background: #c1e8db;
+  box-shadow: inset 0 0 0 2px #286c62;
+}
+.tape-steps select {
+  padding: 0.2rem;
+  width: 100%;
+}
+.tape-controls [data-hint]:empty,
+.tape-controls [data-tape-status]:empty,
+.tape-controls ol:empty {
+  display: none;
+}
+.tape-controls [data-tape-status],
+.tape-controls [data-hint] {
+  padding: 0.5rem 0.7rem;
+  border-left: 0.2rem solid #34768c;
+  background: #eaf4f6;
+}
+
+.tape-mechanism {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tape-mechanism i {
+  position: absolute;
+  left: 76.6%;
+  top: 28%;
+  width: 4.95%;
+  height: 15.25%;
+  overflow: hidden;
+  clip-path: ellipse(50% 50%);
+  transform: rotate(7deg);
+}
+.tape-mechanism i + i {
+  left: 82.45%;
+  top: 26.95%;
+  width: 5.5%;
+  height: 15.9%;
+}
+.tape-mechanism b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url('./spool-left.webp') center/100% 100%;
+  animation: wind-tape 1.85s linear infinite;
+  animation-play-state: paused;
+}
+.tape-mechanism i + i b {
+  background-image: url('./spool-right.webp');
+  animation-duration: 2.25s;
+}
+[data-playing='true'] .tape-mechanism b {
+  animation-play-state: running;
+}
+@keyframes wind-tape {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.tape-controls .tape-scene-play {
+  position: absolute;
+  right: 3%;
+  bottom: 7%;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 100%;
+  background: #183242ce;
+  color: white;
+  border: 1px solid #e4f2deb3;
+  z-index: 1;
+}
+.tape-wave canvas {
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tape-mechanism b {
+    animation: none;
+  }
+}
+@media (max-width: 560px) {
+  .tape-controls {
+    padding-inline: 0.25rem;
+  }
+  .tape-controls .tape-scene-play {
+    right: 0.35rem;
+    top: 0.35rem;
+    bottom: auto;
+  }
+  .tape-scene figcaption {
+    padding: 0.5rem;
+  }
+  .tape-scene figcaption span {
+    display: none;
+  }
+  .tape-scene figcaption strong {
+    font-size: 1.1em;
+  }
+}

@@ -1,0 +1,287 @@
+.orbit-observatory {
+  --ob-night: #16233b;
+  --ob-ink: var(--ink);
+  --ob-rule: var(--edge);
+  box-sizing: border-box;
+  color: var(--ob-ink);
+  background: var(--surface-subtle);
+  border: 1px solid var(--ob-rule);
+  border-radius: 18px;
+  padding: clamp(14px, 2.4vw, 32px);
+  font: 400 16px/1.5 var(--sans);
+  min-width: 0;
+}
+.orbit-observatory * {
+  box-sizing: border-box;
+}
+.orbit-observatory h1,
+.orbit-observatory h2,
+.orbit-observatory p {
+  margin: 0;
+}
+.orbit-observatory h1 {
+  font: 650 clamp(2rem, 4vw, 3.2rem)/1.05 var(--sans);
+  letter-spacing: -0.065em;
+  color: var(--ink);
+}
+.orbit-observatory h2 {
+  font: 650 1.22rem/1.22 var(--sans);
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.orbit-observatory p {
+  color: var(--sub);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.orbit-observatory label {
+  display: grid;
+  gap: 3px;
+  color: var(--sub);
+  font-size: 0.85rem;
+  font-weight: 650;
+  min-width: 0;
+}
+.orbit-observatory input,
+.orbit-observatory select,
+.orbit-observatory button {
+  min-height: 40px;
+  border: 1px solid var(--control-border);
+  border-radius: 7px;
+  color: var(--ob-ink);
+  background: #fff;
+  font: inherit;
+  font-size: 0.91rem;
+  padding: 6px 9px;
+  min-width: 0;
+  max-width: 100%;
+}
+.orbit-observatory button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 650;
+}
+.orbit-observatory .ob-alt {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--control-border);
+}
+.orbit-observatory button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.orbit-observatory :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.orbit-observatory .ob-head,
+.orbit-observatory .ob-top,
+.orbit-observatory .ob-buttons,
+.orbit-observatory .ob-transport {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.orbit-observatory .ob-head,
+.orbit-observatory .ob-top {
+  justify-content: space-between;
+}
+.orbit-observatory .ob-head {
+  margin-bottom: 18px;
+}
+.orbit-observatory .ob-head p {
+  margin-top: 8px;
+}
+.orbit-observatory .ob-console {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(235px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.orbit-observatory .ob-field {
+  background: var(--ob-night);
+  color: #e8f7fc;
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+.orbit-observatory .ob-top {
+  font: 600 0.88rem/1.4 var(--sans);
+  padding: 0 3px 9px;
+}
+.orbit-observatory [data-save] {
+  font-size: 0.8rem;
+  color: #b6d9df;
+}
+.orbit-observatory .ob-led {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #71d6d0;
+  margin-right: 5px;
+}
+.orbit-observatory svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 455px;
+}
+.orbit-observatory .ob-transport {
+  margin: 12px 0;
+}
+.orbit-observatory .ob-transport label {
+  color: #d6e5ef;
+}
+.orbit-observatory [data-play] {
+  background: #9ce6d8;
+  border-color: #9ce6d8;
+  color: #133b37;
+}
+.orbit-observatory .ob-transport select,
+.orbit-observatory .ob-transport .ob-alt {
+  background: #233b52;
+  color: #eff9fb;
+  border-color: #6e90a5;
+}
+.orbit-observatory .ob-meters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  border-block: 1px solid #415770;
+  padding: 10px 0;
+}
+.orbit-observatory .ob-meters small,
+.orbit-observatory .ob-meters strong {
+  display: block;
+}
+.orbit-observatory .ob-meters strong {
+  color: #d7fff3;
+  font:
+    650 1.32rem/1.35 ui-monospace,
+    monospace;
+}
+.orbit-observatory .ob-meters small {
+  color: #c5d6e5;
+  font-size: 0.76rem;
+}
+.orbit-observatory .ob-key {
+  color: #c0d8e6;
+  font-size: 0.78rem;
+  margin: 8px 0 0;
+}
+.orbit-observatory .ob-key i {
+  display: inline-block;
+  width: 17px;
+  border-top: 2px solid #70d7d4;
+  vertical-align: middle;
+}
+.orbit-observatory .ob-key span {
+  margin-left: 12px;
+  color: #70d7d4;
+}
+.orbit-observatory .ob-editor,
+.orbit-observatory .ob-lower section {
+  border: 1px solid var(--ob-rule);
+  border-radius: 12px;
+  background: #fff;
+  padding: clamp(12px, 1.5vw, 19px);
+  display: grid;
+  gap: 9px;
+  align-content: start;
+  min-width: 0;
+}
+.orbit-observatory .ob-settings,
+.orbit-observatory .ob-lower {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.orbit-observatory .ob-editor p {
+  font-size: 0.8rem;
+}
+.orbit-observatory .ob-lower {
+  margin-top: 16px;
+  gap: 16px;
+}
+.orbit-observatory .ob-buttons {
+  align-items: end;
+}
+.orbit-observatory dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 4px 0;
+  gap: 6px;
+}
+.orbit-observatory dt {
+  font-size: 0.77rem;
+  color: #496175;
+}
+.orbit-observatory dd {
+  margin: 0;
+  font-weight: 700;
+}
+.orbit-observatory [data-earned] {
+  font-size: 0.81rem;
+  color: #3f6170;
+}
+.orbit-observatory [data-result]:not(:empty) {
+  margin: 12px 0;
+  font-weight: 650;
+}
+.orbit-observatory details {
+  border-top: 1px solid var(--ob-rule);
+  padding-top: 10px;
+  margin-top: 14px;
+}
+.orbit-observatory summary {
+  cursor: pointer;
+  color: #28495f;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.orbit-observatory details p {
+  margin: 8px 0;
+}
+.orbit-observatory a {
+  color: #205571;
+  font-size: 0.87rem;
+  text-decoration: underline;
+}
+@media (max-width: 790px) {
+  .orbit-observatory .ob-console {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 575px) {
+  .orbit-observatory .ob-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orbit-observatory .ob-meters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .orbit-observatory .ob-settings {
+    gap: 5px;
+  }
+  .orbit-observatory {
+    padding: 10px;
+  }
+  .orbit-observatory .ob-field {
+    padding: 9px;
+  }
+}
+
+.orbit-observatory summary,
+.orbit-observatory a {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.orbit-observatory .ob-darkroom { margin:1rem 0; background:#f5f2e7; border:1px solid #b9b8aa; border-radius:12px; padding:.6rem .85rem; }
+.ob-darkroom summary { padding:.4rem 0; min-height:44px; font-size:1.1rem; font-weight:650; cursor:pointer; }
+.ob-darkroom > a { display:inline-block; margin-top:.7rem; }
+.orbit-observatory button.ob-almanac {margin:.75rem 0;min-height:44px;color:#183859;background:#fff;border:1px solid #a9bed3;border-radius:.6rem;padding:.55rem .9rem}

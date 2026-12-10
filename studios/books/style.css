@@ -1,0 +1,382 @@
+.bk-app {
+  max-width: 72rem;
+  margin: 0 auto 2rem;
+  color: var(--ink);
+}
+.bk-app h1,
+.bk-app h2,
+.bk-text h3,
+.bk-book-title {
+  font-family: var(--sans);
+  font-weight: 650;
+  line-height: 1.14;
+}
+.bk-top {
+  margin: 1.25rem 0;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 1.25rem;
+}
+.bk-app h1 {
+  font-size: clamp(2.15rem, 5.5vw, 4.2rem);
+  letter-spacing: -0.034em;
+  margin: 0.65rem 0;
+  max-width: 18em;
+}
+.bk-top > p {
+  max-width: 46rem;
+}
+.bk-path,
+.bk-credit,
+.bk-bookmarks small,
+.bk-covers small,
+.bk-covers span,
+.bk-matches small,
+.bk-state {
+  color: var(--muted);
+}
+.bk-path {
+  margin: 1rem 0 0.2rem;
+}
+.bk-app h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.bk-app button,
+.bk-app summary {
+  font: inherit;
+  cursor: pointer;
+}
+.bk-app :is(button, summary, a, input, select):focus-visible,
+.bk-text:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.bk-app button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.bk-pill,
+.bk-resume {
+  border: 1px solid var(--control-border);
+  border-radius: 0.38rem;
+  padding: 0.52rem 0.86rem;
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 44px;
+}
+.bk-resume {
+  background: var(--accent);
+  color: white;
+  border: 0;
+}
+.bk-app .bk-link,
+.bk-book-title {
+  color: var(--accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-align: left;
+  padding: 0.35rem 0;
+  min-height: 44px;
+}
+.bk-app label {
+  display: grid;
+  font-weight: 650;
+  gap: 0.4rem;
+  width: min(100%, 35rem);
+}
+.bk-app input {
+  border: 1px solid var(--control-border);
+  border-radius: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--surface);
+  min-width: 0;
+  width: 100%;
+}
+.bk-covers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.9rem;
+  margin: 1.5rem 0;
+}
+.bk-cover {
+  position: relative;
+  border: 1px solid var(--edge);
+  border-radius: 0.52rem;
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+.bk-cover > div {
+  padding: 1rem;
+  display: grid;
+  gap: 0.16rem;
+  align-content: start;
+}
+.bk-cover img {
+  display: block;
+  width: 100%;
+  height: 6rem;
+  object-fit: cover;
+}
+.bk-book-title {
+  font-size: 1.32rem !important;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--sans) !important;
+  line-height: 1.18 !important;
+}
+.bk-book-title:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.bk-cover:hover,
+.bk-cover:focus-within {
+  border-color: var(--accent);
+}
+.bk-covers span,
+.bk-bookmarks small,
+.bk-matches small {
+  font-size: 0.83rem;
+}
+.bk-chapters {
+  margin: 1.3rem 0;
+}
+.bk-chapters > details {
+  border-bottom: 1px solid var(--edge);
+  padding: 0.45rem 0.2rem;
+}
+.bk-chapters summary {
+  padding: 0.45rem;
+  font-weight: 600;
+}
+.bk-matches {
+  padding-left: 0;
+  list-style: none;
+}
+.bk-matches li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.25rem 0.55rem;
+  border-bottom: 1px solid var(--edge);
+}
+.bk-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-bottom: 1rem;
+}
+.bk-text {
+  height: min(75vh, 56rem);
+  min-height: 14rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--edge);
+  border-radius: 0.46rem;
+  background: var(--surface);
+  padding: clamp(0.9rem, 4vw, 2rem) max(1rem, calc((100% - 44rem) / 2));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  font-family: var(--sans);
+  font-size: 1.08rem;
+}
+.bk-text > p:first-child {
+  margin-top: 0;
+}
+.bk-text > section,
+.bk-text :is(p, div, figure, aside) {
+  max-width: 100%;
+}
+.bk-text figure {
+  margin: 1rem 0;
+  padding: 0.7rem 0.85rem;
+  background: var(--surface-subtle);
+  font: 1rem/1.5 var(--sans);
+}
+.bk-text details {
+  margin: 0.6rem 0;
+}
+.bk-text h3 {
+  font-size: 1.45rem;
+}
+.bk-text math[display='block'] {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 0.8rem 0;
+}
+.bk-text table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.bk-text td {
+  border: 1px solid var(--edge);
+  padding: 0.35rem 0.6rem;
+}
+.bk-text a,
+.bk-credit a {
+  text-underline-offset: 0.2em;
+  color: var(--accent);
+}
+.bk-text + .bk-pill {
+  margin-top: 0.8rem;
+}
+.bk-credit {
+  margin: 1.3rem 0;
+  border-top: 1px solid var(--edge);
+  padding-top: 1rem;
+}
+.bk-credit p {
+  margin: 0.2rem 0;
+}
+.bk-credit div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0.25rem 0;
+}
+.bk-bookmarks {
+  margin: 1.6rem 0 0;
+  border-top: 1px solid var(--edge);
+  padding: 0.4rem 0.2rem;
+}
+.bk-bookmarks small {
+  margin: 0 0.7rem 0 0.1rem;
+}
+.bk-state {
+  display: block;
+  min-height: 1.3rem;
+  margin-top: 0.6rem;
+}
+@media (max-width: 560px) {
+  .bk-covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .bk-cover > div {
+    padding: 0.68rem;
+  }
+  .bk-book-title {
+    font-size: 1.13rem !important;
+  }
+  .bk-tools button {
+    flex: 1 1 42%;
+    min-width: 0;
+  }
+  .bk-text {
+    height: 68vh;
+  }
+}
+.bk-app,
+.bk-screen,
+.bk-text,
+.bk-top,
+.bk-tools {
+  min-width: 0;
+  max-width: 100%;
+}
+.bk-app {
+  overflow-wrap: anywhere;
+}
+
+.bk-practice {
+  border: 1px solid var(--edge);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  padding: clamp(1rem, 3.5vw, 2.3rem);
+  margin: 1rem 0;
+  max-width: 52rem;
+}
+.bk-practice-bar {
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 1.2rem;
+}
+.bk-practice-bar h2 {
+  margin: 0;
+}
+.bk-practice-bar p,
+.bk-practice small {
+  color: var(--muted);
+}
+.bk-practice fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.bk-practice legend {
+  font-weight: 650;
+}
+.bk-question {
+  font-size: 1.13em;
+  overflow-x: auto;
+}
+.bk-question p {
+  margin: 0.7rem 0 1rem;
+}
+.bk-practice .bk-option {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  max-width: 100%;
+  width: auto;
+  font-weight: 400;
+  border: 1px solid var(--control-border);
+  border-radius: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  margin: 0.45rem 0;
+  min-height: 44px;
+}
+.bk-option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.bk-practice .bk-option input {
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  padding: 0;
+  accent-color: var(--accent);
+}
+.bk-option span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.bk-practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+.bk-feedback {
+  border-left: 0.3rem solid var(--accent);
+  padding: 0.2rem 1rem;
+  margin-top: 1.25rem;
+}
+.bk-feedback h3 {
+  margin: 0.6rem 0;
+}
+.bk-practice .bk-result:empty {
+  display: none;
+}
+.bk-practice [data-practice-receipt] {
+  display: block;
+  margin-top: 0.8rem;
+}
+.bk-app select {
+  max-width: 100%;
+  padding: 0.55rem;
+  min-height: 44px;
+  font: inherit;
+}
+.bk-practice [hidden] {
+  display: none !important;
+}
+.bk-instruction {
+  color: var(--muted);
+  font-size: 0.95em;
+}

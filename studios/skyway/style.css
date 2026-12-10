@@ -1,0 +1,35 @@
+.skyway-room {
+  min-width: 0;
+}
+.skyway-room iframe {
+  display: block;
+  width: 100%;
+  min-height: 18rem;
+  height: 42rem;
+  border: 0;
+  background: #f4f7fa;
+}
+.skyway-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  padding: 1rem;
+  border-top: 1px solid #c5d2db;
+}
+.skyway-tools label {
+  display: grid;
+  gap: 0.25rem;
+}
+.skyway-tools input {
+  font: inherit;
+  max-width: 100%;
+  min-height: 44px;
+}
+.skyway-tools button {
+  min-height: 44px;
+}
+.skyway-tools [role='status'] {
+  flex-basis: 100%;
+  min-height: 1.4em;
+}

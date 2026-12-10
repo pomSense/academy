@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="shore.css" />
+    <script type="module" src="shore.js"></script>
+    <title>Fossil Shore · Gold Academy</title>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="home" href="../">← Gold Academy</a>
+        <div class="sizing" role="group" aria-label="Display size">
+          <button>Small</button><button>Medium</button><button>Large</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Earth science · Ash Lagoon</p>
+          <h1>Fossil Shore</h1>
+          <p class="lead">When a stream cuts through a fossil bed, where does its story survive?</p>
+        </div>
+        <a href="#notebook" class="notelink">Field notebook ↓</a>
+      </div>
+      <section class="work" aria-labelledby="site-title">
+        <div class="field">
+          <div class="frame">
+            <canvas
+              id="shore"
+              width="1000"
+              height="510"
+              role="img"
+              aria-describedby="scene-description"
+              aria-label="An upright shell bed between two ash seams on a painted lagoon shore"
+            ></canvas>
+            <div class="flags" role="group" aria-label="Core station">
+              <button>West bluff</button><button>Middle bar</button><button>East bluff</button>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="key upper">Upper ash</span><span class="key fossil">Clam bed</span
+            ><span class="key lower">Lower ash</span
+            ><label class="still"><input id="still" type="checkbox" /> Still mode</label>
+          </div>
+          <p id="scene-description"></p>
+          <div class="sampler">
+            <button id="core" type="button" class="primary">Take a core</button>
+            <p class="small" id="last-core" role="status">
+              Choose a flag and lift a thin column of rock. Read its layers from top to bottom.
+            </p>
+          </div>
+          <div class="timestage">
+            <div class="timeline-head">
+              <label for="time">Flood time</label><output id="time-read" for="time"></output>
+            </div>
+            <input id="time" type="range" min="0" max="12" value="0" step="1" />
+            <div class="time-actions">
+              <button id="play" type="button">Play the flood</button
+              ><button id="settle" type="button">Show the settled shore</button>
+            </div>
+          </div>
+        </div>
+        <div class="guidepanel">
+          <p id="phase" class="eyebrow"></p>
+          <h2 id="site-title"></h2>
+          <p id="brief"></p>
+          <div class="step">
+            <h3>Predict what survives</h3>
+            <label for="prediction">My prediction</label>
+            <p class="small" id="prediction-help">
+              Which station will keep both dated ash seams after the flood?
+            </p>
+            <select id="prediction" aria-describedby="prediction-help">
+              <option value="">Choose a station…</option>
+            </select>
+            <button id="seal" type="button">Seal prediction</button>
+            <p id="next-step" class="small" role="status"></p>
+          </div>
+          <details id="guide">
+            <summary>Listen to the field guide</summary>
+            <div>
+              <p id="guide-caption"></p>
+              <button type="button" id="voice">Hear the field guide</button>
+              <p id="voice-status" role="status"></p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="notebook" aria-labelledby="notebook-title">
+        <div class="bookhead">
+          <div>
+            <p class="eyebrow">Observation record</p>
+            <h2 id="notebook-title">Field notebook</h2>
+          </div>
+          <button id="download" type="button">Download field sheet</button>
+        </div>
+        <div class="bookgrid">
+          <div>
+            <h3>Core tray</h3>
+            <p class="small">
+              Ma means millions of years ago. Read down each core to travel back in time.
+            </p>
+            <div id="cores"></div>
+          </div>
+          <div>
+            <h3>Read the evidence</h3>
+            <label id="question" for="claim">What do the two cores show?</label
+            ><select id="claim">
+              <option value="">Choose an interpretation…</option>
+            </select>
+            <p class="small" id="selected-claim"></p>
+            <button id="check" type="button" class="primary">Check my evidence</button>
+            <p id="feedback" role="status"></p>
+            <div id="finding" role="status"></div>
+            <button id="changed" type="button" hidden>Explore the changed channel</button
+            ><button id="previous" hidden>Revisit the west cut</button>
+          </div>
+        </div>
+      </section>
+      <details>
+        <summary>The science behind the shore</summary>
+        <div>
+          <p>
+            Ash Lagoon is a fictional field site. The simulated ages come from two separate volcanic
+            ash falls. In this upright sequence, each ash layer can mark a moment before or after
+            the clams were buried. The time between the eruptions does not measure a clam’s
+            lifespan.
+          </p>
+          <p>
+            The two floods are separate experiments starting with the same intact deposits. Water
+            erodes most deeply along the active channel. The time control lets you see a simplified
+            process. Results apply to the sample you actually hold. A nearby intact section can
+            preserve evidence that a cut removed.
+          </p>
+          <p>
+            Researchers at Bat Mountain compared dates from ash-fall layers with ages measured in
+            grains in sandstone. A transported grain can be older than the sediment surrounding it.
+            <a href="https://doi.org/10.1130/GES02543.1" target="_blank" rel="noopener noreferrer"
+              >Read the field study by Schwartz and colleagues</a
+            >.
+          </p>
+        </div>
+      </details>
+      <div class="sharing">
+        <button id="new" type="button" hidden>Start another notebook</button>
+      </div>
+      <dialog id="fresh">
+        <h2>Start another notebook?</h2>
+        <p>
+          Starting over removes the current notebook from this browser. Download your field sheet
+          first if you want to keep it.
+        </p>
+        <div>
+          <button id="keep" autofocus>Keep this notebook</button
+          ><button id="clear">Start empty notebook</button>
+        </div>
+      </dialog>
+      <footer id="save-status">
+        This notebook saves in this browser. Anyone using this browser can reopen it.
+      </footer>
+      <noscript>Turn on JavaScript to explore the shore.</noscript>
+    </main>
+  </body>
+</html>

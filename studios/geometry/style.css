@@ -1,0 +1,240 @@
+.geometry-lab {
+  box-sizing: border-box;
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: clamp(14px, 2.4vw, 32px);
+  font-family: var(--sans);
+  min-width: 0;
+}
+.geometry-lab * {
+  box-sizing: border-box;
+}
+.geometry-lab h1,
+.geometry-lab h2,
+.geometry-lab p {
+  margin: 0;
+}
+.geometry-lab h1 {
+  font: 500 clamp(2rem, 4vw, 3.2rem)/1.05 var(--sans);
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+.geometry-lab h2 {
+  font: 600 1.25rem/1.2 var(--sans);
+  color: var(--ink);
+}
+.geometry-lab p {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.geometry-lab label {
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.geometry-lab input,
+.geometry-lab select,
+.geometry-lab button {
+  min-height: 40px;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.94rem;
+  padding: 6px 9px;
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+}
+.geometry-lab button {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  cursor: pointer;
+  font-weight: 680;
+}
+.geometry-lab button.gw-alt {
+  background: var(--surface);
+  color: var(--accent-strong);
+  border-color: var(--control-border);
+}
+.geometry-lab button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.geometry-lab :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.geometry-lab .gw-head,
+.geometry-lab .gw-bartop,
+.geometry-lab footer,
+.geometry-lab .gw-study > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.geometry-lab .gw-head {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 16px;
+}
+.geometry-lab .gw-head p {
+  margin-top: 8px;
+}
+.geometry-lab .gw-head label {
+  max-width: 230px;
+}
+.geometry-lab .gw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(230px, 1fr);
+  gap: 16px;
+}
+.geometry-lab .gw-board,
+.geometry-lab .gw-tools section,
+.geometry-lab .gw-study {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: clamp(12px, 1.6vw, 20px);
+}
+.geometry-lab .gw-bartop {
+  margin-bottom: 10px;
+}
+.geometry-lab [data-save],
+.geometry-lab [data-earned] {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.geometry-lab svg {
+  width: 100%;
+  height: auto;
+  max-height: 525px;
+  display: block;
+  touch-action: none;
+  user-select: none;
+}
+.geometry-lab svg [data-vertex] {
+  cursor: grab;
+}
+.geometry-lab svg [data-vertex]:focus-visible circle:last-of-type {
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+.geometry-lab .gw-readings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid var(--edge);
+  padding: 8px 0;
+  margin: 12px 0;
+  gap: 8px;
+}
+.geometry-lab .gw-readings strong,
+.geometry-lab .gw-readings small {
+  display: block;
+}
+.geometry-lab .gw-readings strong {
+  font-size: 1.5rem;
+}
+.geometry-lab .gw-note {
+  font-size: 0.84rem;
+}
+.geometry-lab .gw-tools {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.geometry-lab .gw-tools section {
+  display: grid;
+  gap: 10px;
+}
+.geometry-lab .gw-pair,
+.geometry-lab .gw-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.geometry-lab .gw-pair label {
+  flex: 1;
+}
+.geometry-lab .gw-row {
+  display: grid;
+  grid-template-columns: 35px 1fr 1fr;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.geometry-lab .gw-row input {
+  width: 100%;
+}
+.geometry-lab details {
+  border-top: 1px solid var(--edge);
+  padding-top: 8px;
+}
+.geometry-lab summary {
+  cursor: pointer;
+  font-size: 0.87rem;
+}
+.geometry-lab details label {
+  margin: 8px 0;
+}
+.geometry-lab .gw-study {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin-top: 16px;
+  background: var(--surface-subtle);
+}
+.geometry-lab .gw-study .gw-actions {
+  align-items: center;
+}
+.geometry-lab .gw-study > div:first-child,
+.geometry-lab .gw-study p {
+  grid-column: 1/-1;
+}
+.geometry-lab [data-result]:not(:empty) {
+  margin-top: 12px;
+  font-weight: 650;
+}
+.geometry-lab footer {
+  margin-top: 16px;
+}
+.geometry-lab a {
+  color: var(--accent);
+  text-decoration: underline;
+  font-size: 0.85rem;
+}
+@media (max-width: 760px) {
+  .geometry-lab .gw-grid,
+  .geometry-lab .gw-study {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .geometry-lab .gw-head {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 420px) {
+  .geometry-lab {
+    padding: 10px;
+  }
+  .geometry-lab .gw-tools section,
+  .geometry-lab .gw-board {
+    padding: 10px;
+  }
+}
+
+.geometry-lab summary,
+.geometry-lab a {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}

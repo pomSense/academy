@@ -1,0 +1,1 @@
+import{fresh as a}from"./paint.js";import{collageSheets as o}from"./collage-study.js";import{collageSheets as c}from"./collage-study.js";function i(t){const e=a(),r=o[t];return e.title=r.title,e.layers[0].name=r.material,e.layers[1].name="Finishing marks",e.activeLayer=e.layers[0].id,e}export{c as collageSheets,i as freshCollage};

@@ -1,0 +1,359 @@
+.ma-room,
+.ma-room * {
+  box-sizing: border-box;
+}
+.ma-room {
+  --ma-ink: #152943;
+  --ma-quiet: #425c75;
+  --ma-line: #bfd1df;
+  color: var(--ma-ink);
+  display: grid;
+  gap: 1.15rem;
+  max-width: 66rem;
+  min-width: 0;
+  margin: 0 auto 1.5rem;
+  scroll-margin: 0.5rem;
+  font-family: inherit;
+}
+.ma-room h2,
+.ma-room h3,
+.ma-room p {
+  margin: 0;
+  color: inherit;
+}
+.ma-room h2 {
+  font-family: inherit;
+  font-size: clamp(1.7rem, 4.5vw, 3rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.ma-room h3 {
+  font-size: 1.25em;
+  line-height: 1.25;
+}
+.ma-head {
+  display: grid;
+  gap: 0.45em;
+}
+.ma-head p {
+  color: var(--ma-quiet);
+  max-width: 63ch;
+}
+.ma-scene {
+  border: 1px solid #8499b2;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #0c2035;
+  box-shadow: 0 5px 18px #1535531f;
+  color: white;
+}
+.ma-view {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1672/820;
+  overflow: hidden;
+  background-color: #15325b;
+  background-size: cover;
+  background-position: center 56%;
+}
+.ma-view canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  display: block;
+  touch-action: manipulation;
+}
+.ma-night,
+.ma-lensmark {
+  position: absolute;
+  pointer-events: none;
+  font-size: 0.81em;
+  font-weight: 650;
+  letter-spacing: 0.012em;
+  line-height: 1.2;
+  color: #f3f7ff;
+  background: #091c32dd;
+  border: 1px solid #b2cbe95c;
+  border-radius: 2em;
+  padding: 0.3em 0.65em;
+}
+.ma-night {
+  left: 2%;
+  top: 4%;
+}
+.ma-lensmark {
+  right: 3%;
+  bottom: 5%;
+}
+.ma-readout {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3em 1em;
+  padding: 0.6em 1em 0;
+  background: #0c2035;
+}
+.ma-readout span {
+  color: #d0e2f4;
+  font-size: 0.91em;
+}
+.ma-readout strong {
+  font-size: 1.12em;
+}
+.ma-transport,
+.ma-actions,
+.ma-window,
+.ma-forecast,
+.ma-settings,
+.ma-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: center;
+}
+.ma-transport {
+  padding: 0.65em 1em 0.8em;
+}
+.ma-room button,
+.ma-room select,
+.ma-room input {
+  font: inherit;
+  min-height: 44px;
+  border-radius: 0.55rem;
+}
+.ma-room button {
+  padding: 0.38em 0.8em;
+  line-height: 1.22;
+  color: #1b3a57;
+  background: white;
+  border: 1px solid #a1bbcf;
+  cursor: pointer;
+}
+.ma-room button:hover:not(:disabled) {
+  background: #e8f2ff;
+}
+.ma-room button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.ma-room [hidden] {
+  display: none !important;
+}
+.ma-room :focus-visible {
+  outline: 3px solid #1570ca;
+  outline-offset: 2px;
+}
+.ma-transport button {
+  background: #1c3750;
+  color: #f2f6fc;
+  border-color: #7590a9;
+}
+.ma-transport button:hover:not(:disabled) {
+  background: #35546f;
+}
+.ma-room button[data-ma-expose],
+.ma-room button[data-ma-check],
+.ma-room button[data-ma-export] {
+  background: #1853a5;
+  border-color: #1853a5;
+  color: white;
+}
+.ma-room button[data-ma-expose]:hover:not(:disabled),
+.ma-room button[data-ma-check]:hover:not(:disabled),
+.ma-room button[data-ma-export]:hover:not(:disabled) {
+  background: #113e83;
+}
+.ma-room button[aria-pressed='true'] {
+  background: #cfe5ff;
+  color: #133e71;
+  border-color: #3b73b6;
+  box-shadow: inset 0 0 0 1px #3b73b6;
+}
+.ma-task,
+.ma-bench,
+.ma-darkroom {
+  display: grid;
+  gap: 0.66em;
+  min-width: 0;
+}
+.ma-task {
+  padding: 1em 1.1em;
+  background: #f3f8fd;
+  border: 1px solid #bacddd;
+  border-radius: 0.85rem;
+}
+.ma-bench,
+.ma-darkroom {
+  border-top: 1px solid var(--ma-line);
+  padding-top: 1em;
+}
+.ma-samples button {
+  font-size: 0.87em;
+  color: #19476e;
+  background: #f8fbfe;
+}
+.ma-room p[data-ma-result]:not(:empty),
+.ma-room p[data-ma-help]:not(:empty) {
+  border-left: 3px solid #5585ba;
+  padding: 0.4em 0.7em;
+  background: #e2eef8;
+  color: #153859;
+}
+.ma-task p:empty,
+.ma-status:empty {
+  display: none;
+}
+.ma-settings label,
+.ma-actions label {
+  display: grid;
+  gap: 0.2em;
+  color: #2b465c;
+  max-width: 100%;
+}
+.ma-room input,
+.ma-room select {
+  border: 1px solid #9ab1c3;
+  color: #142d47;
+  background: white;
+  padding: 0.3em 0.48em;
+  max-width: 100%;
+}
+.ma-aside,
+.ma-status {
+  font-size: 0.92em;
+  color: #3c566f;
+}
+.ma-guide {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em 0.7em;
+}
+.ma-guide p {
+  max-width: 62ch;
+  color: #405c73;
+  font-size: 0.94em;
+}
+.ma-darkroom ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.65em;
+}
+.ma-darkroom li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.42em 0.7em;
+  align-items: center;
+  padding: 0.6em;
+  border: 1px solid var(--ma-line);
+  border-radius: 0.7em;
+  background: #fff;
+}
+.ma-darkroom li canvas {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0.39em;
+}
+.ma-darkroom li div {
+  display: grid;
+  gap: 0.13em;
+  overflow-wrap: anywhere;
+}
+.ma-darkroom li span {
+  font-size: 0.85em;
+  color: #38546c;
+}
+.ma-darkroom li button {
+  grid-column: 2;
+  width: fit-content;
+  font-size: 0.8em;
+}
+.ma-darkroom ol[data-layout='strip'] {
+  display: flex;
+  overflow: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.4em;
+}
+.ma-darkroom ol[data-layout='strip'] li {
+  min-width: min(100%, 19rem);
+  scroll-snap-align: start;
+}
+.ma-notes {
+  color: #324e68;
+  max-width: 74ch;
+}
+.ma-notes summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: list-item;
+}
+.ma-notes p {
+  margin: 0.6em 0;
+}
+.ma-notes a {
+  color: #205ca7;
+}
+.ma-exposed .ma-view::after {
+  pointer-events: none;
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #e9dfc1;
+  animation: ma-shutter 0.25s ease-out forwards;
+}
+@keyframes ma-shutter {
+  from {
+    opacity: 0.38;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 600px) {
+  .ma-view {
+    aspect-ratio: 1.62;
+  }
+  .ma-room {
+    gap: 0.9em;
+  }
+  .ma-task {
+    padding: 0.7em;
+  }
+  .ma-lensmark,
+  .ma-night {
+    font-size: 0.71em;
+  }
+  .ma-transport {
+    gap: 0.35em;
+    padding: 0.55em 0.55em 0.7em;
+  }
+  .ma-transport button {
+    padding: 0.35em 0.52em;
+  }
+  .ma-readout {
+    padding: 0.45em 0.6em 0;
+  }
+  .ma-room h2 {
+    font-size: 1.65em;
+  }
+  .ma-darkroom li {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+  .ma-darkroom li canvas {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-exposed .ma-view::after {
+    animation: none;
+    content: none;
+  }
+}

@@ -1,0 +1,1 @@
+function i(e){return["small","medium","large"].includes(e)}function n(e){const a=e.searchParams.get("academySize");return i(a)?a:null}function r(e,a="/typing/"){return i(e)?a+"?academySize="+e:a}export{n as academyTypingSize,r as classicTypingUrl,i as validDisplaySize};

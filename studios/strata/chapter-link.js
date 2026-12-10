@@ -1,0 +1,1 @@
+function n(a,i,c,o,s,f){const r=t=>"#studio/strata/"+t+"/"+c;a.href=r(f?i:"next"),a.addEventListener("click",async t=>{t.button||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||(t.preventDefault(),await o.commit()&&s()&&(location.hash=r(i)))})}export{n as chapterLink};

@@ -1,0 +1,27 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('/academy/assets/dm-sans-latin.woff2') format('woff2');
+}
+:root {
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --page: #f6f7f9;
+  --paper: #fff;
+  --ink: #1a1e2b;
+  --sub: #545d70;
+  --soft: #edf0f5;
+  --line: #dce0e8;
+  --blue: #304fbb;
+  --sky: #e6ebfc;
+  --accent: var(--blue);
+  --accent-strong: #233eac;
+  --accent-soft: var(--sky);
+  --surface: var(--paper);
+  --surface-subtle: var(--page);
+  --control-border: #78849d;
+  --edge: var(--line);
+  --focus: var(--blue);
+  --muted: var(--sub);
+}

@@ -1,0 +1,1 @@
+function u(i=performance){const o=new Map;return function(a){const e=i.now(),t=a.timeStamp;if(!Number.isFinite(t)||t<=0)return e;const r=t>1e12?t-i.timeOrigin:t;if(r>=0&&r<=e+5)return Math.min(e,r);const c=a.type.startsWith("key")?"keyboard":"pointer";let n=o.get(c);return(!n||t<n.raw)&&(n={raw:t,now:e},o.set(c,n)),Math.min(e,n.now+t-n.raw)}}export{u as createInputClock};

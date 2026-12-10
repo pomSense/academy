@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-size="medium">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="./assets/mark.svg" />
+    <title>A photo for Ari · Gold Academy</title>
+    <link rel="stylesheet" href="./assets/paramvir-palette.css" />
+    <link rel="stylesheet" href="./academy/studios/mail/garden.css" />
+    <link rel="stylesheet" href="./mail.css" />
+    <script type="module" src="./room.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a href="../">← Gold Academy</a>
+      <div class="sizing" role="group" aria-label="Display size">
+        <span>Display size</span><button>Small</button><button>Medium</button
+        ><button>Large</button>
+      </div>
+    </header>
+    <main>
+      <h1>Send a photo</h1>
+      <div class="workspace">
+        <aside class="request" aria-label="Ari’s request">
+          <img class="photo-strip" id="request-photo" alt="" />
+          <div class="note">
+            <h2>Ari’s picture request</h2>
+            <p id="request"></p>
+            <p class="signature">Ari · Your practice grandchild</p>
+            <button id="hear" aria-pressed="false">Hear the request</button>
+            <p id="sound" role="status"></p>
+          </div>
+        </aside>
+        <section class="letter" aria-label="Practice mail">
+          <div id="draft">
+            <h2 tabindex="-1">Write your message</h2>
+            <label for="to">To</label
+            ><input
+              id="to"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="100"
+              placeholder="Choose a practice contact below"
+            />
+            <div id="contacts" aria-label="Practice contacts"></div>
+            <label for="subject">Subject</label
+            ><input id="subject" maxlength="100" autocomplete="off" />
+            <label for="body">Message</label
+            ><textarea
+              id="body"
+              rows="2"
+              maxlength="600"
+              autocomplete="off"
+            ></textarea>
+            <h3>Attachment</h3>
+            <div id="attachment"></div>
+            <button id="attach">Attach a picture</button>
+            <button id="remove" hidden>Remove attachment</button>
+            <div class="action-row">
+              <button class="primary" id="review">Review message</button>
+            </div>
+          </div>
+          <div id="review-pane" hidden>
+            <h2 tabindex="-1">Review your message</h2>
+            <p>
+              Check who will receive your message and which photo you attached.
+            </p>
+            <div id="review-content"></div>
+            <div class="action-row">
+              <button id="edit">Edit message</button
+              ><button id="send" class="primary">Send practice email</button>
+            </div>
+          </div>
+          <div id="sent" hidden>
+            <h2 tabindex="-1">In your practice outbox</h2>
+            <p id="result"></p>
+            <div id="receipt"></div>
+            <div class="action-row">
+              <button id="another" class="primary">
+                Try Ari’s other request
+              </button>
+            </div>
+          </div>
+          <p id="feedback" role="alert"></p>
+        </section>
+      </div>
+      <footer>
+        Practice mail stays in this tab. Each address and photo is part of the
+        exercise.<span id="storage" role="status"></span
+        ><span id="offline" role="status"></span>
+      </footer>
+    </main>
+  </body>
+</html>

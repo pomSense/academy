@@ -1,0 +1,268 @@
+.ec-crossing {
+  min-width: 0;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+}
+.ec-crossing * {
+  box-sizing: border-box;
+}
+.ec-crossing [hidden] {
+  display: none !important;
+}
+.ec-head {
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  display: grid;
+  gap: 0.24rem;
+}
+.ec-head > p:first-child {
+  font-size: 0.83em;
+  font-weight: 700;
+  color: var(--muted);
+}
+.postboat .ec-head h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.ec-head .ec-brief {
+  max-width: 88ch;
+  line-height: 1.4;
+}
+.ec-water {
+  position: relative;
+  width: 100%;
+  height: clamp(17rem, 37vw, 31rem);
+  background: #174c55;
+  isolation: isolate;
+}
+.ec-water img,
+.ec-water canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ec-water img {
+  object-fit: fill;
+  pointer-events: none;
+}
+.ec-water canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+.ec-tide {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.65rem;
+  padding: 0.33rem 0.7rem;
+  border: 1px solid #b4dad7;
+  border-radius: 2rem;
+  background: #113f47ed;
+  color: #f6fbfc;
+  font-size: 0.83em;
+  font-weight: 700;
+  pointer-events: none;
+}
+.ec-desk,
+.ec-log {
+  padding: 0.8rem clamp(0.8rem, 3vw, 1.8rem);
+}
+.ec-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+.ec-compass {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.ec-helm,
+.ec-log,
+.ec-actions,
+.ec-options {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.ec-crossing input[type='range'] {
+  accent-color: var(--accent, #225bbb);
+  min-width: 5rem;
+  height: 2.75rem;
+  flex: 1 1 6rem;
+}
+.ec-crossing button {
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.7rem;
+  font: inherit;
+  line-height: 1.2;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  touch-action: manipulation;
+}
+.ec-crossing :is(canvas, button, input):focus-visible {
+  outline: 3px solid var(--focus, #2a63cd);
+  outline-offset: -3px;
+}
+.ec-helm button {
+  user-select: none;
+  touch-action: none;
+}
+.ec-actions button {
+  color: white;
+  background: #1854ab;
+  border-color: #1854ab;
+  font-weight: 700;
+}
+.ec-crossing button:disabled {
+  opacity: 0.61;
+}
+.ec-instruction,
+.ec-message:empty {
+  color: var(--muted);
+}
+.ec-options {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--edge);
+  padding-top: 0.6rem;
+}
+.ec-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+}
+.ec-options input {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ec-desk > :is(p, .ec-message) {
+  grid-column: 1/-1;
+  line-height: 1.4;
+}
+.ec-message:empty,
+.ec-log:empty {
+  display: none;
+}
+.ec-desk [data-position] {
+  font-variant-numeric: tabular-nums;
+}
+.ec-desk [data-result] {
+  font-weight: 650;
+  color: var(--ink);
+  border-left: 3px solid #50a6a1;
+  padding-left: 0.7rem;
+}
+.ec-log {
+  padding-top: 0;
+}
+@media (max-width: 650px) {
+  .ec-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ec-water {
+    height: clamp(14rem, 59vw, 21rem);
+  }
+  .ec-helm {
+    display: grid;
+    grid-template-columns: auto minmax(3rem, 1fr) auto;
+    gap: 0.3rem;
+  }
+  .ec-crossing .ec-helm input {
+    min-width: 0;
+    width: 100%;
+  }
+  .ec-helm button {
+    padding: 0.36rem 0.5rem;
+  }
+}
+
+.ec-crossing[data-tide='ebb'] .ec-water img {
+  filter: brightness(0.81) saturate(0.78) hue-rotate(7deg);
+}
+.ec-head {
+  scroll-margin-top: 0.5rem;
+}
+
+.ec-sight {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.65rem;
+  width: 7.1rem;
+  padding: 0.32rem 0.42rem;
+  text-align: center;
+  pointer-events: none;
+  border-radius: 0.65rem;
+  color: white;
+  background: #113b44ed;
+  border: 1px solid #a3cecb;
+  line-height: 1.15;
+}
+.ec-sight strong,
+.ec-sight span {
+  display: block;
+  font-size: 0.76rem;
+}
+.ec-glass {
+  position: relative;
+  height: 1.55rem;
+  margin: 0.12rem 0;
+}
+.ec-glass i {
+  position: absolute;
+  left: 50%;
+  top: 0.15rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border: 1px solid #f3f4df;
+  background: #b2d6dd;
+  transform: translateX(-50%) rotate(45deg);
+}
+.ec-glass i:last-child {
+  left: calc(50% + var(--shift, 0%));
+  top: 0.83rem;
+  width: 0.52rem;
+  height: 0.52rem;
+  background: #f5c171;
+}
+@media (max-width: 500px) {
+  .ec-sight {
+    width: 6rem;
+    padding: 0.24rem;
+  }
+}
+
+.ec-audio,
+.ec-audio fieldset {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.7rem;
+}
+.ec-audio fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.ec-audio small {
+  color: var(--muted);
+}
+.ec-crossing .ec-audio button {
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0;
+  text-decoration: underline;
+  color: var(--accent, #225bbb);
+  font-weight: 650;
+}
+.ec-tide {
+  max-width: min(65%, 22rem);
+}

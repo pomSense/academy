@@ -1,0 +1,1 @@
+const e={guided:"quarters",changed:"thirds"};function i(r){if(typeof r!="string")return null;const t=/^fractions-pair-(quarters|thirds)-(first|hinted|revised)$/.exec(r);return t?{...e,sheet:t[1]}:null}export{e as pairPages,i as pairStudyForSkill};

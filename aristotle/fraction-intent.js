@@ -1,0 +1,1 @@
+const e=/\b(?:fractions?|numerators?|denominators?|equal (?:parts|shares)|equivalent (?:parts|shares)|(?:one|two|three|four|five|six|seven|\d+) (?:halves|quarters?|thirds?|fifths?|eighths?)(?![- ]notes?\b))\b/i;export{e as fractionModels};

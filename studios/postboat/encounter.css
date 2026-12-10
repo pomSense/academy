@@ -1,0 +1,452 @@
+.postboat .pb-encounter {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #c9c1a5;
+  border-radius: 0.85rem;
+  background: #fffaf0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px #39291112;
+}
+.pb-encounter h3 {
+  margin: 0;
+  padding: 0.62rem 0.85rem;
+  font: 600 clamp(1.2rem, 2.4vw, 1.65rem) / 1.15 var(--sans);
+  color: #194e55;
+}
+.pb-illustration {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 16/9;
+  background: #94c5c5;
+}
+.pb-backdrop {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.postboat .pb-illustration button,
+.postboat .pb-illustration button:hover:enabled {
+  position: absolute;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: manipulation;
+  opacity: 1;
+}
+.postboat .pb-illustration button:disabled {
+  opacity: 1;
+}
+.pb-illustration [hidden],
+.postboat .pb-illustration button[hidden],
+.pb-animal-controls [hidden] {
+  display: none;
+}
+.pb-waiting-ferry {
+  position: absolute;
+  width: 20%;
+  left: 0;
+  top: 58%;
+  filter: drop-shadow(0 2px 1px #21576155);
+}
+.pb-puppet {
+  z-index: 3;
+  width: 28%;
+  aspect-ratio: 1;
+}
+.pb-animal-art {
+  display: block;
+  position: relative;
+  width: 100%;
+  filter: drop-shadow(1px 3px 1px #543b2945);
+}
+.pb-puppet img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.pb-illustration button:hover:enabled img,
+.pb-illustration button:hover:enabled [data-letter] {
+  filter: drop-shadow(0 0 2px white) drop-shadow(1px 2px 2px #50402788);
+}
+.pb-paper-target {
+  z-index: 4;
+  width: 21%;
+  height: 32%;
+}
+.pb-illustration [data-letter],
+.pb-posted,
+.pb-illustration [data-reply] {
+  position: absolute;
+  width: 67%;
+  aspect-ratio: 1.5;
+  border: 1px solid #704a2a;
+  border-radius: 7% 9% 6% 8%;
+  background:
+    linear-gradient(29deg, transparent 48%, #a8855b 49% 51%, transparent 53%)
+      left top/52% 65% no-repeat,
+    linear-gradient(-29deg, transparent 48%, #a8855b 49% 51%, transparent 53%)
+      right top/52% 65% no-repeat,
+    repeating-linear-gradient(12deg, #f6e1ab 0 2px, #f9e7c4 3px 5px);
+  box-shadow: 1px 3px 3px #382e2266;
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+.pb-illustration [data-letter]::after,
+.pb-posted::after,
+.pb-illustration [data-reply]::after {
+  content: '';
+  position: absolute;
+  right: 7%;
+  top: 8%;
+  width: 18%;
+  height: 34%;
+  border: 1px dashed #fff0c4;
+  background: #bb5948;
+}
+.pb-encounter[data-place='hut'] .pb-puppet {
+  left: 36%;
+  top: 73%;
+}
+.pb-encounter[data-place='hut'] .pb-paper-target {
+  left: 15%;
+  top: 84%;
+}
+.pb-encounter[data-place='hut'] [data-phase='ready'] .pb-puppet {
+  left: 64%;
+  top: 63%;
+}
+.pb-encounter[data-place='hut'] [data-phase='done'] .pb-puppet {
+  left: 24%;
+  top: 73%;
+}
+.pb-encounter[data-place='hut'] [data-phase='done'] .pb-puppet img {
+  transform: scaleX(-1);
+}
+.pb-illustration [data-reply] {
+  width: 38%;
+  left: -18%;
+  top: 23%;
+  background: repeating-linear-gradient(-10deg, #d4e9d4 0 2px, #e4f1c7 3px 6px);
+  transform: rotate(14deg);
+}
+.pb-illustration [data-reply]::after {
+  background: #287b74;
+}
+.pb-flap {
+  position: absolute;
+  left: 72.8%;
+  top: 50.5%;
+  width: 7%;
+  height: 2.2%;
+  background: #31281b;
+  box-shadow: 0 -2px 0 #eac16f;
+  border-radius: 25%;
+  opacity: 0;
+}
+.pb-encounter[data-place='hut']
+  :is([data-phase='ready'], [data-phase='done'])
+  .pb-flap {
+  opacity: 1;
+}
+.pb-posted {
+  display: none;
+  width: 12%;
+  z-index: 4;
+}
+[data-event='gull-return'] .pb-posted {
+  display: block;
+  animation: pb-post 1.05s ease-in-out both;
+}
+[data-event='gull-knock'] .pb-puppet {
+  animation: pb-knock 1.35s ease-in-out both;
+}
+[data-event='gull-closed'] .pb-paper-target {
+  animation: pb-bump 1.05s ease-in-out;
+}
+[data-event='gull-return'] .pb-puppet {
+  animation: pb-carry 2.5s ease-in-out both;
+}
+[data-event='gull-return'] [data-reply] {
+  animation: pb-reply 2.5s both;
+}
+@keyframes pb-knock {
+  0% {
+    left: 36%;
+    top: 73%;
+    rotate: 0deg;
+  }
+  28% {
+    left: 55%;
+    top: 45%;
+    rotate: -7deg;
+  }
+  56%,
+  76%,
+  100% {
+    left: 64%;
+    top: 63%;
+    rotate: 0deg;
+  }
+  65%,
+  88% {
+    left: 67%;
+    top: 60%;
+    rotate: 5deg;
+  }
+}
+@keyframes pb-bump {
+  0%,
+  100% {
+    left: 15%;
+    top: 84%;
+  }
+  48% {
+    left: 75%;
+    top: 52%;
+  }
+  63% {
+    left: 64%;
+    top: 62%;
+    rotate: 11deg;
+  }
+}
+@keyframes pb-post {
+  0% {
+    left: 9%;
+    top: 78%;
+    opacity: 1;
+  }
+  70% {
+    left: 69%;
+    top: 47%;
+    transform: rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    left: 74%;
+    top: 50%;
+    transform: scale(0.15) rotate(0);
+    opacity: 0;
+  }
+}
+@keyframes pb-carry {
+  0%,
+  43% {
+    left: 64%;
+    top: 63%;
+  }
+  62% {
+    left: 58%;
+    top: 49%;
+  }
+  78% {
+    left: 44%;
+    top: 59%;
+  }
+  100% {
+    left: 24%;
+    top: 73%;
+  }
+}
+@keyframes pb-reply {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+.pb-encounter[data-place='sand'] .pb-puppet {
+  width: 20%;
+  left: 26%;
+  top: 84%;
+}
+.pb-encounter[data-place='sand'] .pb-paper-target {
+  left: 81%;
+  top: 80%;
+}
+.pb-encounter[data-place='sand']
+  :is([data-phase='ready'], [data-phase='done'])
+  .pb-paper-target {
+  left: 48%;
+  top: 84%;
+}
+.pb-encounter[data-place='sand'] [data-letter] {
+  border: 3px solid #f6e4c3;
+  background: #84bec7 url('./harbour.webp') center 62% / cover;
+  transform: rotate(8deg);
+}
+.pb-encounter[data-place='sand'] [data-letter]::after {
+  background: #375966;
+  width: 14%;
+}
+[data-tracks] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-tracks] i {
+  position: absolute;
+  width: clamp(5px, 1.4%, 12px);
+  height: clamp(3px, 1.2%, 7px);
+  border-radius: 70% 25% 60% 30%;
+  background: #674025;
+  box-shadow: 0 1px 0 #ffe3ae;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+}
+[data-tracks] i::after {
+  content: '';
+  position: absolute;
+  width: 65%;
+  height: 75%;
+  left: 22%;
+  bottom: 130%;
+  border-radius: inherit;
+  background: #81512b;
+  box-shadow: 0 1px 0 #ffe3ae;
+  transform: rotate(-20deg);
+}
+[data-event='crab-circle'] [data-tracks] i {
+  animation: pb-footprint 0.1s var(--when) both;
+}
+[data-event='crab-card'] .pb-paper-target {
+  animation: pb-set-down 0.85s ease-out;
+}
+/* Two complementary masks place the painted pincer on its shoulder hinge. */
+.pb-encounter[data-place='sand'] .pb-animal-art img:first-child {
+  clip-path: polygon(
+    0 0,
+    68% 0,
+    68% 39%,
+    72% 42%,
+    71% 47%,
+    74% 53%,
+    79% 50%,
+    87% 47%,
+    100% 47%,
+    100% 100%,
+    0 100%
+  );
+}
+.pb-claw {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    68% 0,
+    100% 0,
+    100% 47%,
+    87% 47%,
+    79% 50%,
+    74% 53%,
+    71% 47%,
+    72% 42%,
+    68% 39%
+  );
+  transform-origin: 74% 49%;
+}
+[data-event='crab-wave'] .pb-claw {
+  animation: pb-wave 1.2s ease-in-out;
+}
+[data-event='crab-circle'] .pb-animal-art {
+  animation: pb-feet 0.21s ease-in-out 11;
+}
+[data-event='gull-knock'] .pb-flap {
+  animation: pb-open-flap 1.35s both;
+}
+@keyframes pb-open-flap {
+  0%,
+  57% {
+    opacity: 0;
+  }
+  65%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes pb-feet {
+  50% {
+    transform: translateY(-3%) rotate(2deg);
+  }
+}
+@keyframes pb-footprint {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pb-set-down {
+  0% {
+    left: 81%;
+    top: 80%;
+    rotate: 0deg;
+  }
+  50% {
+    left: 60%;
+    top: 61%;
+    rotate: -12deg;
+  }
+  100% {
+    left: 48%;
+    top: 84%;
+    rotate: 0deg;
+  }
+}
+@keyframes pb-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  24%,
+  64% {
+    transform: rotate(-30deg);
+  }
+  44%,
+  83% {
+    transform: rotate(10deg);
+  }
+}
+.pb-animal-caption {
+  padding: 0.7rem 0.85rem 0.2rem;
+  line-height: 1.45;
+  font-family: var(--sans);
+}
+.pb-animal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem 0.75rem;
+}
+.postboat .pb-animal-controls button {
+  font-size: 0.92em;
+  border-radius: 0.5rem;
+}
+@media (min-width: 50rem) {
+  .postboat.pb-ashore[data-voyage='listening'] {
+    grid-template-columns: minmax(13rem, 0.72fr) minmax(0, 1.28fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-illustration *,
+  .pb-illustration *::after {
+    animation: none !important;
+  }
+  .pb-encounter[data-place='sand'] .pb-puppet {
+    left: 26% !important;
+    top: 84% !important;
+    rotate: 0deg !important;
+  }
+  .pb-illustration .pb-posted {
+    display: none;
+  }
+}

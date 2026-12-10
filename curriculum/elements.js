@@ -1,0 +1,1 @@
+const a=(c,e,r)=>{const t=document.createElement(c);return e&&(t.textContent=e),r&&(t.className=r),t};function i(c,e,r,t){const o=a("a",c,t);return o.href="#"+e,o.addEventListener("click",n=>{n.metaKey||n.ctrlKey||n.shiftKey||n.altKey||(n.preventDefault(),r(e))}),o}export{i as link,a as node};

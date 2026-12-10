@@ -1,0 +1,194 @@
+.rb-bend {
+  color: var(--ink);
+  background: var(--surface);
+  text-align: left;
+  min-width: 0;
+}
+.rb-bend [hidden] {
+  display: none !important;
+}
+.rb-header,
+.rb-desk,
+.rb-bend > div[role='group'] {
+  padding: clamp(0.8rem, 2.2vw, 1.8rem);
+}
+.rb-header {
+  display: grid;
+  gap: 0.45rem;
+  scroll-margin-top: 3.8rem;
+}
+.postboat .rb-header h2 {
+  font:
+    700 clamp(1.65rem, 3.6vw, 2.7rem)/1.03 system-ui,
+    sans-serif;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  margin: 0;
+}
+.rb-header p,
+.rb-desk p {
+  margin: 0;
+  line-height: 1.45;
+}
+.rb-river {
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 2.75;
+  min-height: 0;
+  max-height: 34rem;
+  background: #23526b;
+}
+.rb-river img,
+.rb-river canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.rb-river img {
+  object-fit: cover;
+}
+.rb-river canvas {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.rb-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(1rem, 3vw, 2.1rem);
+}
+.rb-desk section {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.rb-desk h3 {
+  font:
+    700 1.12em/1.2 system-ui,
+    sans-serif;
+  letter-spacing: -0.018em;
+  margin: 0;
+}
+.rb-buttons {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rb-bend button {
+  font: inherit;
+  line-height: 1.23;
+  min-height: 2.55rem;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 0.38rem 0.72rem;
+  border-radius: 0.65rem;
+  background: var(--surface);
+  border: 1px solid currentColor;
+  color: var(--ink);
+}
+.rb-bend button[aria-pressed='true'] {
+  background: #d7ebff;
+  color: #143d67;
+  box-shadow: inset 0 0 0 1px #3977ad;
+}
+.rb-bend button.rb-primary {
+  background: #174780;
+  color: #fff;
+  border-color: #174780;
+}
+.rb-bend button:disabled {
+  opacity: 0.53;
+}
+.rb-bend button[aria-pressed='true']:disabled {
+  opacity: 0.9;
+}
+.rb-bend :is(canvas, input, button):focus-visible {
+  outline: 3px solid #bc6d10;
+  outline-offset: 2px;
+}
+.rb-bend canvas:focus-visible {
+  outline-offset: -4px;
+}
+.rb-bend .rb-heading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.rb-bend .rb-heading input {
+  width: 100%;
+  min-height: 2.3rem;
+  accent-color: #235e9d;
+}
+.rb-bend p:empty,
+.rb-bend small:empty {
+  display: none;
+}
+.rb-desk [data-bend-sounding],
+.rb-desk [data-bend-end] {
+  font-weight: 650;
+}
+.rb-bend > div[role='group'] {
+  padding-top: 0;
+}
+@media (max-width: 700px) {
+  .rb-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rb-river {
+    aspect-ratio: 1.75;
+    min-height: 0;
+  }
+  .rb-header {
+    scroll-margin-top: 3.15rem;
+  }
+}
+
+.rb-header h2 {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.rb-river {
+  scroll-margin-top: 0.5rem;
+}
+.rb-bend[data-helm='true'] .rb-desk {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+.rb-bend[data-helm='true'] .rb-desk > section:nth-child(2) {
+  order: -1;
+}
+.rb-bend[data-helm='true'] .rb-desk > section:nth-child(2) > p:first-of-type {
+  display: none;
+}
+.rb-bend[data-helm='true'][data-underway='true']
+  [aria-label='Choose a launch'] {
+  display: none;
+}
+@media (max-width: 700px) {
+  .rb-bend[data-helm='true'] .rb-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rb-bend[data-helm='true'] .rb-river {
+    aspect-ratio: 1.85;
+  }
+  .rb-bend[data-helm='true'] .rb-desk > section:nth-child(2) > h3 {
+    font-size: 1em;
+  }
+}
+
+.postboat .rb-bend button.rb-primary:not(:disabled) {
+  background: #174780;
+  color: white;
+}
+.postboat .rb-bend button.rb-primary:not(:disabled):hover {
+  background: #0c376d;
+  color: white;
+}

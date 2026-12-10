@@ -1,0 +1,268 @@
+.field-notebook {
+  max-width: 1460px;
+  margin: auto;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface-subtle);
+  font: 400 16px/1.5 var(--sans);
+  padding: clamp(12px, 2.5vw, 32px);
+  min-width: 0;
+}
+.field-notebook * {
+  box-sizing: border-box;
+}
+.field-notebook [hidden] {
+  display: none !important;
+}
+.field-notebook h1,
+.field-notebook h2,
+.field-notebook p,
+.field-notebook dl,
+.field-notebook dd {
+  margin: 0;
+}
+.field-notebook h1,
+.field-notebook h2 {
+  font-family: var(--sans);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.field-notebook h1 {
+  font-size: clamp(2.1rem, 4vw, 3.65rem);
+  line-height: 1.04;
+}
+.field-notebook h2 {
+  font-size: 1.48rem;
+  line-height: 1.2;
+}
+.field-notebook button,
+.field-notebook input,
+.field-notebook select,
+.field-notebook textarea {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+.field-notebook button,
+.field-notebook select,
+.field-notebook input:not([type='checkbox']),
+.field-notebook textarea {
+  border: 1px solid var(--control-border);
+  border-radius: 5px;
+  background: var(--surface);
+  padding: 7px 10px;
+  min-height: 38px;
+  box-shadow: none;
+}
+.field-notebook button {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.field-notebook button:disabled {
+  opacity: 0.55;
+}
+.field-notebook :is(button, input, select, textarea, a):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.field-notebook label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+.field-notebook .fn-header,
+.field-notebook .fn-file,
+.field-notebook .fn-setup,
+.field-notebook .fn-tools,
+.field-notebook .fn-ledger header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.field-notebook .fn-header {
+  justify-content: space-between;
+  border-bottom: 3px double var(--accent);
+  padding-bottom: 15px;
+}
+.field-notebook .fn-header p {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.field-notebook .fn-file {
+  font-size: 0.84rem;
+}
+.field-notebook .fn-file button:last-child,
+.field-notebook [data-action='check'] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.field-notebook .fn-setup {
+  padding: 16px 0;
+  gap: 12px;
+}
+.field-notebook .fn-setup label {
+  flex: 1 1 145px;
+  min-width: 0;
+}
+.field-notebook .fn-two {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(225px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.field-notebook .fn-chartbox,
+.field-notebook .fn-measures,
+.field-notebook .fn-lesson,
+.field-notebook .fn-ledger,
+.field-notebook .fn-notes {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: clamp(12px, 1.8vw, 22px);
+  border-radius: 6px;
+}
+.field-notebook .fn-tools {
+  align-items: end;
+}
+.field-notebook .fn-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 5px;
+}
+.field-notebook svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 12px 0;
+}
+.field-notebook .fn-caption,
+.field-notebook .fn-ledger p,
+.field-notebook [data-import] p {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 5px 0 10px;
+}
+.field-notebook .fn-side {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+.field-notebook dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field-notebook dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.field-notebook dd {
+  font: bold 1.5rem/1.25 var(--sans);
+  color: var(--ink);
+}
+.field-notebook .fn-measures h2,
+.field-notebook .fn-lesson h2 {
+  margin-bottom: 12px;
+}
+.field-notebook .fn-lesson {
+  background: var(--surface-subtle);
+}
+.field-notebook .fn-lesson label,
+.field-notebook .fn-lesson p {
+  margin: 8px 0;
+}
+.field-notebook .fn-lesson p,
+.field-notebook .fn-lesson a {
+  font-size: 0.86rem;
+}
+.field-notebook .fn-lesson a {
+  color: var(--accent);
+}
+.field-notebook .fn-ledger,
+.field-notebook .fn-notes {
+  margin-top: 15px;
+}
+.field-notebook .fn-ledger header > div {
+  flex: 1 1 280px;
+}
+.field-notebook .fn-tablewrap {
+  max-height: 375px;
+  overflow: auto;
+}
+.field-notebook table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.field-notebook th {
+  text-align: left;
+  padding: 6px;
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+.field-notebook td {
+  padding: 3px;
+  border-bottom: 1px solid var(--edge);
+}
+.field-notebook td input {
+  width: 100%;
+  min-width: 75px;
+}
+.field-notebook td button {
+  min-height: 30px;
+  font-size: 0.75rem;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+}
+.field-notebook [data-import] {
+  margin: 10px 0;
+  padding: 10px;
+  background: var(--surface-subtle);
+}
+.field-notebook textarea {
+  width: 100%;
+}
+.field-notebook [role='alert'] {
+  color: #873919;
+}
+.field-notebook [data-message] {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+@media (max-width: 800px) {
+  .field-notebook .fn-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .field-notebook .fn-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .field-notebook .fn-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .field-notebook .fn-setup label {
+    flex: 1 1 105px;
+  }
+  .field-notebook {
+    padding: 10px;
+  }
+}
+
+.field-notebook .fn-lesson a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}

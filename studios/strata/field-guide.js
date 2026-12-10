@@ -1,0 +1,1 @@
+import{createFieldGuide as o}from"../../shared/field-guide.js";function i(c){const r=o(c,"strata-cove");let a="strata-cove";function e(t){a!==t&&(a=t,r.cue(t))}return{visit(t){e("strata-"+t)},inspect(t){e("strata-inspect-"+t)},compare(){e("strata-compare")},recorded(){e("strata-recorded")},close(){r.dispose()}}}export{i as mountFieldGuide};
