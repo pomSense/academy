@@ -1,5 +1,8 @@
 # Gold Academy
 
+Ask Aristotle to learn typing, then tell him you want to email a photo. Choose **Hear this step** to play George’s recorded ElevenLabs instruction for each goal. [Try the open Academy](https://pomsense.github.io/academy/) · [Hear both steps in the actual app](https://github.com/pomSense/academy/releases/download/academy-family-films-2026-12-09/Hear-Aristotle-in-a-lesson.mp4) · [Watch the family market walkthrough](https://github.com/pomSense/academy/releases/download/academy-family-films-2026-12-09/Academy-Family-Journey.mp4)
+
+
 [Open Gold Academy](https://pomsense.github.io/academy/) or [browse the course library](https://pomsense.github.io/academy/library/). There are 25 courses, 163 lessons, 19 project studios and sections from 11 OpenStax textbooks. Guest work is saved in this browser. A person using the same browser profile can reopen it.
 
 Tell Aristotle “I want to learn typing,” then choose **Hear this step** to hear George explain the home keys. You can change the goal or stop the recording at any time. [Talk to Aristotle](https://pomsense.github.io/academy/)
