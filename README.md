@@ -6,4 +6,4 @@ In [Galileo’s notebook](https://pomsense.github.io/academy/library/#course/his
 
 [Send a practice family photo](https://pomsense.github.io/academy/mail/), [explore Fossil Shore](https://pomsense.github.io/academy/field-science/), or [program Rhythm Rover](https://pomsense.github.io/academy/rover/). Private household profiles and journals are hosted separately at the [family Academy](https://paramvir.dev/academy/#family).
 
-This repository distributes the guest browser edition built from personal source at `5bb23aee3f5a748f6ddcd5ffa60bdb343acd8302`. Textbooks retain their authors, source and license in the reader.
+This repository distributes the guest browser edition built from personal source at `410db5abde14b9315bf50fe61b8868a84f4227d6`. Textbooks retain their authors, source and license in the reader.
