@@ -98,7 +98,24 @@ export function voice(
   return () => release(ctx.currentTime);
 }
 function countBeat(ctx, bus, step, at) {
-  if (step % 4 === 0) voice(ctx, bus, step === 0 ? 94 : 87, at, 0.021, 0.08, 'bell', 0);
+  if (step % 4 !== 0) return;
+  // Short, damped wood resonances keep the reference below a hand clap. Beat
+  // one changes register as well as strength, so the bar survives quiet mixing.
+  const downbeat = step === 0;
+  const fundamental = downbeat ? 650 : 480;
+  const level = downbeat ? 0.043 : 0.032;
+  for (const [ratio, weight, decay] of [[1, 1, 0.065], [2.38, 0.31, 0.033]]) {
+    const mode = ctx.createOscillator(), gain = ctx.createGain();
+    mode.frequency.value = fundamental * ratio;
+    gain.gain.setValueAtTime(0, at);
+    gain.gain.linearRampToValueAtTime(level * weight, at + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.00001, at + decay);
+    gain.gain.linearRampToValueAtTime(0, at + decay + 0.002);
+    mode.connect(gain).connect(bus);
+    mode.onended = () => { mode.disconnect(); gain.disconnect(); };
+    mode.start(at);
+    mode.stop(at + decay + 0.002);
+  }
 }
 
 // A finger-plucked string loses its upper partials first. Drive the existing
@@ -123,9 +140,16 @@ function drum(ctx, bus, which, start, level) {
   const gain = ctx.createGain(),
     pan = ctx.createStereoPanner();
   const decay = [0.22, 0.14, 0.07, 0.14][which],
-    amp = [0.54, 0.29, 0.13, 0.19][which] * level;
+    amp = [0.54, 0.29, 0.13, 0.59][which] * level;
   gain.gain.setValueAtTime(0.0001, start);
   gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, amp), start + 0.003);
+  if (which === 3) {
+    // A clap has several close palm contacts. Give those contacts a body the
+    // player can follow beside the kick without turning up the whole kit.
+    for (const [time, strength] of [[0.009, 0.2], [0.014, 0.86], [0.020, 0.26], [0.026, 0.68]]) {
+      gain.gain.linearRampToValueAtTime(amp * strength, start + time);
+    }
+  }
   gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
   pan.pan.value = [0, -0.13, 0.25, 0.12][which];
   gain.connect(pan).connect(bus);
@@ -594,7 +618,7 @@ export function createPlayer(onStep, onEnd) {
       }
       return true;
     },
-    guide(score, section, firstAttackMs, backing, click, unavailable) {
+    guide(score, section, firstAttackMs, backing, click, unavailable, audible = true) {
       if (!backing && !click) return;
       const p = {
         beatsPerBar: beatsIn(score),
@@ -606,28 +630,57 @@ export function createPlayer(onStep, onEnd) {
       };
       const s = structuredClone(section),
         lanes = lanesFor(p, s), clock=tempoClock(p);
-      let monitoring = true,
-        channel;
+      let monitoring = true, channel;
+      const beatTimes = [];
       void connect()
         .then((c) => {
           if (!monitoring || c.state === 'closed') return;
-          channel = output(c, monitor);
-          const backingTracks = trackBuses(c,channel,p,solo);
+          // The metronome must have the same level on the first and later beats.
+          // A fresh compressor per monitored bar changes the first transient.
+          channel = c.createGain();
+          channel.gain.value = audible ? 1 : 0;
+          channel.connect(monitor);
+          const backingBus = backing ? output(c, channel) : null;
+          const backingTracks = backing ? trackBuses(c, backingBus, p, solo) : null;
           const start =
             c.currentTime - (performance.now() - firstAttackMs) / 1000;
           for (let step = 0; step < stepsIn(p); step++) {
             const target = start + offset(p, step);
             if (target < c.currentTime - 0.09) continue;
             const at = Math.max(c.currentTime + 0.003, target);
-            if (backing) schedule(c, channel, p, s, step, at, lanes, backingTracks,clock,0);
-            if (click) countBeat(c, channel, step, at);
+            if (backing) schedule(c, backingBus, p, s, step, at, lanes, backingTracks,clock,0);
+            if (click && step % 4 === 0) {
+              beatTimes.push(at);
+              countBeat(c, channel, step, at);
+            }
           }
         })
         .catch(unavailable);
-      return () => {
+      function setAudible(value) {
+        audible = value;
+        if (!channel) return;
+        const now = channel.context.currentTime, gain = channel.gain;
+        const held = gain.value;
+        gain.cancelScheduledValues(now);
+        gain.setValueAtTime(held, now);
+        if (!value) gain.linearRampToValueAtTime(0, now + 0.008);
+        else {
+          // Join the original audio clock on its next stroke, never halfway
+          // through a fading tick or on a newly guessed wall-clock downbeat.
+          const next = beatTimes.find(time => time > now);
+          if (next !== undefined) gain.setValueAtTime(1, next);
+        }
+      }
+      function stopGuide() {
         monitoring = false;
-        channel?.disconnect();
-      };
+        if (!channel) return;
+        setAudible(false);
+        const retiring = channel;
+        channel = null;
+        setTimeout(() => retiring.disconnect(), 35);
+      }
+      stopGuide.setAudible = setAudible;
+      return stopGuide;
     },
     hold(pitch, timbre, level, unavailable, pan = -18, shape = null) {
       let released = false,

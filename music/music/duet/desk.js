@@ -90,7 +90,8 @@ export function mountDuet(host,{score,commit,player,stopOther}) {
   }
   function silence() {
     ++audition;playing=false;cancelAnimationFrame(frame);frame=null;
-    for(const end of guides)end?.();guides=[];
+    for (const end of guides) end?.();
+    guides = [];
     clearTimeout(timer);timer=null;clearTimeout(stopAt);stopAt=null;
     player.stop();find('[data-duet-stop]').hidden=true;
     for(const li of rows.children)li.removeAttribute('aria-current');
@@ -201,10 +202,10 @@ export function mountDuet(host,{score,commit,player,stopOther}) {
         take.first=time;
         const period=beatCount*60000/take.tempo;
         stopAt=setTimeout(finish,Math.max(1,time+2*period-performance.now()));
-        if(!quiet.checked&&find('[data-duet-click]').checked){
-          const empty=score.sections[0];
-          guides.push(player.guide(score,empty,time,false,true,()=>{}));
-          guides.push(player.guide(score,empty,time+period,false,true,()=>{}));
+        if (!quiet.checked) {
+          const withCount = find('[data-duet-click]').checked;
+          for (const barStart of [time, time + period])
+            guides.push(player.guide(score, score.sections[0], barStart, false, true, () => {}, withCount));
         }
         const currentTake=take;
         function draw(){
@@ -257,6 +258,9 @@ export function mountDuet(host,{score,commit,player,stopOther}) {
   find('[data-duet-earlier]').onclick=()=>adjust(-1);find('[data-duet-later]').onclick=()=>adjust(1);
   find('[data-duet-add]').onclick=add;find('[data-duet-remove]').onclick=remove;
   for(const picker of [bar,point,part])picker.onchange=render;
+  find('[data-duet-click]').onchange = event => {
+    for (const guide of guides) guide.setAudible(event.target.checked);
+  };
   quiet.onchange=()=>{abandon(false);status.textContent=quiet.checked?'Quiet rehearsal. Follow the two parts on the score.':statusOfCall();};
   const onHide=()=>{if(document.hidden)abandon();};
   const onBlur=()=>{if(take||playing)abandon();};

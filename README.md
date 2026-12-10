@@ -17,4 +17,4 @@ Wet a patch of your own painting, drop in color and paint reeds after the wash d
 
 [Send a practice family photo](https://pomsense.github.io/academy/mail/), [explore Fossil Shore](https://pomsense.github.io/academy/field-science/), or [program Rhythm Rover](https://pomsense.github.io/academy/rover/). Private household profiles and journals are hosted separately at the [family Academy](https://paramvir.dev/academy/#family).
 
-This repository distributes the guest browser edition built from personal source at `641894a47d458aceba30ccab1571d7c7ff7681b8`. Textbooks retain their authors, source and license in the reader.
+This repository distributes the guest browser edition built from personal source at `04380155cd98521ca72ae1f8a2492bdbc1fdad85`. Textbooks retain their authors, source and license in the reader.

@@ -41,10 +41,14 @@ export const approvedVoices = {
   },
   "garden-preview-bud": {
     "text": "A closed green bud with pointed leaves around it.",
-    "file": "./voices/garden-preview-bud-8f558fe51076.mp3",
+    "file": "./voices/garden-preview-bud-923de84a029d.mp3",
     "provider": "elevenlabs",
     "voice": "George",
     "model": "Eleven v4",
-    "sha256": "8f558fe510766203093fd7bdcbc625605860a053a250bd092d0e6fa849b91c55"
+    "sha256": "923de84a029d9881aedcd32aff11dda897c97d0af8f2f27dbe4b26163794ec23",
+    "editing": {
+      "sourceSha256": "8f558fe510766203093fd7bdcbc625605860a053a250bd092d0e6fa849b91c55",
+      "silencedFinalMp3Frames": 2
+    }
   }
 };
