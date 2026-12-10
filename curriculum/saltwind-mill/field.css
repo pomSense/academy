@@ -1,0 +1,166 @@
+.mill-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 63rem;
+  margin: 1rem 0;
+  color: var(--ink, #1a3249);
+}
+.mill-bench h3,
+.mill-bench h4,
+.mill-bench p {
+  margin: 0;
+}
+.mill-bench .mill-sample {
+  font-weight: 650;
+  color: #234a63;
+}
+.mill-picture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #3e605e;
+}
+.mill-picture canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900/414;
+}
+.mill-stamp {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  max-width: 84%;
+  color: #fff;
+  background: #163542e6;
+  padding: 0.18rem 0.6rem;
+  border-radius: 0.45rem;
+  font-size: 0.84em;
+  font-weight: 650;
+}
+.mill-tools,
+.mill-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.mill-bench button,
+.mill-bench select,
+.mill-still {
+  min-height: 44px;
+}
+.mill-tools button[aria-pressed='true'] {
+  background: #d7e9f6;
+  color: #173f62;
+  border-color: #487ca4;
+}
+.mill-actions button[hidden],
+.mill-response:empty,
+.mill-ledger p:empty {
+  display: none;
+}
+.mill-still {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.mill-still input {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.mill-ledger {
+  display: grid;
+  gap: 0.65rem;
+  border-radius: 0.75rem;
+  border: 1px solid #bfced6;
+  background: #f2f7f8;
+  padding: clamp(0.65rem, 2vw, 1.1rem);
+}
+.mill-ledger ul {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.mill-ledger ul:empty {
+  display: none;
+}
+.mill-explain {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 660;
+}
+.mill-explain select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+}
+.mill-bench .cw-action {
+  justify-self: start;
+}
+@media (max-width: 480px) {
+  .mill-picture canvas {
+    aspect-ratio: 1.68;
+  }
+  .mill-stamp {
+    font-size: 0.76em;
+    top: 0.3rem;
+    left: 0.35rem;
+  }
+}
+.mill-timeline {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: #294657;
+}
+.mill-timeline input {
+  accent-color: #1a6282;
+  width: min(24rem, 100%);
+  height: 44px;
+}
+.mill-gauge {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.mill-guide summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  color: #2b5573;
+  font-weight: 650;
+}
+.mill-guide[open] {
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.55rem;
+  background: #f2f6fa;
+}
+.mill-guide p {
+  margin: 0.15rem 0 0.45rem;
+}
+.mill-guide span {
+  margin-left: 0.5rem;
+}
+
+.mill-prompt,
+.mill-listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+.mill-prompt p {
+  font-weight: 650;
+  color: #264958;
+}
+.mill-listen span {
+  font-size: 0.9em;
+}

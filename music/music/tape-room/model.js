@@ -37,6 +37,15 @@ export const reels = {
     ],
   },
 };
+export const originalSpec = {
+  title: 'My original sound', colors:['first slice','second slice','third slice','last slice'],
+  padCall:1, padReply:4, marker:1,
+};
+export const validOriginal = ref => ref && typeof ref.id === 'string' &&
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.[0-9a-f]{32}$/i.test(ref.id) &&
+  Number.isInteger(ref.lengthMs) && ref.lengthMs >= 320 && ref.lengthMs <= 12000 && ref.lengthMs % 5 === 0;
+export const sourceOf = tape => tape.reel === 'original' ? tape.original : tape.reel;
+export const lengthOf = source => typeof source === 'object' ? source.lengthMs : reelLength;
 export const maxPadStrikes = 48;
 export function validPadHits(hits, beats) {
   return Array.isArray(hits) && hits.length <= maxPadStrikes &&
@@ -45,11 +54,11 @@ export function validPadHits(hits, beats) {
       h.velocity >= 1 && h.velocity <= 127 && (index === 0 || h.tick >= hits[index - 1].tick));
 }
 
-export function blankEdit(reel, beats) {
+export function blankEdit(reel, beats, length = reelLength) {
   return {
-    marker: reels[reel].marker,
+    marker: reel === 'original' ? 1 : reels[reel].marker,
     hits: [],
-    cuts: [...reels[reel].defaultCuts],
+    cuts: reel === 'original' ? [1,2,3].map(n=>Math.round(n*length/20)*5) : [...reels[reel].defaultCuts],
     pattern: Array(beats * 2).fill(0),
     hint: false,
     checks: [],
@@ -58,17 +67,17 @@ export function blankEdit(reel, beats) {
 export function blankTape(beats) {
   return { reel: 'glass', reels: { glass: blankEdit('glass', beats) } };
 }
-export function goodCuts(cuts) {
+export function goodCuts(cuts, length = reelLength) {
   return (
     Array.isArray(cuts) &&
     cuts.length === 3 &&
     cuts.every((n, i) => Number.isInteger(n) && n % 5 === 0 && n - (cuts[i - 1] ?? 0) >= 80) &&
-    reelLength - cuts[2] >= 80
+    length - cuts[2] >= 80
   );
 }
-function take(raw, beats) {
+function take(raw, beats, length) {
   if (
-    !goodCuts(raw?.cuts) ||
+    !goodCuts(raw?.cuts,length) ||
     !Array.isArray(raw.pattern) ||
     raw.pattern.length !== beats * 2 ||
     !raw.pattern.every((v) => Number.isInteger(v) && Math.abs(v) <= 4)
@@ -79,29 +88,32 @@ function take(raw, beats) {
 const uuid = (id) =>
   typeof id === 'string' && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id);
 export function restoreTape(raw, beats) {
-  if (!raw || !Object.hasOwn(reels, raw.reel)) return null;
+  if (!raw) return null;
+  const original = validOriginal(raw.original) ? {id:raw.original.id,lengthMs:raw.original.lengthMs} : null;
+  if (!Object.hasOwn(reels,raw.reel) && !(raw.reel === 'original' && original)) return null;
   const editions = {};
-  for (const key of Object.keys(reels)) {
+  for (const key of [...Object.keys(reels), ...(original ? ['original'] : [])]) {
     const sheet = raw.reels?.[key],
-      content = take(sheet, beats);
+      content = take(sheet, beats, key === 'original' ? original.lengthMs : reelLength);
     if (!content) continue;
     const ids = new Set(),
       checks = [];
     for (const item of (Array.isArray(sheet.checks) ? sheet.checks : []).slice(0, 12)) {
       const cut = take(item?.take, beats);
       if (!cut || !uuid(item?.id) || ids.has(item.id)) continue;
+      if(key === 'original') continue;
       ids.add(item.id);
       checks.push({ id: item.id, take: cut, hint: item.hint === true, sent: item.sent === true });
     }
     editions[key] = {
       ...content,
       hits: validPadHits(sheet.hits, beats) ? sheet.hits.map(({tick, slice, velocity}) => ({tick, slice, velocity})) : [],
-      marker: [1, 2, 3].includes(sheet.marker) ? sheet.marker : reels[key].marker,
+      marker: [1, 2, 3].includes(sheet.marker) ? sheet.marker : (reels[key] || originalSpec).marker,
       hint: sheet.hint === true,
       checks,
     };
   }
-  return editions[raw.reel] ? { reel: raw.reel, reels: editions } : null;
+  return editions[raw.reel] ? { reel: raw.reel, reels: editions, ...(original && editions.original && {original}) } : null;
 }
 export function soundEdit(tape) {
   const edit = tape?.reels?.[tape.reel];

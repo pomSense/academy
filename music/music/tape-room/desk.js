@@ -1,3 +1,4 @@
+import {readInstrument} from './device-sound.js';
 import {tempoClock} from '../tempo-map.js';
 import {padPerformance} from './performance.js';
 import {
@@ -6,7 +7,7 @@ import {
   evaluateTake,
   goodCuts,
   reels,
-  reelLength,
+  sourceOf, lengthOf, originalSpec,
   tapeReceipt,
 } from './model.js';
 import { playCut, sourcePCM, tapeClip } from './sound.js';
@@ -14,7 +15,7 @@ import { wav, renderSong } from '../audio.js';
 import { beatsIn } from '../meter.js';
 
 const base = new URL('./', import.meta.url);
-export function tapeDesk(host, { score, current, save, mutate, record, download, stopOther, quiet = () => false }) {
+export function tapeDesk(host, { score, current, soundShelf, save, mutate, record, download, stopOther, quiet = () => false }) {
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = new URL('style.css', base);
@@ -23,6 +24,21 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     `<div class="tape-controls">
     <figure class="tape-scene"><img alt="A mallet instrument and reel-to-reel recorder in a lamplit glasshouse by the lake." src="${new URL('glasshouse.webp', base)}"><div class="tape-mechanism" aria-hidden="true"><i><b></b></i><i><b></b></i></div><button class="tape-scene-play" data-scene-play aria-label="Play the instrument on the workbench">▶</button><figcaption><span>Source reel</span><strong data-reel-title></strong></figcaption></figure>
     <label>Source reel <select aria-label="Source reel" data-reel><option value="glass">Under glass</option><option value="rain">After the shower</option></select></label>
+    <div class="tape-original"><h3>Make your own instrument</h3>
+    <p>Bring a short recording with four different sounds. Your audio stays on this device. Keep the WAV alongside your editable score for use on another device.</p>
+    <small>Mono or stereo PCM WAV · 0.32–12 seconds · up to 10 MB</small>
+    <div class="tape-tools"><label class="tape-file-button">Choose a local WAV<input type="file" accept=".wav,.wave,audio/wav,audio/wave" data-original-file></label>
+    <button data-forget-sound hidden>Remove local sound</button></div>
+    <div data-replace-instrument hidden><p>Replace this bar’s original instrument and start with fresh slices and an empty part?</p>
+    <button data-keep-instrument>Keep current instrument</button> <button data-use-instrument>Use new instrument</button></div>
+    <div data-forget-confirm hidden><p>Remove this sound from this device? Its slices and recorded timing stay in the score.</p>
+    <button data-keep-sound>Keep audio</button> <button data-delete-sound>Remove audio from this device</button></div>
+    <p role="status" data-original-status></p>
+    <details data-device-library><summary>Recordings on this device</summary><p data-sound-count></p>
+    <button data-purge-sounds>Remove all saved recordings for this project from this device</button>
+    <div data-purge-confirm hidden><p>This removes the audio for every version, including replaced recordings. Your splice positions, timing and score stay editable.</p>
+    <button data-keep-project>Keep recordings</button> <button data-delete-project-audio>Remove all project audio</button></div>
+    </details></div>
     <p>Listen for four strikes. Drag a line on the waveform into the quiet just before a strike to keep its attack.</p>
     <div class="tape-tools"><button data-source>Hear the source reel</button><button data-stop disabled>Stop tape</button></div>
     <div class="tape-wave"><canvas role="img" aria-label="Source waveform and four cut regions"></canvas><i data-head hidden></i></div>
@@ -53,7 +69,36 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     previousSection,
     drag,
     previewMs, performer, padBus;
-  const padNodes=new Set();
+  const padNodes=new Set(), emptyWave=new Float32Array(0);
+  let importTicket=0, shownReference, finishReplacement;
+  function resolveReplacement(decision=false){
+    if(!finishReplacement)return;
+    el('replace-instrument').hidden=true;
+    finishReplacement(decision);finishReplacement=undefined;
+  }
+  function askToReplace(){
+    el('replace-instrument').hidden=false;
+    el('keep-instrument').focus();
+    return new Promise(resolve=>{finishReplacement=resolve;});
+  }
+  const originalReady=()=>Boolean(soundShelf.get(tape().original));
+  const source=()=>sourceOf(tape());
+  const duration=()=>lengthOf(source());
+  const setOriginalStatus=message=>{el('original-status').textContent=message;};
+  function resumeOriginal(){
+    const ref=tape().original;
+    if(shownReference===ref?.id)return;
+    shownReference=ref?.id;
+    if(!ref){setOriginalStatus('');return;}
+    if(originalReady()){setOriginalStatus('Original sound ready on this device.');return;}
+    setOriginalStatus('Opening the sound on this device…');
+    soundShelf.load(ref).then(()=>{
+      if(disposed || tape().original?.id!==ref.id)return;
+      setOriginalStatus(originalReady() ? 'Original sound ready on this device.' :
+        'Choose the original WAV to hear these slices. Your timing and splice positions are saved.');
+      refresh();
+    }).catch(()=>{if(!disposed && tape().original?.id===ref.id)setOriginalStatus('Local sound storage is unavailable. Reopen this desk and try again.');});
+  }
   const barBeat=()=>Math.max(0,score.song.indexOf(current().id))*count;
   function endPads() {
     if (!padBus)return;
@@ -67,6 +112,8 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     if (quiet())return;
     const id=ticket;
     try {
+      if(tape().reel==='original')await soundShelf.load(tape().original);
+      if(id!==ticket || (tape().reel==='original' && !originalReady()))return;
       ctx ??= new AudioContext();
       if(ctx.state!=='running')await ctx.resume();
       if(disposed || !host.open || id!==ticket || quiet())return;
@@ -74,7 +121,7 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
       padBus.connect(ctx.destination);
       const now=ctx.currentTime;
       function hit(part,when,limit,level){
-        const n=playCut(ctx,padBus,tape().reel,edit().cuts,part,when,limit,level);
+        const n=playCut(ctx,padBus,source(),edit().cuts,part,when,limit,level);
         if(n){padNodes.add(n);n.addEventListener('ended',()=>padNodes.delete(n),{once:true});}
       }
       if(backing){
@@ -83,12 +130,12 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
           const at=clock.seconds(i/2);hit(part,now+at,clock.seconds((i+1)/2)-at,.84);
         });
       }
-      hit(slice,now,3,.84*velocity/100);
+      hit(slice,now,duration()/1000,.84*velocity/100);
     } catch {status('The speakers are unavailable. Pad timing and editing still work.');}
   }
   const tape = () => current().tape || fresh,
     edit = () => tape().reels[tape().reel],
-    spec = () => reels[tape().reel];
+    spec = () => tape().reel==='original' ? originalSpec : reels[tape().reel];
   const status = (text) => {
     el('tape-status').textContent = text;
   };
@@ -138,14 +185,14 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
   function range() {
     const marker = edit().marker;
     const cuts = edit().cuts,
-      bounds = [0, ...cuts, reelLength];
+      bounds = [0, ...cuts, duration()];
     return [bounds[marker - 1] + 80, bounds[marker + 1] - 80];
   }
   function setCut(ms) {
     const marker = edit().marker;
     const cuts = [...edit().cuts];
     cuts[marker - 1] = ms;
-    if (!goodCuts(cuts)) {
+    if (!goodCuts(cuts,duration())) {
       const [a, b] = range();
       el('ms').value = String(edit().cuts[marker - 1]);
       status('This splice must stay between ' + a + ' and ' + b + ' ms, in steps of 5.');
@@ -166,7 +213,8 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     wave.width = width;
     wave.height = h;
     const painter = wave.getContext('2d'),
-      data = sourcePCM(tape().reel)[0],
+      reelLength=duration(),
+      data = sourcePCM(source())?.[0] || emptyWave,
       edges = [0, ...edit().cuts, reelLength];
     if (previewMs != null) edges[marker] = previewMs;
     painter.fillStyle = '#112a35';
@@ -186,6 +234,8 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     }
     for (let i = 0; i < 4; i++) {
       const x = (edges[i] * width) / reelLength;
+      painter.fillStyle = '#112a35';
+      painter.fillRect(x+2, h*.045, h*.21, h*.22);
       painter.fillStyle = colors[i];
       painter.font = 'bold ' + Math.round(h * 0.14) + 'px system-ui';
       painter.fillText('ABCD'[i], x + 5, h * 0.22);
@@ -196,9 +246,8 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     }
     wave.setAttribute(
       'aria-label',
-      'Four source slices. Attacks at ' +
-        spec().attacks.join(', ') +
-        ' milliseconds. Splices at ' +
+      'Four source slices. ' + (spec().attacks ? 'Attacks at '+spec().attacks.join(', ')+' milliseconds. ' : '') +
+        'Splices at ' +
         edges.slice(1, -1).join(', ') +
         ' milliseconds.',
     );
@@ -207,18 +256,29 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     if (disposed) return;
     if (previousSection !== current()) {
       stop();
+      resolveReplacement();
       previousSection = current();
     }
     const sheet = edit(),
       marker = sheet.marker,
       id = tape().reel;
+    resumeOriginal();
+    const select=el('reel'), option=select.querySelector('option[value="original"]');
+    if(tape().original && !option)select.add(new Option(originalSpec.title,'original'));
+    else if(!tape().original && option)option.remove();
+    const local=id==='original', missing=local && !originalReady();
+    el('forget-sound').hidden=!local || missing;
+    if(!local || missing)el('forget-confirm').hidden=true;
     el('reel').value = id;
     el('reel-title').textContent = spec().title;
     el('marker').value = String(marker);
     const [low, high] = range();
     Object.assign(el('range'), { min: low, max: high, value: sheet.cuts[marker - 1] });
-    el('ms').value = sheet.cuts[marker - 1];
-    el('brief').textContent = spec().brief;
+    Object.assign(el('ms'),{min:low,max:high,value:sheet.cuts[marker-1]});
+    el('brief').textContent = local ? 'Move a splice to the start of a sound. Play each pad separately, then record how you want the four sounds to answer one another.' : spec().brief;
+    el('check').hidden=el('clue').hidden=local;
+    el('source').disabled=el('scene-play').disabled=el('mix').disabled=missing;
+    for(const button of pads.children)button.disabled=missing;
     el('hint').textContent = sheet.hint ? spec().clue : '';
     el('meter').textContent =
       current().name +
@@ -233,13 +293,15 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
       (s, i) => (s.value = String(sheet.pattern[i])),
     );
     performer?.refresh();
-    host.querySelector('.tape-performance').inert=saving;
+    host.querySelector('.tape-performance').inert=saving || missing;
     const empty = !sheet.pattern.some(Boolean) && !sheet.hits?.length;
-    el('play').disabled = el('wave-export').disabled = empty;
+    el('play').disabled = el('wave-export').disabled = empty || missing;
     el('check').disabled = !sheet.pattern.some(Boolean) || saving;
     el('clue').disabled = sheet.hint || saving;
     for (const control of host.querySelectorAll('select,input,[data-set]'))
       if(!control.closest('.tape-performance'))control.disabled = saving;
+    el('original-file').disabled=saving || soundShelf.retired;
+    el('purge-sounds').disabled=soundShelf.retired;
     el('checks').replaceChildren(
       ...sheet.checks.map((c, i) => {
         const li = document.createElement('li');
@@ -260,10 +322,12 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     if(quiet()){status('Quiet mode is on. Your sequence and waveform are available.');return;}
     const run = ticket,
       sheet = structuredClone(edit()),
-      reel = tape().reel;
+      reel = source();
     try {
       ctx ??= new AudioContext();
       await ctx.resume();
+      if(typeof reel==='object')await soundShelf.load(reel);
+      if(disposed || run!==ticket)return;
       const clip =
         mode === 'song'
           ? await renderSong(structuredClone(score))
@@ -275,7 +339,7 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
       node.connect(gain).connect(ctx.destination);
       activeSound = { node, gain };
       const start = ctx.currentTime,
-        edges = [0, ...sheet.cuts, reelLength],
+        reelLength=lengthOf(reel), edges = [0, ...sheet.cuts, reelLength],
         clock = tempoClock(score, barBeat());
       node.onended = () => {
         node.disconnect();
@@ -384,7 +448,7 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     }
   }
   performer=padPerformance(host.querySelector('.tape-performance'),{
-    edit,spec,count,samples:()=>sourcePCM(tape().reel)[0],clock:()=>tempoClock(score,barBeat()),change,
+    edit,spec,count,length:duration,samples:()=>sourcePCM(source())?.[0] || emptyWave,clock:()=>tempoClock(score,barBeat()),change,
     prepare(){stopOther();stop();},preview(slice,velocity,backing){stopOther();void monitorPad(slice,velocity,backing);},stopSound:endPads,
   });
   for (let i = 1; i <= 4; i++) {
@@ -415,10 +479,98 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
   }
   el('reel').onchange = () => {
     const key = el('reel').value;
+    resolveReplacement();importTicket++;el('forget-confirm').hidden=true;
     change((t) => {
       t.reels[key] ??= blankEdit(key, count);
       t.reel = key;
     });
+  };
+  el('original-file').onchange=async()=>{
+    const input=el('original-file'), file=input.files[0];
+    input.value='';
+    if(!file)return;
+    resolveReplacement();
+    const turn=++importTicket, section=current(), initial=tape().original;
+    const recovering=initial && tape().reel==='original' && !originalReady();
+    const currentImport=()=>!disposed && turn===importTicket && current()===section && host.open;
+    stopOther();stop();setOriginalStatus('Reading your sound on this device…');
+    try {
+      const stamp=await soundShelf.stamp();
+      const {channels,lengthMs,reference}=await readInstrument(file);
+      if(!currentImport())return;
+      if(recovering && lengthMs!==initial.lengthMs)throw Error('This sound’s length does not match. Choose the original WAV to keep your slices.');
+      const previousId=initial ? await reference(initial.id.split('.')[0]) : null;
+      if(!currentImport())return;
+      if(recovering && previousId!==initial.id)throw Error('This is a different recording. Choose the original WAV for these saved slices.');
+      const sameSource=Boolean(initial && previousId===initial.id);
+      if(initial && !sameSource){
+        const approved=await askToReplace();
+        if(!currentImport())return;
+        if(!approved){
+          setOriginalStatus(originalReady() ? 'Original sound ready on this device.' : 'Your existing slices are saved.');
+          el('original-file').focus();return;
+        }
+      }
+      const ref=sameSource ? initial : {id:await reference(),lengthMs};
+      if(!currentImport())return;
+      await soundShelf.remember(ref,channels,stamp);
+      if(!currentImport())return;
+      change(t=>{
+        t.original=ref;
+        if(!sameSource)t.reels.original=blankEdit('original',count,lengthMs);
+        t.reel='original';
+      });
+      setOriginalStatus('Original sound ready on this device.');void showCount();
+    } catch(error) {
+      if(currentImport())setOriginalStatus(error instanceof Error && error.name==='Error' ?
+        error.message : 'This browser could not save the sound. Your previous instrument is still here.');
+    }
+  };
+  async function showCount(){
+    if(!el('device-library').open)return;
+    try{const n=await soundShelf.count();if(!disposed)el('sound-count').textContent=n+' saved '+(n===1?'recording':'recordings')+' for this project on this device.';}
+    catch{if(!disposed)el('sound-count').textContent='The number of saved recordings is unavailable.';}
+  }
+  el('device-library').addEventListener('toggle',showCount);
+  el('purge-sounds').onclick=()=>{
+    resolveReplacement();stopOther();stop();el('purge-confirm').hidden=false;el('keep-project').focus();
+  };
+  el('keep-project').onclick=()=>{el('purge-confirm').hidden=true;el('purge-sounds').focus();};
+  el('delete-project-audio').onclick=async()=>{
+    try {
+      await soundShelf.clear();
+      if(disposed)return;
+      el('purge-confirm').hidden=true;el('purge-sounds').focus();await showCount();
+    }catch{if(!disposed)setOriginalStatus('Could not remove the project audio. Please try again.');}
+  };
+  const unsubscribe=soundShelf.subscribe(change=>{
+    if(disposed)return;
+    const relevant=!change.id || change.id===tape().original?.id;
+    importTicket++;resolveReplacement();
+    if(relevant) {
+      stop();el('forget-confirm').hidden=true;
+      if(change.retired)setOriginalStatus('This learner or composition was removed. Choose another composition to add a recording.');
+      else if(tape().original)setOriginalStatus('Choose the original WAV to hear these slices. Your timing and splice positions are saved.');
+      else setOriginalStatus('Project audio removed from this device.');
+    }
+    refresh();void showCount();
+  });
+  el('keep-instrument').onclick=()=>resolveReplacement(false);
+  el('use-instrument').onclick=()=>resolveReplacement(true);
+  el('forget-sound').onclick=()=>{
+    resolveReplacement();
+    stopOther();stop();el('forget-confirm').hidden=false;el('keep-sound').focus();
+  };
+  el('keep-sound').onclick=()=>{el('forget-confirm').hidden=true;el('forget-sound').focus();};
+  el('delete-sound').onclick=async()=>{
+    const ref=tape().original;
+    stopOther();stop();importTicket++;
+    try{
+      await soundShelf.forget(ref);
+      if(disposed || tape().original?.id!==ref.id)return;
+      refresh();setOriginalStatus('Choose the original WAV to hear these slices. Your timing and splice positions are saved.');
+      el('original-file').focus();
+    }catch{if(!disposed)setOriginalStatus('This browser could not remove the sound. Try again.');}
   };
   el('marker').onchange = () => {
     selectMarker(Number(el('marker').value));
@@ -432,14 +584,14 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
   }
   function moveMarker(e) {
     const box = wave.getBoundingClientRect(),
-      raw = ((e.clientX - box.left) * reelLength) / box.width;
+      raw = ((e.clientX - box.left) * duration()) / box.width;
     const [lo, hi] = range();
     preview(Math.max(lo, Math.min(hi, Math.round(raw / 5) * 5)));
   }
   wave.onpointerdown = (e) => {
     if (saving || !e.isPrimary || e.button !== 0) return;
     const box = wave.getBoundingClientRect(),
-      ms = ((e.clientX - box.left) * reelLength) / box.width;
+      ms = ((e.clientX - box.left) * duration()) / box.width;
     selectMarker(
       edit().cuts.reduce(
         (nearest, cut, i, all) => (Math.abs(cut - ms) < Math.abs(all[nearest] - ms) ? i : nearest),
@@ -486,11 +638,14 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
   };
   el('wave-export').onclick = async () => {
     const sheet = structuredClone(edit()),
-      reel = tape().reel;
+      reel = source();
     try {
+      const run=ticket;
+      if(typeof reel==='object')await soundShelf.load(reel);
+      if(disposed || run!==ticket)return;
       const clip = await tapeClip(reel, sheet, 'loop', score, 1, barBeat());
-      if (!disposed) {
-        download(wav(clip), score.title + ' — ' + reels[reel].title, 'wav');
+      if (!disposed && run===ticket) {
+        download(wav(clip), score.title + ' — ' + (typeof reel==='object' ? originalSpec.title : reels[reel].title), 'wav');
         status('Exported the current tape loop in stereo.');
       }
     } catch {
@@ -508,7 +663,7 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
   });
   host.addEventListener('toggle', () => {
     if (host.open) refresh();
-    else stop();
+    else {importTicket++;resolveReplacement();stop();}
   });
   const observer = new ResizeObserver(draw);
   observer.observe(wave);
@@ -521,8 +676,8 @@ export function tapeDesk(host, { score, current, save, mutate, record, download,
     refresh,
     stop,
     close() {
-      disposed = true;
-      stop();
+      disposed = true;unsubscribe();
+      resolveReplacement();stop();
       observer.disconnect();
       document.removeEventListener('visibilitychange', hide);
       if (ctx) setTimeout(() => void ctx.close().catch(() => {}), 25);

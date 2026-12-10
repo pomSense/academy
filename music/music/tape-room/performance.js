@@ -1,10 +1,10 @@
 import { createInputClock } from '../input-clock.js';
 import { PPQ } from '../meter.js';
-import { maxPadStrikes, reelLength } from './model.js';
+import { maxPadStrikes } from './model.js';
 
 // The keyboard records musical triggers only. The source reel stays the same PCM
 // that the waveform, the mix and the WAV export use.
-export function padPerformance(host, {edit, spec, count, clock, change, preview, prepare, stopSound, samples}) {
+export function padPerformance(host, {edit, spec, count, clock, change, preview, prepare, stopSound, samples, length}) {
   host.innerHTML = `<h3>Play the cut tape</h3>
     <p data-live-brief></p>
     <label>Strike strength <select data-strength><option value="65">Soft</option><option value="100" selected>Firm</option><option value="120">Accent</option></select></label>
@@ -40,7 +40,9 @@ export function padPerformance(host, {edit, spec, count, clock, change, preview,
     select.value=String(selected);
     const h=saved()[selected];
     const rain=spec().padCall===2;
-    get('live-brief').textContent=rain
+    get('live-brief').textContent=spec().padCall===1
+      ? 'Make a call with the first slice. Answer one beat later with two softer taps on the last slice. Hold Shift to play softly.'
+      : rain
       ? 'After the shower, start with the low wood, leave one beat of space, then play two soft bright chimes less than half a beat apart.'
       : 'Start with the glass bell, leave one beat of space, then answer with two soft walnut taps less than half a beat apart. Hold Shift with a pad key for a soft strike.';
     get('replace').hidden=!saved().length;
@@ -48,7 +50,7 @@ export function padPerformance(host, {edit, spec, count, clock, change, preview,
     select.disabled=get('remove').disabled=!h || pending!==null;
     get('earlier').disabled=select.disabled || h.tick<PPQ/4;
     get('later').disabled=select.disabled || h.tick+PPQ/4>=count*PPQ;
-    const source=samples(), edges=[0,...edit().cuts,reelLength];
+    const source=samples(), reelLength=length(), edges=[0,...edit().cuts,reelLength];
     const waveChanged=lastWave?.data!==source || lastWave.cuts!==edit().cuts.join('/');
     [...padRow.children].forEach((pad,i)=>{
       if(waveChanged){

@@ -753,3 +753,10 @@ dialog::backdrop {
     animation:entrance-flight 1.6s steps(1,end) infinite;
   }
 }
+
+.family-challenge { max-width: 50rem; }
+.family-challenge > div { display: grid; justify-items: start; gap: .85rem; }
+.family-challenge select { max-width: 100%; font: inherit; padding: .65em; }
+.family-challenge :is(h2,h3,p) { margin-block: .35em; }
+.challenge-entries { width: 100%; padding: 0; margin: 0; list-style: none; }
+.challenge-entries li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4em 1.5em; padding: .75em 0; border-bottom: 1px solid #cbd7e6; }

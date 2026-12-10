@@ -243,3 +243,11 @@
 .tape-performance .tape-live-pads button[data-pad="4"]{border-bottom-color:#be93c1}
 .tape-performance .tape-live-pads button[data-last]{outline:2px solid #277b81;outline-offset:-3px;background:#e0f3ee}
 .tape-performance .tape-live-pads button:focus-visible{outline:3px solid #174aa7;outline-offset:2px}
+.tape-controls{grid-template-columns:minmax(0,1fr)}
+.tape-original{display:grid;gap:.5em;min-width:0;padding:1em 1.15em;border:1px solid #b4c6d9;border-radius:.65em;background:#f3f8fd;color:#142a44}
+.tape-original [role=status]:empty{display:none}
+.tape-controls .tape-file-button{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:.4em .8em;box-sizing:border-box;border:1px solid #6586a8;border-radius:.4em;background:white;color:#183d67;cursor:pointer;font-weight:650}
+.tape-controls .tape-file-button:focus-within{outline:.2rem solid #156892;outline-offset:2px}
+.tape-controls .tape-file-button input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-width:0;padding:0;cursor:pointer}
+.tape-original [data-replace-instrument],.tape-original [data-forget-confirm]{padding:.65em;border-left:3px solid #537ba3}
+.tape-original [data-replace-instrument] p,.tape-original [data-forget-confirm] p{margin-bottom:.4em}

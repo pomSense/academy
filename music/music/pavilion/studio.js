@@ -1,3 +1,4 @@
+import {openSoundShelf,missingSoundMessage} from '../tape-room/device-sound.js';
 import { tapeDesk } from '../tape-room/desk.js';
 import { soundEdit } from '../tape-room/model.js';
 import {mountTempoDesk} from '../tempo-desk.js';
@@ -13,6 +14,7 @@ import {decodePiece,editableLimit,emptyPiece,encodePiece,openingPiece,pitches} f
 
 const $=id=>document.getElementById(id);
 const shelf='academy.pavilion.v1';
+let soundShelf;
 const status=document.querySelector('[data-file-status]');
 const player=createPlayer(()=>{},()=>{});
 let score,desk,conductor,tape,lastStored=null,editNumber=0,busy=false;
@@ -66,6 +68,8 @@ function refresh(){
 function stop(){tape?.stop();conductor?.stop();keyboard.stop();desk?.stop();player.stop();}
 function open(scoreToOpen){
   tape?.close();tape=null;conductor?.stop();keyboard.stop();desk?.dispose();player.stop();score=scoreToOpen;
+  soundShelf?.close();soundShelf=openSoundShelf('pavilion-guest',score.deviceProject);
+  soundShelf.subscribe(()=>stop());
   const previous=$('tape-room'), room=document.createElement('details'), summary=document.createElement('summary');
   room.id=previous.id;room.className=previous.className;summary.textContent='Glasshouse Tape Room';room.append(summary);previous.replaceWith(room);
   const seat=$('stage');seat.replaceChildren();
@@ -75,7 +79,7 @@ function open(scoreToOpen){
   const partLabel=document.createElement('label'),part=document.createElement('select');
   partLabel.append('Tape bar ',part);part.add(new Option('First bar','0'));part.add(new Option('Second bar','1'));
   room.append(partLabel);
-  tape=tapeDesk(room,{score,current:()=>parts(score)[Number(part.value)],save:saveDraft,mutate:edit,download:downloadFile,
+  tape=tapeDesk(room,{score,soundShelf,current:()=>parts(score)[Number(part.value)],save:saveDraft,mutate:edit,download:downloadFile,
     quiet:()=>quiet.checked,stopOther(){conductor?.stop();keyboard.stop();desk.stop();player.stop();}});
   part.onchange=()=>{tape.stop();tape.refresh();};
   quiet.checked=tempoQuiet.checked=preference('quiet','false')==='true';
@@ -140,9 +144,9 @@ $('file').onchange=async()=>{
 };
 $('midi').onclick=()=>downloadFile(new Blob([midi(score)],{type:'audio/midi'}),score.title,'mid');
 $('wave').onclick=async()=>{
-  const snapshot=structuredClone(score);busy=true;refresh();
-  try{downloadFile(wav(await renderSong(snapshot)),snapshot.title,'wav');}
-  catch{status.textContent='The audio export could not finish. Your editable piece is still here.';}
+  const snapshot=structuredClone(score),shelfAtStart=soundShelf,revision=soundShelf.generation;busy=true;refresh();
+  try{const bytes=wav(await renderSong(snapshot));if(shelfAtStart===soundShelf && soundShelf.generation===revision)downloadFile(bytes,snapshot.title,'wav');}
+  catch(error){status.textContent=error.message===missingSoundMessage ? error.message : 'The audio export could not finish. Your editable piece is still here.';}
   finally{busy=false;refresh();}
 };
 try{

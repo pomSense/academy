@@ -1,5 +1,6 @@
 import { tempoClock } from './tempo-map.js';
-import {soundEdit} from './tape-room/model.js';
+import {prepareOriginals} from './tape-room/device-sound.js';
+import {soundEdit, sourceOf} from './tape-room/model.js';
 import {playCut} from './tape-room/sound.js';
 import { soundingNotes } from './pedal.js';
 import { applyEnvelope } from './envelope.js';
@@ -228,8 +229,8 @@ function schedule(ctx, bus, p, s, step, start, lanes, buses, clock, bar) {
         null,
       );
   if(level('drums')>0){
-    const reel = s.tape?.reel ?? s.tapeAudio?.reel;
-    const edit = s.tape ? s.tape.reels[reel] : s.tapeAudio;
+    const reel = s.tape ? sourceOf(s.tape) : s.tapeAudio?.reel;
+    const edit = s.tape ? s.tape.reels[s.tape.reel] : s.tapeAudio;
     if (edit && step % 2 === 0) playCut(ctx, buses.drums.input, reel, edit.cuts, edit.pattern[step / 2], start, span(left,PPQ/2), level('drums') * .84);
     for (const hit of edit?.hits || []) {
       if (hit.tick >= left && hit.tick < right)
@@ -272,7 +273,9 @@ export function songWindow(p, seconds) {
     const lanes=lanesFor(p,section);
     for (const track of Object.keys(lanes))
       lanes[track]=audible(track) ? lanes[track].filter(note=>note.tick<cutoff) : [];
-    const tape=audible('drums') ? soundEdit(section.tape) : null;
+    // A picture soundtrack can be shared outside this learner's composition.
+    // Device-only recordings stay in the music desk and its deliberate WAV export.
+    const tape=audible('drums') && section.tape?.reel!=='original' ? soundEdit(section.tape) : null;
     if(tape)tape.pattern=tape.pattern.map((value,i)=>i*PPQ/2<cutoff?value:0);
     if (tape?.hits) tape.hits=tape.hits.filter(hit=>hit.tick<cutoff);
     return {lanes,...((tape?.pattern.some(Boolean) || tape?.hits?.length) && {tape}),chords:audible('chords') ? section.chords.filter((_,i)=>i*PPQ<cutoff) : [],
@@ -298,6 +301,7 @@ export async function renderSongWindow(p) {
   return ctx.startRendering();
 }
 export async function renderSong(p, {mono = false, solo = null, tempoStartBeat = 0} = {}) {
+  await prepareOriginals(p);
   const rate = 32000,
     clock = tempoClock(p,tempoStartBeat),
     frames = Math.ceil(rate * (clock.seconds(beatsIn(p) * p.song.length) + songTail(p, 0.4)));
@@ -417,6 +421,7 @@ export function createPlayer(onStep, onEnd) {
     stop();
     const ticket = revision;
     const c = await connect();
+    await prepareOriginals(p);
     if (ticket !== revision) return;
     bus = playbackBus(c, monitor);
     const buses = liveTracks = trackBuses(c,bus,p,auditionTrack || solo);

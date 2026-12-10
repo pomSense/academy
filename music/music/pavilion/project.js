@@ -1,4 +1,4 @@
-import { restoreTape, validPadHits, goodCuts, reels } from '../tape-room/model.js';
+import { restoreTape, validPadHits, goodCuts, reels, validOriginal } from '../tape-room/model.js';
 import {validMark} from '../tempo-map.js';
 import {newScore} from '../score.js';
 import {PPQ,ticksIn} from '../meter.js';
@@ -13,6 +13,7 @@ export const pitches = Array.from({length:13},(_,i)=>60+i);
 export function emptyPiece() {
   const score = newScore();
   score.title = 'Untitled duet';
+  score.deviceProject=crypto.randomUUID();
   score.sections = [];
   score.song = [];
   ensureParts(score);
@@ -40,11 +41,11 @@ function editableTape(tape){
   const entries=Object.entries(tape.reels).map(([id,edit])=>[id,{
     marker:edit.marker,cuts:edit.cuts,pattern:edit.pattern,hits:edit.hits||[],
   }]);
-  return {reel:tape.reel,reels:Object.fromEntries(entries)};
+  return {reel:tape.reel,...(tape.original && {original:tape.original}),reels:Object.fromEntries(entries)};
 }
 export function encodePiece(score) {
   return JSON.stringify({
-    format:'pavilion-sessions',version:1,title:score.title,tempo:score.tempo,instrument:score.voice,...(score.tempoPoints?.length && {tempoPoints:score.tempoPoints}),
+    format:'pavilion-sessions',version:1,deviceProject:score.deviceProject,title:score.title,tempo:score.tempo,instrument:score.voice,...(score.tempoPoints?.length && {tempoPoints:score.tempoPoints}),
     bars:parts(score).slice(0,2).map(section=>({hits:section.drumTake.hits,melody:section.melody,...(section.tape && {tape:editableTape(section.tape)})})),
   });
 }
@@ -56,6 +57,10 @@ export function decodePiece(text) {
     !voices.includes(data.instrument)||!Array.isArray(data.bars)||data.bars.length!==2)
     throw Error('Unrecognized composition.');
   const score=emptyPiece();
+  if(data.deviceProject!==undefined){
+    if(typeof data.deviceProject!=='string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.deviceProject))throw Error('Invalid piece reference.');
+    score.deviceProject=data.deviceProject;
+  }
   score.title=data.title;score.tempo=data.tempo;score.voice=data.instrument;
   if (data.tempoPoints !== undefined) {
     const marks=data.tempoPoints;
@@ -81,8 +86,9 @@ export function decodePiece(text) {
     }
     if(bar.tape!==undefined){
       const t=bar.tape;
-      if(!t?.reels || !Object.hasOwn(reels,t.reel) || !Object.hasOwn(t.reels,t.reel) ||
-         Object.entries(t.reels).some(([key,e])=>!Object.hasOwn(reels,key) || !goodCuts(e?.cuts) ||
+      const known=key=>Object.hasOwn(reels,key) || (key==='original' && validOriginal(t.original));
+      if(!t?.reels || !known(t.reel) || !Object.hasOwn(t.reels,t.reel) ||
+         Object.entries(t.reels).some(([key,e])=>!known(key) || !goodCuts(e?.cuts,key==='original'?t.original.lengthMs:undefined) ||
            !Array.isArray(e.pattern) || e.pattern.length!==8 ||
            !e.pattern.every(n=>Number.isInteger(n) && Math.abs(n)<=4) ||
            (e.hits!==undefined && !validPadHits(e.hits,4))))throw Error('Invalid tape recording.');

@@ -1,5 +1,6 @@
 import { tempoClock } from '../tempo-map.js';
-import { reels, reelLength } from './model.js';
+import {localPCM} from './device-sound.js';
+import { reels, reelLength, lengthOf } from './model.js';
 
 const rate = 32000,
   cache = new Map(),
@@ -33,6 +34,7 @@ const modes = [
 // Freeze a small original instrumental performance into one PCM reel. Every edit
 // reads this same source. Cutting into a transient really removes the attack.
 export function sourcePCM(reel) {
+  if(typeof reel==='object')return localPCM(reel);
   if (cache.has(reel)) return cache.get(reel);
   const size = Math.round((reelLength * rate) / 1000),
     dry = new Float32Array(size),
@@ -70,33 +72,56 @@ export function sourcePCM(reel) {
   cache.set(reel, channels);
   return channels;
 }
+const originalOutputs=new WeakMap();
+let headroomCurve;
+function privateInstrumentBus(ctx,destination) {
+  if(originalOutputs.has(destination))return originalOutputs.get(destination);
+  // Keep one ordinary stroke linear. Simultaneous accented pads share some
+  // headroom before reaching the speakers or the signed 16-bit WAV encoder.
+  const input=ctx.createGain(), curve=ctx.createWaveShaper(), range=16;
+  input.gain.value=1/range;
+  headroomCurve??=Float32Array.from({length:16385},(_,i)=>{
+    const x=(2*i/16384-1)*range, magnitude=Math.abs(x);
+    return magnitude<=.62 ? x : Math.sign(x)*(.62+.23*Math.tanh((magnitude-.62)/.23));
+  });
+  curve.curve=headroomCurve;
+  input.connect(curve).connect(destination);
+  originalOutputs.set(destination,input);
+  return input;
+}
+
 function source(ctx, reel, reverse) {
   let entries = buffers.get(ctx);
   if (!entries) {
-    entries = new Map();
+    entries = new WeakMap();
     buffers.set(ctx, entries);
   }
-  const key = reel + reverse;
-  if (entries.has(key)) return entries.get(key);
-  const stereo = sourcePCM(reel),
-    buf = ctx.createBuffer(2, stereo[0].length, rate);
+  const stereo = sourcePCM(reel);
+  if(!stereo)return null;
+  let directions=entries.get(stereo);
+  if(!directions){directions=new Map();entries.set(stereo,directions);}
+  if(directions.has(reverse))return directions.get(reverse);
+  const buf = ctx.createBuffer(2, stereo[0].length, rate);
   for (let c = 0; c < 2; c++)
     buf.copyToChannel(reverse ? stereo[c].slice().reverse() : stereo[c], c);
-  entries.set(key, buf);
+  directions.set(reverse,buf);
   return buf;
 }
 export function playCut(ctx, bus, reel, cuts, slice, at, limit = 3, level = 0.84) {
   if (!slice || !level) return;
+  const reelLength = lengthOf(reel);
   const edges = [0, ...cuts, reelLength],
     i = Math.abs(slice) - 1;
   const from = edges[i] / 1000,
     to = edges[i + 1] / 1000,
     duration = Math.min(limit, to - from);
   if (duration <= 0) return;
+  const buffer = source(ctx,reel,slice < 0);
+  if(!buffer)return;
   const node = ctx.createBufferSource(),
     gain = ctx.createGain();
-  node.buffer = source(ctx, reel, slice < 0);
-  node.connect(gain).connect(bus);
+  node.buffer = buffer;
+  node.connect(gain).connect(typeof reel==='object' ? privateInstrumentBus(ctx,bus) : bus);
   const edge = Math.min(0.005, duration / 5);
   gain.gain.setValueAtTime(0, at);
   gain.gain.linearRampToValueAtTime(level, at + edge);
@@ -112,6 +137,8 @@ export function playCut(ctx, bus, reel, cuts, slice, at, limit = 3, level = 0.84
 export async function tapeClip(reel, edit, mode, tempo, which = 1, fromBeat = 0) {
   const clock = tempoClock(typeof tempo === 'number' ? {tempo} : tempo, fromBeat);
   const loopEnd = clock.seconds(edit.pattern.length / 2);
+  if(typeof reel==='object' && !localPCM(reel))throw Error('Choose the original WAV to hear these slices.');
+  const reelLength=lengthOf(reel);
   const bounds = [0, ...edit.cuts, reelLength];
   const duration =
     mode === 'source'
@@ -123,9 +150,12 @@ export async function tapeClip(reel, edit, mode, tempo, which = 1, fromBeat = 0)
   if (mode === 'source') {
     const node = ctx.createBufferSource();
     node.buffer = source(ctx, reel, false);
-    node.connect(ctx.destination);
+    const gain=ctx.createGain();
+    gain.gain.setValueAtTime(0,0);gain.gain.linearRampToValueAtTime(1,.005);
+    gain.gain.setValueAtTime(1,duration-.005);gain.gain.linearRampToValueAtTime(0,duration);
+    node.connect(gain).connect(ctx.destination);
     node.start(0);
-  } else if (mode === 'slice') playCut(ctx, ctx.destination, reel, edit.cuts, which, 0);
+  } else if (mode === 'slice') playCut(ctx, ctx.destination, reel, edit.cuts, which, 0, duration);
   else {
     edit.pattern.forEach((slice, step) => {
       const start = clock.seconds(step / 2);
