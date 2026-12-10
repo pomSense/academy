@@ -6,7 +6,8 @@
     <meta name="referrer" content="no-referrer" />
     <title>Glass mosaic atelier · Gold Academy</title>
     <link rel="stylesheet" href="../campus.css" />
-    <link rel="stylesheet" href="orders.css" />
+    <link rel="stylesheet" data-fraction-studio href="style.css" />
+    <link rel="stylesheet" data-glass-orders href="orders.css" />
     <script type="module" src="room.js"></script>
   </head>
   <body>
@@ -17,12 +18,14 @@
       >
       <nav aria-label="Academy"><a tabindex="0" href="../">All studios</a></nav>
       <div aria-label="Display size" role="group" class="sizing">
-        <span>Text size</span><button tabindex="0">Small</button><button tabindex="0">Medium</button><button tabindex="0">Large</button>
+        <span>Text size</span><button tabindex="0">Small</button><button tabindex="0">Medium</button
+        ><button tabindex="0">Large</button>
       </div>
     </header>
     <main id="glass-studio">
       <nav class="room-nav" aria-label="Glass workshop">
-        <a tabindex="0" href="#mosaic">Design a mosaic</a><a tabindex="0" href="#orders">Compare two orders</a>
+        <a tabindex="0" href="#mosaic">Design a mosaic</a
+        ><a tabindex="0" href="#orders">Compare two orders</a>
       </nav>
       <div id="orders" hidden></div>
       <div id="mosaic"></div>

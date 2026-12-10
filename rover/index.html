@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="mission.css" />
+    <link rel="stylesheet" href="rover.css" />
+    <title>Rhythm Rover · Gold Academy</title>
+    <script type="module" src="rover.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a href="../" aria-label="Gold Academy">← Gold Academy</a
+        ><label
+          >Display size
+          <select id="size">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <h1>Rhythm Rover</h1>
+          <p>Send a rhythm across Cloudbreak Pass, then program the survey rover.</p>
+        </div>
+        <label
+          >Starting challenge
+          <select id="band">
+            <option value="4">Explore two beats</option>
+            <option value="6">Change a rhythm</option>
+            <option value="8">Predict and explain</option>
+          </select></label
+        >
+      </div>
+      <figure>
+        <canvas
+          id="expedition"
+          role="img"
+          aria-label="A survey rover waits at the mountain lookout."
+        ></canvas>
+        <figcaption><span>Cloudbreak Pass</span><span id="signal">Rover ready</span></figcaption>
+      </figure>
+      <div id="player"></div>
+      <div id="return" hidden><button type="button" id="resume">Resume this mission</button></div>
+      <button type="button" id="changed" hidden>Try a changed route</button>
+      <p class="privacy" id="privacy">
+        Your progress stays in this tab. Anyone using it can resume the mission.
+      </p>
+      <noscript>Turn on JavaScript to program the rover.</noscript>
+    </main>
+  </body>
+</html>

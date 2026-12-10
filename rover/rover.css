@@ -1,0 +1,216 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  --ink: #172e43;
+  --muted: #475d72;
+  --edge: #b6ccd8;
+  --accent: #175c8b;
+  --surface: #fff;
+  --surface-subtle: #edf5fa;
+  --focus: #aa5809;
+  --soft: #dfedf6;
+  --paper: #fff;
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+  background: #f5f8fb;
+}
+html[data-size='small'] {
+  font-size: 14px;
+}
+html[data-size='large'] {
+  font-size: 20px;
+}
+body {
+  margin: 0;
+}
+header {
+  border-bottom: 1px solid #dce7ef;
+  background: #fff;
+}
+main,
+.bar {
+  width: min(100% - 2rem, 940px);
+  margin: auto;
+}
+.bar,
+.title,
+.bar label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.bar,
+.title {
+  justify-content: space-between;
+}
+.bar {
+  min-height: 3.7rem;
+}
+.bar a {
+  font-weight: 700;
+  color: #1c5a83;
+  text-decoration: none;
+}
+.bar a:hover {
+  text-decoration: underline;
+}
+.title {
+  padding: 1.1rem 0 0.9rem;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+.title p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  max-width: 48ch;
+}
+.title label,
+.bar label {
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.title select {
+  display: block;
+}
+.bar select,
+.title select,
+#resume,
+#changed {
+  border: 1px solid #9db6c7;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 0.5rem;
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+}
+#resume,
+#changed {
+  font-weight: 650;
+  cursor: pointer;
+  margin: 0.65rem 0;
+}
+.bar a,
+.bar select,
+.title select,
+#changed,
+#resume {
+  outline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+}
+figure {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 0.8rem;
+  border-radius: 0.9rem;
+  background: #a9c8da url(cloud-pass.jpg) center 57% / cover no-repeat;
+  isolation: isolate;
+}
+#expedition {
+  display: block;
+  width: 100%;
+  height: clamp(10.25rem, 22vw, 13.8rem);
+}
+figcaption {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.65rem;
+  right: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+figcaption span {
+  font-size: 0.78rem;
+  font-weight: 670;
+  background: #112a40d9;
+  color: white;
+  border-radius: 0.35rem;
+  padding: 0.2rem 0.52rem;
+}
+.gm-player {
+  width: 100%;
+  padding: clamp(0.8rem, 2.4vw, 1.35rem);
+  background: var(--surface);
+}
+.gm-board-rhythm-rover {
+  background: #eaf3f8;
+}
+.gm-player button {
+  min-height: 44px;
+}
+.gm-step,
+.gm-kicker,
+.gm-track-label {
+  line-height: 1.4;
+}
+.gm-score [aria-current='step'] {
+  outline: 3px solid #9b5a14;
+}
+.gm-tools {
+  align-items: center;
+}
+.privacy {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0.85rem 0 1.4rem;
+}
+.gm-foot:empty {
+  display: none;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 550px) {
+  main,
+  .bar {
+    width: calc(100% - 1.25rem);
+  }
+  .title {
+    align-items: flex-start;
+  }
+  .title label {
+    flex: 1;
+  }
+  .title select {
+    max-width: 100%;
+  }
+  #expedition {
+    height: 9rem;
+  }
+  .gm-top {
+    flex-wrap: wrap;
+  }
+  .gm-step {
+    margin-left: 0;
+  }
+  .gm-player .gm-track {
+    align-items: flex-start;
+  }
+  .gm-options button,
+  .gm-tools button,
+  .gm-foot button {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
