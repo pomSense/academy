@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Watch a family lesson · Gold Academy</title>
+    <link rel="stylesheet" href="../campus.css" />
+    <link rel="stylesheet" href="watch.css" />
+    <script type="module">import { mountSize } from "../size.js"; mountSize();</script>
+  </head>
+  <body>
+    <a class="skip" href="#lesson">Skip to the films</a>
+    <header class="mast">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">✳</span>Gold Academy</a>
+      <a href="../">Back to the Academy</a>
+    </header>
+    <main class="screening" id="lesson">
+      <section>
+        <h1>A lesson with Aristotle</h1>
+        <p>Hear George’s ElevenLabs performance as a learner switches from typing to sending a photo.</p>
+        <video controls playsinline preload="none" poster="aristotle.jpg" aria-label="Hear Aristotle teach typing and email">
+          <source src="aristotle.mp4" type="video/mp4" />
+          <track src="aristotle.en.vtt" kind="captions" label="English" srclang="en" default />
+        </video>
+        <details>
+          <summary>Read the two spoken instructions</summary>
+          <p>Let’s start at the keyboard. Feel for the bumps on F and J, then follow the hand guide to your first letter.</p>
+          <p>Let’s send a practice email. Choose Ari as the recipient, add a short subject, and attach your picture before you send it.</p>
+        </details>
+        <a href="../">Tell Aristotle what you want to learn</a>
+      </section>
+      <section>
+        <h2>A family at the bakery</h2>
+        <p>In this silent walkthrough, a child runs two market days. Their guardian sees where a hint helped and which trade-off the child explained independently.</p>
+        <video controls playsinline preload="none" poster="family.jpg" aria-label="Watch a demonstration household run the bakery">
+          <source src="family.mp4" type="video/mp4" />
+        </video>
+        <a href="../library/#course/market-economics/bakery/one-oven">Play One Oven Market</a>
+      </section>
+    </main>
+  </body>
+</html>

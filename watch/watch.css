@@ -1,0 +1,22 @@
+.screening {
+  width: min(56rem, calc(100% - 2.5rem));
+  margin: 2.5rem auto 5rem;
+}
+.screening section + section { margin-top: 3.5rem; }
+.screening h1, .screening h2 { margin: 0; line-height: 1.12; }
+.screening h1 { font-size: clamp(2rem, 5vw, 3.75rem); }
+.screening h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
+.screening p { max-width: 64ch; }
+.screening video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 15 / 11;
+  background: #12283e;
+  border: 1px solid #c7d5e1;
+  border-radius: .8rem;
+  margin: 1rem 0;
+}
+.screening section + section video { aspect-ratio: 32 / 21; }
+.screening details { padding: .5rem 0 1rem; }
+.screening summary { cursor: pointer; }
